@@ -47,6 +47,5 @@ Xem [docs/README.md](docs/README.md).
 
 ## Lộ trình gần
 
-1. Hoàn thiện dịch đa ngôn ngữ cho toàn bộ giao diện demo.
-2. Dựng khung Next.js + Supabase theo kế hoạch MVP.
-3. Bộ lọc tuổi, giới hạn phía server, kiểm thử với người dùng thật.
+1. Dựng khung Next.js + Supabase theo kế hoạch MVP.
+2. Bộ lọc tuổi, giới hạn phía server, kiểm thử với người dùng thật.
