@@ -185,6 +185,23 @@ svg{display:block}
 .trl{display:block;margin-top:4px;font-size:12.5px;opacity:.75;font-style:italic;font-weight:400}
 .trtog{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;font-size:13px;padding:6px 4px;min-height:32px;cursor:pointer}
 .trnote{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;color:var(--mut);padding:6px 14px 0}.trnote span{font-weight:700;color:var(--safe)}.trnote small{flex-basis:100%;font-style:italic}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px;background:var(--surf);border-top:1px solid var(--line)}.tray button{border:0;background:none;color:inherit;font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:4px;border-radius:14px}.tray button span{width:40px;height:40px;border-radius:14px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+.mbar{display:flex;align-items:center;gap:6px;border:0;width:100%;padding:7px 14px;background:var(--pri-soft);color:var(--pri);font:inherit;font-size:13px;text-align:left}.mbar span{flex:1;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar u{font-weight:700}
+.bub{cursor:pointer}.bub.letter{border-radius:16px;padding:12px 16px;line-height:1.55}.slowt{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:-4px}.slowt.me{align-self:flex-end}
+.qrep{display:block;font-size:13px;opacity:.8;border-left:3px solid currentColor;padding-left:8px;margin-bottom:6px}
+.rx{align-self:flex-start;margin-top:-12px;margin-left:10px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-size:14px}.rx.me{align-self:flex-end;margin-left:0;margin-right:10px}
+.mact{align-self:flex-start;display:flex;gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh)}.mact.me{align-self:flex-end}.mact button{border:0;background:none;color:var(--txt);min-width:36px;height:36px;border-radius:50%;font-size:18px;display:grid;place-items:center}
+.recall{align-self:flex-start;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-style:italic;border:1px dashed var(--line);border-radius:16px;padding:8px 12px}.recall.me{align-self:flex-end}
+.vbub{align-self:flex-start;background:var(--surf);border-radius:20px;padding:10px 12px;max-width:80%;display:grid;gap:6px}.vbub.me{align-self:flex-end;background:var(--cme,var(--pri));color:var(--con-me,#fff)}.vrow{display:flex;align-items:center;gap:8px}.vplay{width:32px;height:32px;border-radius:50%;background:currentColor;display:grid;place-items:center}.vplay svg{color:var(--surf)}.vbub.me .vplay svg{color:var(--cme,var(--pri))}.wave{display:flex;align-items:center;gap:2px}.wave i{width:3px;border-radius:2px;background:currentColor;opacity:.7}.vtx{justify-self:start;border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;padding:2px 0}.vt{font-size:14px;line-height:1.45}
+.card2{align-self:stretch;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:grid;gap:10px}.c2h{display:flex;align-items:center;gap:6px;color:var(--pri)}.c2h small{margin-left:auto;color:var(--mut);font-size:12px;text-align:right}.pq{font-weight:700;font-size:15px}
+.pin{display:flex;gap:8px}.pin input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;background:var(--bg);color:inherit}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pans>div{background:var(--bg);border-radius:12px;padding:8px 10px}.pans small{font-weight:700;color:var(--mut);font-size:12px}.pans p{font-size:14px}
+.popts{display:flex;flex-wrap:wrap;gap:6px}.popt{border:1.5px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:13px;font-weight:600;border-radius:999px;padding:8px 12px;min-height:40px;display:flex;align-items:center;gap:6px}.popt.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri)}.popt .pv{font-size:11px;font-weight:700;background:var(--plum-soft);color:var(--plum);border-radius:999px;padding:1px 6px}
+.pdone{display:flex;gap:6px;align-items:center;color:var(--pri)}.psafe{display:grid;gap:6px}.psafe small{font-size:12px;color:var(--mut)}
+.typing{align-self:flex-start;font-size:13px;color:var(--mut);padding:4px 10px}.seen{align-self:flex-end;font-size:12px;color:var(--mut);margin-top:-6px}
+.rbar{display:flex;align-items:center;gap:8px;padding:6px 8px 0 14px;font-size:13px;color:var(--mut);background:var(--surf)}.rbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--pri);padding-left:8px}
+.turn{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:999px;padding:1px 8px}
+.ct-mystic .tray,.ct-mystic .rbar{background:#231A40;color:#EDE7FF}
 .obf{display:grid;gap:14px}.obf .sect-t{margin:0 0 8px}.obh{display:flex;gap:12px;align-items:center}.obh h3{font-size:21px;font-weight:800;line-height:1.25}.obh p{font-size:14px}
 .frow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
 .optg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.optg .opt{margin:0;flex-direction:column;align-items:flex-start;gap:6px;min-height:76px;padding:12px}
@@ -440,7 +457,15 @@ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
 phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
 book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
-star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+reply:'<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/>',
+undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+play:'<path d="M8 5.5v13l10-6.5z"/>',
+mode:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'
 };
 const ic=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 
@@ -545,7 +570,7 @@ const WEL={vi:['Chào cậu, tớ là Búp!','Cùng làm quen chậm rãi, theo 
 const LANGS=[['vi','VI','Tiếng Việt'],['en','EN','English'],['zh','中','中文'],['ja','日','日本語'],['ko','한','한국어']];
 
 /* ---------- state ---------- */
-const S={scr:'welcome',showTr:true,sugTr:null,theme:'',lang:'vi',picks:PEOPLE.map(p=>p.id),pid:'ma',cid:'ma',stk:false,sheet:null,toast:null,flip:false,pick:null,purpose:'Kết bạn trước',
+const S={scr:'welcome',showTr:true,sugTr:null,cmode:{},tray:false,msel:null,reply:null,theme:'',lang:'vi',picks:PEOPLE.map(p=>p.id),pid:'ma',cid:'ma',stk:false,sheet:null,toast:null,flip:false,pick:null,purpose:'Kết bạn trước',
  set:{school:true,contacts:true,pause:false,ghost:false,dark:false},rep:null,pending:'',blocked:[],newm:['th','hu'],mid:'ma',ageR:null,gp:'ma',gq:0,gpts:20,ctheme:{},fb:{r:null,cat:null,sent:false,shot:true,contact:false},draft:'',av:'mascot',quick:{},
  chats:{
   ma:[{sys:'Đã ghép đôi. Gợi ý xưng hô: gọi Anh là cậu, xưng tớ'},{t:'Chào cậu! Thấy cậu cũng thích chụp film, cậu hay dùng máy gì thế?'},{me:1,t:'Tớ dùng con Pentax cũ của bố, hơi nặng nhưng mê lắm'},{me:1,s:1},{t:'Ồ xịn thế! Cuối tuần này nhóm tớ đi chụp ở phố đường tàu, cậu muốn đi cùng không?'},{game:1}],
@@ -674,17 +699,18 @@ tin(){const last=id=>{const m=[...S.chats[id]].reverse().find(x=>x.t||x.s!=null)
  return `<div class="hdr"><h3>Tin nhắn</h3></div><div class="pad" style="padding-top:4px">
  ${nm.length?`<p class="sect-t" style="margin-top:4px">Mới ghép đôi</p><div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:6px">${nm.map(id=>{const p=byId(id);return `<button data-act="chat" data-id="${id}" style="border:0;background:none;color:inherit;text-align:center;font-size:13px;font-weight:600;padding:0">${avatar(p,60)}<div style="margin-top:4px">${p.name.split(' ').pop()}</div></button>`}).join('')}</div>`:''}
  <p class="sect-t">Trò chuyện</p><div class="mlist">${rows.length?'':'<p class="muted">Chưa có cuộc trò chuyện nào.</p>'}${rows.map(([id,n,m,t,u])=>{const p=id==='tu'?{ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
- return `<button class="mrow" data-act="chat" data-id="${id}">${avatar(p,54,id==='tu')}<span class="tx"><b>${n}</b> ${id==='tu'?`<span class="badge bd-warn">${ic('alert',13)}Cần chú ý</span>`:''}<small>${esc(m)}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><small class="muted" style="font-size:12px">${t}</small>${u?'<span class="dotn"></span>':''}</span></button>`}).join('')}</div></div>`},
+ return `<button class="mrow" data-act="chat" data-id="${id}">${avatar(p,54,id==='tu')}<span class="tx"><b>${n}</b> ${id==='tu'?`<span class="badge bd-warn">${ic('alert',13)}Cần chú ý</span>`:''}<small>${esc(m)}</small>${(()=>{const L=[...(S.chats[id]||[])].reverse().find(x=>!x.sys&&!x.del);return L&&!L.me&&id!=='tu'?`<span class="turn">Lượt của cậu</span>`:''})()}</span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><small class="muted" style="font-size:12px">${t}</small>${u?'<span class="dotn"></span>':''}</span></button>`}).join('')}</div></div>`},
 chat(){const id=S.cid,isTu=id==='tu',p=isTu?{name:'Tuấn',ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
- const ms=S.chats[id].map(m=>m.sys?`<div class="sys">${esc(m.sys)}</div>`:m.game?`<div class="gev">${ic('game',22)}<p><b>Minh Anh</b> mời cậu chơi “Chọn một trong hai”</p><button class="btn b-pri b-sm" data-act="game" data-v="ma">Chơi</button></div>`
+ const ms=S.chats[id].map((m,i)=>m.sys?`<div class="sys">${esc(m.sys)}</div>`:m.game?`<div class="gev">${ic('game',22)}<p><b>Minh Anh</b> mời cậu chơi “Chọn một trong hai”</p><button class="btn b-pri b-sm" data-act="game" data-v="ma">Chơi</button></div>`
  :m.warn?warnBanner():m.img?`<button class="imgblur" data-act="unblur" aria-label="Ảnh bị làm mờ">${portrait(p.ph)}<span class="lockov">${ic('eye',20)}Ảnh đã làm mờ. Chạm để xem</span></button><button class="imgrep" data-act="report">${ic('flag',15)}Báo cáo ảnh này</button>`
- :m.s!=null?`<div class="bub stk ${m.me?'me':'them'}">${stkMsg(m.s)}</div>`:`<div class="bub ${m.me?'me':'them'}">${esc(m.t)}${m.tr&&S.lang!=='vi'&&S.showTr?`<small class="trl" data-raw>${esc(m.tr)}</small>`:trH(m.t)}</div>${!m.me&&risk(m.t)&&!m.nowarn?`<div class="flagin">${ic('alert',15)}${risk(m.t)==='harass'?'Tin này có lời lẽ khó chịu.':risk(m.t)==='off'?'Người kia rủ sang app khác. Cứ từ từ nhé.':'Tin có nhắc tới tiền. Đừng chuyển khoản cho người mới quen.'}<button data-act="report">Báo cáo</button></div>`:''}`).join('');
+ :msgView(m,i,p,id)).join('');
+ const mode=S.cmode[id]||'norm',lastM=[...S.chats[id]].reverse().find(x=>!x.sys&&!x.del),wait=mode==='slow'&&lastM&&lastM.me,seen=mode==='norm'&&lastM&&lastM.me&&!S.typing&&!isTu;
  const th=S.ctheme[id]||'leaf';
  return `<div class="chat ct-${th}"><div class="chead"><button class="ib" data-go="tin" aria-label="Quay lại">${ic('back')}</button>${avatar(p,42,isTu)}<div class="nm"><b>${p.name}</b><small>${isTu?'Tài khoản mới · bị hạn chế 3 ngày':'Vừa hoạt động'}</small></div>
  <button class="ib" data-act="themes" aria-label="Đổi chủ đề trò chuyện">${ic('spark')}</button>${isTu?'':`<button class="ib" data-act="game" data-v="${id}" aria-label="Mời chơi game">${ic('dice')}</button>`}<button class="ib" data-act="report" aria-label="Báo cáo và chặn" style="color:var(--dan)">${ic('flag')}</button></div>
- <div class="msgs" id="msgs"><div class="tm">Hôm nay${S.lang!=='vi'?` · <button class="trtog" data-act="trtog">${S.showTr?'Ẩn bản dịch':'Xem bản dịch'}</button>`:''}</div>${ms}${S.typing?`<div class="bub them" style="color:var(--mut)">đang gõ…</div>`:''}</div>
- ${isTu?'':sugBar()}
- ${S.sugTr&&S.draft===S.sugTr.vi?`<div class="trnote">${ic('globe',14)}<span>Sẽ gửi bằng tiếng Việt</span><small data-raw>${esc(S.sugTr.tr)}</small></div>`:''}<div class="comp"><button class="ib" data-act="stkt" aria-label="Sticker" style="${S.stk?'background:var(--pri-soft);color:var(--pri)':''}">${ic('smile')}</button><input id="msg" placeholder="Nhắn gì đó dễ thương…" autocomplete="off" aria-label="Tin nhắn" value="${esc(S.draft)}"><button class="ib send" data-act="send" aria-label="Gửi">${ic('send',20)}</button></div>
+ ${mode!=='norm'?`<button class="mbar" data-act="cmode">${ic(mode==='slow'?'mail':'moon',15)}<b>${CMODES.find(x=>x[0]===mode)[1]}</b><span>${mode==='slow'?'Mỗi người một lượt':'Ẩn đã xem, đang gõ'}</span><u>Đổi</u></button>`:''}<div class="msgs" id="msgs"><div class="tm"><span>Hôm nay</span>${S.lang!=='vi'?`<span> · </span><button class="trtog" data-act="trtog">${S.showTr?'Ẩn bản dịch':'Xem bản dịch'}</button>`:''}</div>${ms}${S.typing&&mode==='norm'?`<div class="typing">đang gõ…</div>`:''}${seen?`<small class="seen">Đã xem</small>`:''}</div>
+ ${isTu||wait?'':sugBar()}
+ ${S.sugTr&&S.draft===S.sugTr.vi?`<div class="trnote">${ic('globe',14)}<span>Sẽ gửi bằng tiếng Việt</span><small data-raw>${esc(S.sugTr.tr)}</small></div>`:''}${S.reply&&S.reply.cid===id?`<div class="rbar">${ic('reply',15)}<span data-raw>${esc(S.reply.t)}</span><button class="ib" data-act="unreply" aria-label="Bỏ trả lời">${ic('x',16)}</button></div>`:''}${S.tray&&!isTu?`<div class="tray">${[['voice','mic','Tin thoại'],['plan','cal','Hẹn gặp'],['pair','chat','Câu hỏi đôi'],['cmode','mode','Chế độ chat']].map(([a,c,t])=>`<button data-act="${a}"><span>${ic(c,20)}</span>${t}</button>`).join('')}</div>`:''}<div class="comp">${isTu?'':`<button class="ib" data-act="tray" aria-label="Thêm" style="${S.tray?'background:var(--pri-soft);color:var(--pri)':''}">${ic('plus')}</button>`}<button class="ib" data-act="stkt" aria-label="Sticker" style="${S.stk?'background:var(--pri-soft);color:var(--pri)':''}">${ic('smile')}</button><input id="msg" placeholder="${wait?'Đợi lượt của '+p.name+' nhé':mode==='slow'?'Viết một lá thư…':'Nhắn gì đó dễ thương…'}" ${wait?'disabled':''} autocomplete="off" aria-label="Tin nhắn" value="${esc(S.draft)}"><button class="ib send" data-act="send" aria-label="Gửi">${ic('send',20)}</button></div>
  ${S.stk?stkPicker():''}</div>`},
 hoso(){const st=S.set;return `<div class="hdr"><h3 style="flex:1">Hồ sơ</h3><button class="ib" data-act="editp" aria-label="Chỉnh sửa hồ sơ">${ic('edit')}</button></div><div class="pad" style="padding-top:4px">
  <div class="card" style="padding:16px;display:flex;gap:14px;align-items:center"><div class="av mascot-ph" style="width:76px;height:76px;padding:4px">${mit('chao',68)}</div><div style="flex:1"><b style="font-size:19px">${ME.name}, ${ME.age}</b><p class="muted" style="font-size:14px">${ME.where} · Quê ${ME.home}</p>
@@ -911,6 +937,50 @@ const TRL=[
 ['Chỉ tên và tuổi hiện trên hồ sơ','Only your name and age are shown','资料上只显示名字和年龄','表示されるのは名前と年齢だけ','프로필에는 이름과 나이만 보여요'],
 ['Ảnh đại diện','Profile picture','头像','プロフィール画像','프로필 사진'],
 ['Xong','Done','完成','完了','완료'],
+['Thường','Normal','普通','ふつう','기본'],
+['Thư chậm','Slow letters','慢信','ゆっくり手紙','느린 편지'],
+['Không áp lực','No pressure','无压力','プレッシャーなし','부담 없이'],
+['Nhắn tự do, có “đã xem” và “đang gõ”.','Chat freely, with “seen” and “typing”.','自由聊天，显示“已读”和“正在输入”。','自由にチャット。「既読」と「入力中」を表示。','자유롭게 대화해요. “읽음”과 “입력 중”이 보여요.'],
+['Mỗi người một lượt, tin đến sau 30 phút. Không cần trả lời ngay.','One turn each, messages arrive after 30 minutes. No need to reply right away.','每人轮流一条，消息 30 分钟后送达。不用马上回复。','一人ずつ交互に。メッセージは30分後に届きます。すぐ返さなくて大丈夫。','한 사람씩 번갈아, 메시지는 30분 뒤에 도착해요. 바로 답하지 않아도 돼요.'],
+['Ẩn “đã xem” và “đang gõ”. Không ai bị hối thúc.','Hides “seen” and “typing”. Nobody feels rushed.','隐藏“已读”和“正在输入”。谁都不用着急。','「既読」と「入力中」を隠します。誰も急かされません。','“읽음”과 “입력 중”을 숨겨요. 아무도 재촉받지 않아요.'],
+['Chế độ chat','Chat mode','聊天模式','チャットモード','채팅 모드'],
+['Đổi lúc nào cũng được. Cả hai cùng thấy.','Change it anytime. You both see it.','随时可以改，双方都能看到。','いつでも変更OK。2人とも見えます。','언제든 바꿀 수 있어요. 둘 다 보여요.'],
+['Mỗi người một lượt','One turn each','每人轮流','一人ずつ交互','한 사람씩 번갈아'],
+['Ẩn đã xem, đang gõ','Seen and typing hidden','已隐藏已读和输入状态','既読・入力中を非表示','읽음·입력 중 숨김'],
+['Tin thoại','Voice note','语音','ボイス','음성 메시지'],
+['Hẹn gặp','Plan a date','约见面','会う約束','만남 약속'],
+['Câu hỏi đôi','Question for two','双人问答','ふたりの質問','둘만의 질문'],
+['Thêm','More','更多','その他','더보기'],
+['Xem chữ','Show text','显示文字','文字を見る','텍스트 보기'],
+['Ẩn chữ','Hide text','隐藏文字','文字を隠す','텍스트 숨기기'],
+['Trả lời xong mới thấy của nhau','Answers show once you both reply','双方都回答后才能看到','2人とも答えたら見られます','둘 다 답하면 공개돼요'],
+['Câu trả lời của cậu','Your answer','你的回答','あなたの答え','내 답'],
+['Khoá đáp án','Lock answer','锁定答案','答えを確定','답 잠그기'],
+['Cậu','You','你','あなた','나'],
+['Đang chờ trả lời','Waiting for their answer','等待对方回答','返事待ち','답을 기다리는 중'],
+['Chọn chỗ và giờ cả hai thấy ổn','Pick a place and time you both like','选一个双方都满意的地点和时间','2人に合う場所と時間を選ぼう','둘 다 괜찮은 장소와 시간을 골라요'],
+['Chọn xong, Leaf gợi ý cách hẹn an toàn.','Once you agree, Leaf suggests how to meet safely.','选好后，Leaf 会提示安全见面的方法。','決まったら、Leafが安全に会うコツを教えます。','정해지면 Leaf가 안전하게 만나는 법을 알려줘요.'],
+['Gửi lịch hẹn cho bạn thân','Send the plan to a friend','把约会安排发给好友','予定を友だちに送る','약속을 친구에게 보내기'],
+['Nơi công cộng, tự đi về. Búp sẽ hỏi thăm sau buổi hẹn.','Public place, get there and back on your own. Búp will check in afterwards.','公共场所，自己往返。之后 Búp 会来问候。','人の多い場所で、行き帰りは自分で。あとでBúpが様子を聞きます。','공공장소에서, 오가는 건 스스로. 만난 뒤 Búp이 안부를 물어볼게요.'],
+['Cà phê sách phố cổ','Book café in the Old Quarter','老城区书咖','旧市街のブックカフェ','구시가지 북카페'],
+['Đạp xe Hồ Tây','Cycling at West Lake','西湖骑车','西湖でサイクリング','서호 자전거'],
+['Bảo tàng Dân tộc học','Museum of Ethnology','民族学博物馆','民族学博物館','민족학 박물관'],
+['Sáng thứ Bảy','Saturday morning','周六上午','土曜の朝','토요일 오전'],
+['Chiều Chủ nhật','Sunday afternoon','周日下午','日曜の午後','일요일 오후'],
+['Nếu mai được bay đến một nơi bất kỳ, cậu chọn đâu?','If you could fly anywhere tomorrow, where would you go?','如果明天能飞去任何地方，你选哪里？','明日どこへでも行けるなら、どこを選ぶ？','내일 어디든 날아갈 수 있다면 어디로 갈래요?'],
+['Tuỳ chọn tin nhắn','Message options','消息选项','メッセージのオプション','메시지 옵션'],
+['Trả lời','Reply','回复','返信','답장'],
+['Thu hồi','Unsend','撤回','送信取消','보내기 취소'],
+['Bỏ trả lời','Cancel reply','取消回复','返信をやめる','답장 취소'],
+['Cậu đã thu hồi một tin nhắn','You unsent a message','你撤回了一条消息','メッセージの送信を取り消しました','메시지를 취소했어요'],
+['Tin nhắn đã được thu hồi','This message was unsent','消息已撤回','メッセージは取り消されました','취소된 메시지예요'],
+['Đã xem','Seen','已读','既読','읽음'],
+['đang gõ…','typing…','正在输入…','入力中…','입력 중…'],
+['Viết một lá thư…','Write a letter…','写一封信…','手紙を書く…','편지를 써요…'],
+['Lượt của cậu','Your turn','轮到你了','あなたの番','내 차례'],
+['Đã thu hồi. Leaf vẫn giữ bản sao 30 ngày nếu có báo cáo.','Unsent. Leaf keeps a copy for 30 days in case of a report.','已撤回。如有举报，Leaf 会保留副本 30 天。','取り消しました。通報に備えLeafは30日間コピーを保管します。','취소했어요. 신고에 대비해 Leaf가 30일 동안 사본을 보관해요.'],
+['Đã tạo link lịch hẹn. Gửi cho bạn thân qua app cậu muốn.','Plan link created. Send it to a friend with any app.','已生成约会链接，可用任意应用发给好友。','予定のリンクを作りました。好きなアプリで友だちに送ってね。','약속 링크를 만들었어요. 원하는 앱으로 친구에게 보내요.'],
+['Viết câu trả lời trước đã','Write your answer first','先写下你的回答','先に答えを書いてね','먼저 답을 써 주세요'],
 ];
 const ZD={'Bạch Dương':['Aries','白羊座','牡羊座','양자리'],'Sư Tử':['Leo','狮子座','獅子座','사자자리'],'Song Ngư':['Pisces','双鱼座','魚座','물고기자리'],'Xử Nữ':['Virgo','处女座','乙女座','처녀자리'],'Ma Kết':['Capricorn','摩羯座','山羊座','염소자리'],'Thiên Bình':['Libra','天秤座','天秤座','천칭자리']};
 const LIX={en:0,zh:1,ja:2,ko:3};
@@ -918,6 +988,13 @@ const TRM={};for(const r of TRL){for(const l in LIX){(TRM[l]=TRM[l]||{})[r[0]]=r
 const tw=(t,l)=>(TRM[l]&&TRM[l][t])||t;
 /* mẫu có biến: [regex, {en,zh,ja,ko}] — $1,$2 là phần giữ nguyên hoặc dịch qua tw */
 const PT=[
+[/^Đến lúc (\d\d:\d\d)$/,{en:'Arrives at $1',zh:'$1 送达',ja:'$1に届きます',ko:'$1 도착'}],
+[/^Thư đến lúc (\d\d:\d\d)$/,{en:'Letter arrived at $1',zh:'信件 $1 送达',ja:'$1に届いた手紙',ko:'$1에 도착한 편지'}],
+[/^Đợi lượt của (.+) nhé$/,{en:'Wait for $1’s turn',zh:'等$1回复',ja:'$1の番を待ってね',ko:'$1 님 차례를 기다려요'}],
+[/^(.+) chọn$/,{en:'$1’s pick',zh:'$1 选了',ja:'$1の選択',ko:'$1 선택'}],
+[/^Chốt: (.+), (.+)$/,{en:'Set: $T1, $T2',zh:'定了：$T1，$T2',ja:'決定：$T1、$T2',ko:'확정: $T1, $T2'}],
+[/^Thả cảm xúc (.+)$/,{en:'React $1',zh:'回应 $1',ja:'リアクション $1',ko:'반응 $1'}],
+[/^Đã bật chế độ “(.+)”\. Cả hai cùng thấy\.$/,{en:'“$T1” mode is on. You both see it.',zh:'已开启“$T1”模式，双方都能看到。',ja:'「$T1」モードをオンにしました。2人とも見えます。',ko:'“$T1” 모드를 켰어요. 둘 다 보여요.'}],
 [/^(.+) · Quê (.+)$/,{en:'$T1 · From $2',zh:'$T1 · 来自$2',ja:'$T1 · $2出身',ko:'$T1 · 고향 $2'}],
 [/^Quê (.+)$/,{en:'From $1',zh:'来自$1',ja:'$1出身',ko:'고향 $1'}],
 [/^Sticker (.+)$/,{en:'Sticker $T1',zh:'贴纸 $T1',ja:'スタンプ $T1',ko:'스티커 $T1'}],
@@ -982,9 +1059,29 @@ const SUGT={
 const OPT={
  ma:{vi:['{You} hay chụp film ở góc nào của Hà Nội nhất?','Quán cà phê có mèo nào {you} thích nhất, chỉ {me} với!','Tấm ảnh film {you} tự hào nhất là tấm nào?'],en:['Where in Hanoi do you shoot film most?','Which cat café is your favourite? Tell me!','Which film photo are you proudest of?'],zh:['你最常在河内哪里拍胶片？','你最喜欢哪家猫咖？告诉我吧！','你最得意的胶片照片是哪张？'],ja:['ハノイでよくフィルムを撮る場所は？','一番好きな猫カフェはどこ？教えて！','一番自信のあるフィルム写真は？'],ko:['하노이에서 필름 사진 제일 자주 찍는 곳은 어디예요?','제일 좋아하는 고양이 카페 알려줘요!','제일 자랑스러운 필름 사진은 뭐예요?']},
  dt:{vi:['Nếu đi chợ đêm, {you} sẽ chọn món lạ nào cho {me} thử?','{You} chạy bộ ở hồ nào vậy?','Podcast nào {you} đang nghe nhiều nhất?'],en:['At a night market, what strange dish would you pick for me?','Which lake do you run around?','Which podcast are you into lately?'],zh:['去夜市的话，你会给我挑什么奇特小吃？','你在哪个湖边跑步？','你最近最常听哪个播客？'],ja:['夜市なら、私にどんな珍しい料理を選ぶ？','どの湖の周りを走ってる？','最近よく聴いてるポッドキャストは？'],ko:['야시장에 가면 저한테 어떤 특이한 음식 골라줄 거예요?','어느 호수에서 달려요?','요즘 제일 많이 듣는 팟캐스트는요?']}};
-const UTR={"Đạp xe quanh Hồ Tây rồi tìm một quán cà phê có mèo.": ["Cycle around West Lake, then find a café with cats.", "绕西湖骑车，再找一家有猫的咖啡馆。", "西湖を自転車で一周して、猫のいるカフェを探す。", "서호를 자전거로 돌고 고양이 카페 찾기."], "Cuộn film rửa ra không bị cháy tấm nào.": ["A developed film roll with no burnt shots.", "冲洗出来的胶卷一张都没废。", "現像したフィルムが一枚も失敗してないこと。", "현상한 필름이 한 장도 안 날아갔을 때."], "Ăn bún chả rồi ngồi code chung ở thư viện Tạ Quang Bửu.": ["Eat bún chả, then code together at Tạ Quang Bửu library.", "吃完烤肉米线，一起去 Tạ Quang Bửu 图书馆写代码。", "ブンチャーを食べて、Tạ Quang Bửu図書館で一緒にコーディング。", "분짜 먹고 Tạ Quang Bửu 도서관에서 같이 코딩하기."], "Mình từng thức trắng để làm một game về con mèo.": ["I once stayed up all night making a game about a cat.", "我曾经熬了一整夜做一个关于猫的游戏。", "猫のゲームを作るために徹夜したことがある。", "고양이 게임 만들려고 밤샌 적 있어."], "Cùng luyện nói tiếng Hàn mỗi tối, sai thì cười chứ đừng chê.": ["Practice speaking Korean every evening. Laugh at mistakes, don’t judge.", "每晚一起练韩语口语，说错了就笑，不要嫌弃。", "毎晩一緒に韓国語を話す練習。間違えても笑って、けなさない。", "매일 저녁 같이 한국어 말하기 연습해요. 틀려도 웃어주고 놀리지 않기."], "Một bài ballad cũ của mẹ hay mở.": ["An old ballad my mom used to play.", "妈妈常放的一首老情歌。", "母がよくかけていた古いバラード。", "엄마가 자주 틀던 옛날 발라드."], "Đi chợ đêm, mỗi người chọn một món lạ cho người kia thử.": ["Go to a night market, each picks a strange dish for the other to try.", "逛夜市，各自挑一样奇怪的小吃给对方尝。", "夜市に行って、お互いに珍しい料理を選んで食べさせ合う。", "야시장 가서 서로 처음 보는 음식 하나씩 골라주기."], "Làm bánh mì sourdough, đã thất bại 4 lần.": ["Baking sourdough bread. Failed 4 times so far.", "做酸面包，已经失败 4 次了。", "サワードウパン作り。もう4回失敗した。", "사워도우 빵 만들기. 벌써 4번 실패했어."], "Cũng ghiền trà chanh vỉa hè và có một bộ phim muốn rủ người xem cùng.": ["Also hooked on street-side lemon tea, and have a movie to watch together.", "也爱路边柠檬茶，还有一部想约人一起看的电影。", "路上のレモンティーにハマってて、一緒に見たい映画がある。", "길거리 레몬티를 좋아하고, 같이 보고 싶은 영화가 있어."], "Lắm mồm, tốt bụng, mê ngủ.": ["Chatty, kind, loves sleep.", "话多、善良、爱睡觉。", "おしゃべり、優しい、寝るのが好き。", "수다쟁이, 착함, 잠꾸러기."], "Chào cậu! Thấy cậu cũng thích chụp film, cậu hay dùng máy gì thế?": ["Hi! I see you like film photography too. What camera do you use?", "你好！看你也喜欢拍胶片，你常用什么相机？", "こんにちは！フィルム写真好きなんだね。どのカメラを使ってる？", "안녕! 너도 필름 사진 좋아하네. 어떤 카메라 써?"], "Tớ dùng con Pentax cũ của bố, hơi nặng nhưng mê lắm": ["I use my dad’s old Pentax. A bit heavy but I love it.", "我用爸爸的旧 Pentax，有点重但超喜欢。", "父の古いPentaxを使ってる。ちょっと重いけど大好き。", "아빠의 오래된 Pentax 써. 좀 무겁지만 너무 좋아."], "Ồ xịn thế! Cuối tuần này nhóm tớ đi chụp ở phố đường tàu, cậu muốn đi cùng không?": ["Oh nice! My group is shooting at Train Street this weekend. Want to come?", "哇好酷！这周末我们组去火车街拍照，你要一起吗？", "いいね！今週末グループでトレインストリートに撮りに行くけど、一緒に来る？", "오 멋지다! 이번 주말에 우리 모임이 기찻길 거리에서 찍는데, 같이 갈래?"], "Haha đúng ý tớ luôn": ["Haha, exactly what I think", "哈哈，正合我意", "ハハ、まさにそれ", "하하 완전 내 생각이야"], "Thế 8 giờ sáng Chủ nhật nhé, nhóm có 5 người thôi": ["Sunday 8 a.m. then, only 5 of us", "那就周日早上 8 点，我们只有 5 个人", "じゃあ日曜の朝8時ね、5人だけだよ", "그럼 일요일 아침 8시, 5명뿐이야"], "Cậu đợi tớ tìm lại tấm đó đã": ["Wait, let me find that photo", "等我找一下那张照片", "その写真を探すからちょっと待って", "그 사진 찾아볼게 잠깐만"], "Chào em, anh làm bên tài chính, em xinh quá": ["Hi, I work in finance. You’re so pretty", "你好，我做金融的，你好漂亮", "こんにちは、金融の仕事をしてるよ。すごく可愛いね", "안녕, 나 금융 일 해. 너 정말 예쁘다"], "Anh có kênh đầu tư lãi 30%/tháng, em chuyển khoản thử 2 triệu anh hướng dẫn nhé": ["I have an investment channel with 30%/month returns. Transfer 2 million to try, I’ll guide you", "我有个月收益 30% 的投资渠道，你先转 200 万试试，我教你", "月30%の投資チャンネルがあるよ。試しに200万ドン振り込んで、教えるから", "월 30% 수익 투자 채널이 있어. 200만 동 이체해 봐, 내가 알려줄게"], "Tớ vừa trả lời câu hỏi của ngày rồi đó, vào xem đi": ["I just answered the question of the day, go check it", "我刚回答了今日问题，去看看吧", "今日の質問に答えたよ、見てみて", "오늘의 질문에 답했어, 보러 와"], "Kem que đậu xanh cổng trường, 2 nghìn một que.": ["Mung bean popsicles at the school gate, 2,000 đồng each.", "校门口的绿豆冰棍，两千越南盾一根。", "校門前の緑豆アイス、1本2000ドン。", "학교 앞 녹두 아이스크림, 하나에 2천 동."], "Bim bim tôm cay, ăn xong cay chảy nước mắt.": ["Spicy shrimp chips, so hot they make you cry.", "辣虾条，辣到流眼泪。", "辛いエビスナック、辛すぎて涙が出る。", "매운 새우칩, 너무 매워서 눈물 나."]};
+const UTR={"Chủ nhật này tớ rảnh, cậu muốn đi chụp ở Hồ Tây không?": ["I’m free this Sunday. Want to go shoot photos at West Lake?", "这周日我有空，想去西湖拍照吗？", "今度の日曜は空いてるよ。西湖に写真を撮りに行かない？", "이번 일요일에 시간 돼. 서호에 사진 찍으러 갈래?"], "Đà Lạt, để chụp film lúc sương sớm.": ["Đà Lạt, to shoot film in the morning mist.", "大叻，去拍清晨薄雾里的胶片。", "ダラット。朝もやの中でフィルムを撮りたい。", "달랏, 새벽 안개 속에서 필름 사진 찍으려고."],"Đạp xe quanh Hồ Tây rồi tìm một quán cà phê có mèo.": ["Cycle around West Lake, then find a café with cats.", "绕西湖骑车，再找一家有猫的咖啡馆。", "西湖を自転車で一周して、猫のいるカフェを探す。", "서호를 자전거로 돌고 고양이 카페 찾기."], "Cuộn film rửa ra không bị cháy tấm nào.": ["A developed film roll with no burnt shots.", "冲洗出来的胶卷一张都没废。", "現像したフィルムが一枚も失敗してないこと。", "현상한 필름이 한 장도 안 날아갔을 때."], "Ăn bún chả rồi ngồi code chung ở thư viện Tạ Quang Bửu.": ["Eat bún chả, then code together at Tạ Quang Bửu library.", "吃完烤肉米线，一起去 Tạ Quang Bửu 图书馆写代码。", "ブンチャーを食べて、Tạ Quang Bửu図書館で一緒にコーディング。", "분짜 먹고 Tạ Quang Bửu 도서관에서 같이 코딩하기."], "Mình từng thức trắng để làm một game về con mèo.": ["I once stayed up all night making a game about a cat.", "我曾经熬了一整夜做一个关于猫的游戏。", "猫のゲームを作るために徹夜したことがある。", "고양이 게임 만들려고 밤샌 적 있어."], "Cùng luyện nói tiếng Hàn mỗi tối, sai thì cười chứ đừng chê.": ["Practice speaking Korean every evening. Laugh at mistakes, don’t judge.", "每晚一起练韩语口语，说错了就笑，不要嫌弃。", "毎晩一緒に韓国語を話す練習。間違えても笑って、けなさない。", "매일 저녁 같이 한국어 말하기 연습해요. 틀려도 웃어주고 놀리지 않기."], "Một bài ballad cũ của mẹ hay mở.": ["An old ballad my mom used to play.", "妈妈常放的一首老情歌。", "母がよくかけていた古いバラード。", "엄마가 자주 틀던 옛날 발라드."], "Đi chợ đêm, mỗi người chọn một món lạ cho người kia thử.": ["Go to a night market, each picks a strange dish for the other to try.", "逛夜市，各自挑一样奇怪的小吃给对方尝。", "夜市に行って、お互いに珍しい料理を選んで食べさせ合う。", "야시장 가서 서로 처음 보는 음식 하나씩 골라주기."], "Làm bánh mì sourdough, đã thất bại 4 lần.": ["Baking sourdough bread. Failed 4 times so far.", "做酸面包，已经失败 4 次了。", "サワードウパン作り。もう4回失敗した。", "사워도우 빵 만들기. 벌써 4번 실패했어."], "Cũng ghiền trà chanh vỉa hè và có một bộ phim muốn rủ người xem cùng.": ["Also hooked on street-side lemon tea, and have a movie to watch together.", "也爱路边柠檬茶，还有一部想约人一起看的电影。", "路上のレモンティーにハマってて、一緒に見たい映画がある。", "길거리 레몬티를 좋아하고, 같이 보고 싶은 영화가 있어."], "Lắm mồm, tốt bụng, mê ngủ.": ["Chatty, kind, loves sleep.", "话多、善良、爱睡觉。", "おしゃべり、優しい、寝るのが好き。", "수다쟁이, 착함, 잠꾸러기."], "Chào cậu! Thấy cậu cũng thích chụp film, cậu hay dùng máy gì thế?": ["Hi! I see you like film photography too. What camera do you use?", "你好！看你也喜欢拍胶片，你常用什么相机？", "こんにちは！フィルム写真好きなんだね。どのカメラを使ってる？", "안녕! 너도 필름 사진 좋아하네. 어떤 카메라 써?"], "Tớ dùng con Pentax cũ của bố, hơi nặng nhưng mê lắm": ["I use my dad’s old Pentax. A bit heavy but I love it.", "我用爸爸的旧 Pentax，有点重但超喜欢。", "父の古いPentaxを使ってる。ちょっと重いけど大好き。", "아빠의 오래된 Pentax 써. 좀 무겁지만 너무 좋아."], "Ồ xịn thế! Cuối tuần này nhóm tớ đi chụp ở phố đường tàu, cậu muốn đi cùng không?": ["Oh nice! My group is shooting at Train Street this weekend. Want to come?", "哇好酷！这周末我们组去火车街拍照，你要一起吗？", "いいね！今週末グループでトレインストリートに撮りに行くけど、一緒に来る？", "오 멋지다! 이번 주말에 우리 모임이 기찻길 거리에서 찍는데, 같이 갈래?"], "Haha đúng ý tớ luôn": ["Haha, exactly what I think", "哈哈，正合我意", "ハハ、まさにそれ", "하하 완전 내 생각이야"], "Thế 8 giờ sáng Chủ nhật nhé, nhóm có 5 người thôi": ["Sunday 8 a.m. then, only 5 of us", "那就周日早上 8 点，我们只有 5 个人", "じゃあ日曜の朝8時ね、5人だけだよ", "그럼 일요일 아침 8시, 5명뿐이야"], "Cậu đợi tớ tìm lại tấm đó đã": ["Wait, let me find that photo", "等我找一下那张照片", "その写真を探すからちょっと待って", "그 사진 찾아볼게 잠깐만"], "Chào em, anh làm bên tài chính, em xinh quá": ["Hi, I work in finance. You’re so pretty", "你好，我做金融的，你好漂亮", "こんにちは、金融の仕事をしてるよ。すごく可愛いね", "안녕, 나 금융 일 해. 너 정말 예쁘다"], "Anh có kênh đầu tư lãi 30%/tháng, em chuyển khoản thử 2 triệu anh hướng dẫn nhé": ["I have an investment channel with 30%/month returns. Transfer 2 million to try, I’ll guide you", "我有个月收益 30% 的投资渠道，你先转 200 万试试，我教你", "月30%の投資チャンネルがあるよ。試しに200万ドン振り込んで、教えるから", "월 30% 수익 투자 채널이 있어. 200만 동 이체해 봐, 내가 알려줄게"], "Tớ vừa trả lời câu hỏi của ngày rồi đó, vào xem đi": ["I just answered the question of the day, go check it", "我刚回答了今日问题，去看看吧", "今日の質問に答えたよ、見てみて", "오늘의 질문에 답했어, 보러 와"], "Kem que đậu xanh cổng trường, 2 nghìn một que.": ["Mung bean popsicles at the school gate, 2,000 đồng each.", "校门口的绿豆冰棍，两千越南盾一根。", "校門前の緑豆アイス、1本2000ドン。", "학교 앞 녹두 아이스크림, 하나에 2천 동."], "Bim bim tôm cay, ăn xong cay chảy nước mắt.": ["Spicy shrimp chips, so hot they make you cry.", "辣虾条，辣到流眼泪。", "辛いエビスナック、辛すぎて涙が出る。", "매운 새우칩, 너무 매워서 눈물 나."]};
 const trU=t=>S.lang!=='vi'&&S.showTr&&UTR[t]?UTR[t][LIX[S.lang]]:'';
 const trH=t=>{const x=trU(t);return x?`<small class="trl" data-raw>${esc(x)}</small>`:''};
+const RX=['❤️','😂','😮','🥺','👍'];
+const CMODES=[['norm','Thường','Nhắn tự do, có “đã xem” và “đang gõ”.'],['slow','Thư chậm','Mỗi người một lượt, tin đến sau 30 phút. Không cần trả lời ngay.'],['calm','Không áp lực','Ẩn “đã xem” và “đang gõ”. Không ai bị hối thúc.']];
+const PAIRQ=['Nếu mai được bay đến một nơi bất kỳ, cậu chọn đâu?','Đà Lạt, để chụp film lúc sương sớm.'];
+const PLAN={place:['Cà phê sách phố cổ','Đạp xe Hồ Tây','Bảo tàng Dân tộc học'],time:['Sáng thứ Bảy','Chiều Chủ nhật']};
+const VOICE='Chủ nhật này tớ rảnh, cậu muốn đi chụp ở Hồ Tây không?';
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function msgView(m,i,p,id){
+ if(m.del)return `<div class="recall ${m.me?'me':''}">${ic('undo',14)}${m.me?'Cậu đã thu hồi một tin nhắn':'Tin nhắn đã được thu hồi'}</div>`;
+ if(m.voice)return `<div class="vbub ${m.me?'me':''}"><div class="vrow"><span class="vplay">${ic('play',16)}</span><span class="wave">${[6,12,18,10,16,22,14,8,18,12,20,9,15,7,13].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>${m.voice}</small></div><button class="vtx" data-act="vtx" data-i="${i}">${m.open?'Ẩn chữ':'Xem chữ'}</button>${m.open?`<p class="vt" data-raw>${esc(m.t)}${trH(m.t)}</p>`:''}</div>`;
+ if(m.pair){const x=m.pair;return `<div class="card2 pairc"><div class="c2h">${ic('chat',18)}<b>Câu hỏi đôi</b><small>Trả lời xong mới thấy của nhau</small></div><p class="pq">${x.q}</p>
+  ${x.mine?`<div class="pans"><div><small>Cậu</small><p data-raw>${esc(x.mine)}</p></div><div><small>${p.name}</small>${x.theirs?`<p data-raw>${esc(x.theirs)}${trH(x.theirs)}</p>`:`<p class="muted">${ic('lock',14)} Đang chờ trả lời</p>`}</div></div>`
+  :`<div class="pin"><input id="pairin" placeholder="Câu trả lời của cậu" autocomplete="off"><button class="btn b-pri b-sm" data-act="pairsend" data-i="${i}">Khoá đáp án</button></div>`}</div>`}
+ if(m.plan){const x=m.plan,done=x.mp!=null&&x.mt!=null&&x.tp===x.mp&&x.tt===x.mt;const opt=(k,arr,mine,theirs)=>`<div class="popts">${arr.map((t,j)=>`<button class="popt ${mine===j?'on':''}" data-act="pvote" data-k="${k}" data-v="${j}" data-i="${i}">${t}${theirs===j?`<span class="pv">${p.name} chọn</span>`:''}</button>`).join('')}</div>`;
+  return `<div class="card2 planc"><div class="c2h">${ic('cal',18)}<b>Hẹn gặp</b><small>Chọn chỗ và giờ cả hai thấy ổn</small></div>${opt('p',PLAN.place,x.mp,x.tp)}${opt('t',PLAN.time,x.mt,x.tt)}
+  ${done?`<div class="pdone">${ic('check',16)}<b>Chốt: ${PLAN.place[x.mp]}, ${PLAN.time[x.mt]}</b></div><div class="psafe"><button class="btn b-soft b-sm" data-act="pshare">${ic('shield',16)}Gửi lịch hẹn cho bạn thân</button><small>Nơi công cộng, tự đi về. Búp sẽ hỏi thăm sau buổi hẹn.</small></div>`:`<small class="muted">Chọn xong, Leaf gợi ý cách hẹn an toàn.</small>`}</div>`}
+ if(m.s!=null)return `<div class="bub stk ${m.me?'me':'them'}">${stkMsg(m.s)}</div>`;
+ const sel=S.msel===i&&S.cid===id;
+ return `<div class="bub ${m.me?'me':'them'} ${m.slow?'letter':''}" data-act="msel" data-i="${i}" role="button" tabindex="0" aria-label="Tuỳ chọn tin nhắn">${m.rep?`<span class="qrep">${esc(m.rep)}</span>`:''}${esc(m.t)}${m.tr&&S.lang!=='vi'&&S.showTr?`<small class="trl" data-raw>${esc(m.tr)}</small>`:trH(m.t)}</div>${m.slow?`<small class="slowt ${m.me?'me':''}">${ic('mail',13)}${m.me?'Đến lúc '+m.slow:'Thư đến lúc '+m.slow}</small>`:''}${m.rx?`<span class="rx ${m.me?'me':''}">${m.rx}</span>`:''}
+ ${sel?`<div class="mact ${m.me?'me':''}">${RX.map(e=>`<button data-act="react" data-v="${e}" data-i="${i}" aria-label="Thả cảm xúc ${e}">${e}</button>`).join('')}<button data-act="mreply" data-i="${i}" aria-label="Trả lời">${ic('reply',18)}</button>${m.me&&m.now&&Date.now()-m.now<120000?`<button data-act="recall" data-i="${i}" aria-label="Thu hồi">${ic('undo',18)}</button>`:''}</div>`:''}
+ ${!m.me&&risk(m.t)&&!m.nowarn?`<div class="flagin">${ic('alert',15)}${risk(m.t)==='harass'?'Tin này có lời lẽ khó chịu.':risk(m.t)==='off'?'Người kia rủ sang app khác. Cứ từ từ nhé.':'Tin có nhắc tới tiền. Đừng chuyển khoản cho người mới quen.'}<button data-act="report">Báo cáo</button></div>`:''}`}
 const lineSet=(set,id,lang)=>{const s=set[id]||set.def||set.ma;const arr=s[lang]||s.vi;return lang==='vi'&&byId(id)?arr.map(t=>fillP(t,byId(id))):arr};
 
 /* ---------- render phone ---------- */
@@ -996,6 +1093,7 @@ function render(){
   if(S.sheet==='report')sheet=`<div class="scrim" data-act="close">${reportSheet(S.rep)}</div>`;
   if(S.sheet==='send')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner('send')}</div></div>`;
   if(S.sheet==='harass'||S.sheet==='off')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner(S.sheet)}</div></div>`;
+  if(S.sheet==='cmode'){const cur=S.cmode[S.cid]||'norm';sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Chế độ chat"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Chế độ chat</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><p class="muted" style="font-size:14px">Đổi lúc nào cũng được. Cả hai cùng thấy.</p><div style="display:grid;gap:8px;margin-top:10px">${CMODES.map(([k,n,d])=>`<button class="opt ${cur===k?'on':''}" style="margin:0;align-items:flex-start" data-act="setmode" data-v="${k}"><span class="dot" style="margin-top:3px"></span><span><b style="display:block">${n}</b><small class="muted" style="font-weight:500;font-size:13px">${d}</small></span></button>`).join('')}</div></div></div>`}
   if(S.sheet==='themes'){const cur=S.ctheme[S.cid]||'leaf';sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Chủ đề trò chuyện"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Chủ đề trò chuyện</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><p class="muted" style="font-size:14px">Cả hai cùng thấy chủ đề mới.</p><div class="thg">${CTHEMES.map(([k,n,d])=>`<button class="thc ct-${k} ${cur===k?'on':''}" data-act="ctheme" data-v="${k}"><div class="pv"><i></i><i></i></div><b>${n}</b><small>${d}</small></button>`).join('')}</div></div></div>`}
   if(S.sheet==='lang')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div><h4>Ngôn ngữ</h4><p class="muted" style="font-size:14px;margin-bottom:10px">Bản demo dịch giao diện ứng dụng. Phần giới thiệu và tin nhắn do người dùng tự viết thì giữ nguyên.</p>${langPick(S.lang)}</div></div>`;
   if(S.sheet==='del')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div><div style="display:flex;justify-content:center">${mit('anui',96)}</div><h4 style="text-align:center">Xoá tài khoản?</h4><p class="muted" style="text-align:center;font-size:14px">Hồ sơ, ảnh và tin nhắn bị xoá hẳn sau 24 giờ. Đăng nhập lại trong 24 giờ để giữ tài khoản.</p><button class="btn b-dan full" style="margin-top:14px" data-act="delok">Xoá vĩnh viễn</button><button class="btn b-ghost full" data-act="close">Giữ lại tài khoản</button></div></div>`;
@@ -1015,7 +1113,7 @@ function render(){
 }
 let tt;
 function toast(t){S.toast=t;render();clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render()},2800)}
-function go(s){if(s!==S.scr){S.toast=null;if(s!=='chat')S.draft=''}S.scr=s;S.sheet=null;S.stk=false;render()}
+function go(s){if(s!==S.scr){S.toast=null;S.tray=false;S.msel=null;if(s!=='chat')S.draft=''}S.scr=s;S.sheet=null;S.stk=false;render()}
 const CTHEMES=[['leaf','Lá non','Mặc định, tươi mát'],['romance','Lãng mạn','Hồng phấn, tim bay nhẹ'],['vintage','Cổ kính','Giấy cũ, chữ có chân'],['mystic','Huyền bí','Đêm tím, trăng sao'],['autumn','Thu Hà Nội','Lá vàng, nắng hanh'],['ocean','Biển xanh','Sóng nhẹ, mát mắt'],['retro','Hoài cổ 8x','Máy chữ, viền đậm']];
 function repTarget(){const id=S.scr==='detail'?S.pid:S.scr==='chat'?S.cid:null;if(!id)return null;return id==='tu'?{id:'tu',name:'Tuấn'}:byId(id)?{id,name:byId(id).name}:null}
 function doBlock(msg){const t=repTarget();S.sheet=null;if(t){S.blocked.push(t.id);S.picks=S.picks.filter(x=>x!==t.id);S.newm=S.newm.filter(x=>x!==t.id)}
@@ -1024,9 +1122,9 @@ function send(text,force){
   const v=text.trim();if(!v)return;
   const rk=force?'':risk(v);
   if(rk){S.pending=v;S.sheet=rk==='money'?'send':rk;render();return}
-  const tr=S.sugTr&&S.sugTr.vi===v?S.sugTr.tr:null;S.chats[S.cid].push(tr?{me:1,t:v,tr}:{me:1,t:v});S.sugTr=null;S.sheet=null;S.draft='';const mi=document.getElementById('msg');if(mi)mi.value='';render();
-  if(S.cid==='ma'){const n=S.chats.ma.filter(x=>x.me&&x.t).length;S.typing=true;setTimeout(()=>{render()},50);
-    setTimeout(()=>{S.typing=false;S.chats.ma.push({t:REPLIES[n%REPLIES.length]});if(S.scr==='chat')render()},1300)}
+  const tr=S.sugTr&&S.sugTr.vi===v?S.sugTr.tr:null;const mode=S.cmode[S.cid]||'norm';const nm={me:1,t:v,now:Date.now()};if(tr)nm.tr=tr;if(S.reply&&S.reply.cid===S.cid){nm.rep=S.reply.t;S.reply=null}if(mode==='slow')nm.slow=hhmm(new Date(Date.now()+18e5));S.chats[S.cid].push(nm);S.sugTr=null;S.tray=false;S.msel=null;S.sheet=null;S.draft='';const mi=document.getElementById('msg');if(mi)mi.value='';render();
+  if(S.cid==='ma'){const n=S.chats.ma.filter(x=>x.me&&x.t).length,slow=mode==='slow';S.typing=!slow;setTimeout(()=>{render()},50);
+    setTimeout(()=>{S.typing=false;const r={t:REPLIES[n%REPLIES.length]};if(slow)r.slow=hhmm(new Date(Date.now()+36e5));S.chats.ma.push(r);if(S.scr==='chat')render()},slow?2600:1300)}
 }
 host.addEventListener('click',e=>{
   const a=e.target.closest('[data-go],[data-act]');
@@ -1064,6 +1162,21 @@ host.addEventListener('click',e=>{
    case 'stk':S.chats[S.cid].push({me:1,s:+v});render();break;
    case 'sug':{const vi=lineSet(SUGT,S.cid,'vi')[+v];S.draft=vi;{const i0=document.getElementById('msg');if(i0)i0.value=vi}S.sugTr=S.lang==='vi'?null:{vi,tr:lineSet(SUGT,S.cid,S.lang)[+v]};render();const i=document.getElementById('msg');if(i)i.focus();break}
    case 'trtog':S.showTr=!S.showTr;render();break;
+   case 'tray':S.tray=!S.tray;S.stk=false;render();break;
+   case 'msel':{const i=+a.dataset.i;S.msel=S.msel===i?null:i;render();break}
+   case 'react':{const m=S.chats[S.cid][+a.dataset.i];m.rx=m.rx===v?null:v;S.msel=null;render();break}
+   case 'mreply':{const m=S.chats[S.cid][+a.dataset.i];S.reply={cid:S.cid,t:m.t.length>60?m.t.slice(0,60)+'…':m.t};S.msel=null;render();const i=document.getElementById('msg');if(i)i.focus();break}
+   case 'unreply':S.reply=null;render();break;
+   case 'recall':{const m=S.chats[S.cid][+a.dataset.i];m.del=true;S.msel=null;toast('Đã thu hồi. Leaf vẫn giữ bản sao 30 ngày nếu có báo cáo.');break}
+   case 'voice':S.tray=false;S.chats[S.cid].push({me:1,voice:'0:06',t:VOICE});render();break;
+   case 'vtx':{const m=S.chats[S.cid][+a.dataset.i];m.open=!m.open;render();break}
+   case 'pair':S.tray=false;S.chats[S.cid].push({pair:{q:PAIRQ[0]}});render();break;
+   case 'pairsend':{const inp=document.getElementById('pairin');const t=inp&&inp.value.trim();if(!t){toast('Viết câu trả lời trước đã');break}const cid=S.cid,m=S.chats[cid][+a.dataset.i];m.pair.mine=t;render();setTimeout(()=>{m.pair.theirs=PAIRQ[1];if(S.scr==='chat')render()},1500);break}
+   case 'plan':S.tray=false;S.chats[S.cid].push({me:1,plan:{}});render();{const cid=S.cid,m=S.chats[cid][S.chats[cid].length-1];setTimeout(()=>{m.plan.tp=0;m.plan.tt=1;if(S.scr==='chat')render()},1200)}break;
+   case 'pvote':{const m=S.chats[S.cid][+a.dataset.i];m.plan[a.dataset.k==='p'?'mp':'mt']=+v;render();break}
+   case 'pshare':toast('Đã tạo link lịch hẹn. Gửi cho bạn thân qua app cậu muốn.');break;
+   case 'cmode':S.tray=false;S.stk=false;S.sheet='cmode';render();break;
+   case 'setmode':{const cur=S.cmode[S.cid]||'norm';if(cur!==v){S.cmode[S.cid]=v;S.chats[S.cid].push({sys:'Đã bật chế độ “'+CMODES.find(x=>x[0]===v)[1]+'”. Cả hai cùng thấy.'})}S.sheet=null;render();break}
    case 'send':send(document.getElementById('msg').value);break;
    case 'cancelSend':S.draft=S.pending;S.sheet=null;render();{const i=document.getElementById('msg');if(i){i.focus()}}break;
    case 'forceSend':send(S.pending,true);break;
