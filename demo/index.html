@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf giao diện demo</title>
+<meta name="claude:search" content="Bản demo giao diện cho Leaf, một web hẹn hò và kết bạn cho sinh viên và người đi làm trẻ. Gồm trang giới thiệu, một khung điện thoại bấm thử được với gợi ý hằng ngày, hồ sơ, màn ghép đôi, phòng chơi, trò chuyện có sticker và cài đặt riêng tư, cùng thư viện thành phần ở cả chế độ sáng và tối. Tông xanh lá trên nền sương nhạt, điểm hồng hoa, với linh vật chồi lá tròn tên Búp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,.lt{--bg:#F5F8EE;--bg2:#E6F0DA;--surf:#FFFFFF;--surf2:#EEF4E6;--ink:#1D2A21;--mut:#55665A;--line:#D8E3CD;
+--pri:#2D7A4C;--pri2:#7CC48E;--on-pri:#FFFFFF;--pri-soft:#D9EFDC;--plum:#B0432A;--plum-soft:#FBE4DC;
+--safe:#1D6B87;--safe-soft:#DAEEF5;--warn:#9A4A06;--warn-soft:#FFEBCF;--dan:#B42318;--dan-soft:#FDE3E0;
+--sh:0 1px 2px rgba(30,60,35,.06),0 8px 24px rgba(40,80,45,.10);--band:#1F4A31;--on-band:#F1F7EA}
+.dk{--bg:#111915;--bg2:#17211B;--surf:#1B2620;--surf2:#24302A;--ink:#E9F2E5;--mut:#A3B3A7;--line:#2E3C33;
+--pri:#8FD39C;--pri2:#8FD39C;--on-pri:#0F2418;--pri-soft:#1E3A27;--plum:#FF9F86;--plum-soft:#3C2420;
+--safe:#7CC8E0;--safe-soft:#163440;--warn:#F5B454;--warn-soft:#3D2A12;--dan:#FF8A80;--dan-soft:#45201D;
+--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--band:#16301F;--on-band:#E9F2E5}
+:root[data-theme=dark]{--bg:#111915;--bg2:#17211B;--surf:#1B2620;--surf2:#24302A;--ink:#E9F2E5;--mut:#A3B3A7;--line:#2E3C33;
+--pri:#8FD39C;--pri2:#8FD39C;--on-pri:#0F2418;--pri-soft:#1E3A27;--plum:#FF9F86;--plum-soft:#3C2420;
+--safe:#7CC8E0;--safe-soft:#163440;--warn:#F5B454;--warn-soft:#3D2A12;--dan:#FF8A80;--dan-soft:#45201D;
+--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--band:#16301F;--on-band:#E9F2E5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111915;--bg2:#17211B;--surf:#1B2620;--surf2:#24302A;--ink:#E9F2E5;--mut:#A3B3A7;--line:#2E3C33;
+--pri:#8FD39C;--pri2:#8FD39C;--on-pri:#0F2418;--pri-soft:#1E3A27;--plum:#FF9F86;--plum-soft:#3C2420;
+--safe:#7CC8E0;--safe-soft:#163440;--warn:#F5B454;--warn-soft:#3D2A12;--dan:#FF8A80;--dan-soft:#45201D;
+--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);--band:#16301F;--on-band:#E9F2E5}}
+.lt{color-scheme:light}.dk{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:12px}
+svg{display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--mut)}
+
+/* top nav */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.top nav a:hover{background:var(--pri-soft)}.logo{flex:none;white-space:nowrap}@media(max-width:520px){.top nav a{padding:10px 8px;font-size:14px}.top .wrap{gap:4px}}
+
+/* hero */
+.hero{background:var(--bg2);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.hero p.lead{font-size:18px;margin-top:18px;max-width:34em;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.art{position:relative;aspect-ratio:1/0.92;max-height:520px}
+.blob{position:absolute;border-radius:50%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:460px;width:100%;margin:0 auto}}
+
+/* features band */
+.feat{background:var(--band);color:var(--on-band)}
+.feat h2,.sec h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.fgrid article{background:rgba(255,255,255,.07);border-radius:24px;padding:22px}
+.fgrid .fi{width:48px;height:48px;border-radius:16px;background:#BFE6B8;color:#163322;display:grid;place-items:center;margin-bottom:14px}
+.fgrid h3{font-size:19px;margin-bottom:6px}
+.fgrid p{opacity:.85;font-size:15px}
+@media(max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.flow div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--surf);border-radius:24px;padding:18px 14px;box-shadow:var(--sh)}
+.flow b{font-size:17px}.flow span{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* demo */
+.demo .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.side h2{margin-bottom:10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.jump button{border:1.5px solid var(--line);background:var(--surf);border-radius:999px;padding:10px 14px;font-weight:600;font-size:14px;min-height:44px}
+.jump button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.notes{margin-top:24px;display:grid;gap:10px}
+.notes div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.notes svg{flex:none;color:var(--safe);margin-top:2px}
+@media(max-width:900px){.demo .wrap{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+
+/* phone frame */
+.phone{width:min(390px,100%);height:min(800px,86vh);min-height:640px;background:var(--bg);color:var(--ink);border-radius:44px;border:10px solid #18211B;box-shadow:0 30px 60px rgba(20,50,30,.25);position:relative;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.sbar{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:700}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.bnav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surf);border-top:1px solid var(--line);padding:6px 6px 14px}
+.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:6px 0;min-height:48px;border-radius:14px}
+.bnav button.on{color:var(--pri)}
+.bnav button.on svg{background:var(--pri-soft);border-radius:999px;padding:2px 12px;box-sizing:content-box}
+.pad{padding:12px 18px 24px}
+.hdr{display:flex;align-items:center;gap:10px;padding:8px 18px 4px}
+.hdr h3{font-size:22px;font-weight:800;flex:1}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf2);display:grid;place-items:center;flex:none;color:var(--ink)}
+
+/* components */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.b-pri{background:var(--pri);color:var(--on-pri)}
+.b-sec{background:transparent;border-color:var(--plum);color:var(--plum)}
+.b-soft{background:var(--surf2);color:var(--ink)}
+.b-dan{background:var(--dan);color:var(--on-pri)}
+.b-ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.b-sm{min-height:44px;padding:0 16px;font-size:14px}
+.full{width:100%}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:3px 10px 3px 7px;border-radius:999px;white-space:nowrap}
+.bd-safe{background:var(--safe-soft);color:var(--safe)}
+.bd-plum{background:var(--plum-soft);color:var(--plum)}
+.bd-pri{background:var(--pri-soft);color:var(--pri)}
+.bd-warn{background:var(--warn-soft);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;min-height:40px}
+.chip.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:700}
+.av{position:relative;border-radius:50%;overflow:hidden;flex:none;background:var(--pri-soft)}
+.av>svg{width:100%;height:100%}
+.av.blur>svg{filter:blur(9px);transform:scale(1.2)}
+.lockov{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(25,40,30,.25)}
+.card{background:var(--surf);border-radius:24px;box-shadow:var(--sh)}
+.pcard{overflow:hidden;margin-bottom:16px}
+.pcard .ph{position:relative;height:210px;overflow:hidden;cursor:pointer}
+.pcard .ph>svg,.fsv>svg{width:100%;height:100%}
+.pcard .ph .meta{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(12,25,16,.75));color:#fff}
+.pcard .meta h4{font-size:22px;font-weight:800}
+.pcard .meta p{font-size:14px;opacity:.92;display:flex;align-items:center;gap:4px}
+.pcard .bd{padding:14px 16px 16px;display:grid;gap:12px}
+.prompt{background:var(--surf2);border-radius:16px;padding:12px 14px}
+.prompt small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.prompt p{font-weight:600;font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.acts .btn{padding:0 12px;white-space:nowrap}
+.mascot-ph{background:linear-gradient(160deg,#E4F4DA,#C9E8C0)}
+.dk .mascot-ph{background:linear-gradient(160deg,#25402D,#1C3324)}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:100%}
+.chead{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--surf)}
+.chead .nm{flex:1;line-height:1.2}.chead .nm b{display:block;font-size:16px}.chead .nm small{color:var(--mut);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.bub{max-width:78%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.45;animation:pop .2s ease-out}
+.bub.them{background:var(--surf);box-shadow:var(--sh);border-bottom-left-radius:6px;align-self:flex-start}
+.bub.me{background:var(--pri);color:var(--on-pri);border-bottom-right-radius:6px;align-self:flex-end}
+.bub.stk{background:none!important;box-shadow:none;padding:0}
+.sys{align-self:center;font-size:13px;color:var(--mut);background:var(--surf2);padding:6px 12px;border-radius:999px;text-align:center;max-width:90%}
+.tm{font-size:12px;color:var(--mut);align-self:center}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.sug{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.sug button{flex:none;scroll-snap-align:start;border:1.5px dashed var(--pri);background:var(--pri-soft);color:var(--ink);border-radius:16px;padding:8px 12px;font-size:14px;max-width:240px;text-align:left;min-height:44px}
+.sug .lbl{flex:none;align-self:center;font-size:12px;font-weight:700;color:var(--pri);display:flex;align-items:center;gap:4px}
+.comp{display:flex;align-items:center;gap:6px;padding:8px 10px 12px;background:var(--surf);border-top:1px solid var(--line)}
+.comp input{flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px}
+.comp input:focus{outline:none;border-color:var(--pri)}
+.send{background:var(--pri);color:var(--on-pri)}
+.stkp{background:var(--surf);border-top:1px solid var(--line);padding:10px 12px 12px}
+.stkp .tabs{display:flex;gap:6px;margin-bottom:8px}
+.stkp .tabs span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surf2)}
+.stkp .tabs span.on{background:var(--pri-soft);color:var(--pri)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sgrid button{border:0;background:var(--surf2);border-radius:16px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:0;min-height:44px}
+.sgrid small{font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
+.stkmsg{display:flex;flex-direction:column;align-items:center}
+.stkmsg span{font-size:13px;font-weight:800;background:var(--surf);color:var(--ink);padding:2px 10px;border-radius:999px;margin-top:-6px;box-shadow:var(--sh)}
+.gev{align-self:stretch;background:var(--plum-soft);border-radius:20px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.gev p{flex:1;font-size:14px}.gev b{color:var(--plum)}
+.imgblur{flex:none;width:180px;height:140px;border-radius:18px;overflow:hidden;position:relative;align-self:flex-start;border:0;padding:0;background:none}
+.imgblur>svg{width:100%;height:100%;filter:blur(12px);transform:scale(1.2)}
+.imgblur .lockov{flex-direction:column;font-size:12px;font-weight:700;text-align:center;padding:8px;background:rgba(25,40,30,.45)}
+
+/* safety banner */
+.warnc{background:var(--warn-soft);border:2px solid var(--warn);border-radius:24px;padding:16px;display:grid;gap:10px}
+.warnc .row{display:flex;gap:12px;align-items:flex-start}.warnc .row>svg{flex:none}
+.warnc h4{font-size:17px;color:var(--warn);font-weight:800}
+.warnc p{font-size:14px}
+.warnc .acts2{display:flex;flex-wrap:wrap;gap:8px}
+
+/* sheet & toast */
+.scrim{position:absolute;inset:0;background:rgba(12,25,16,.45);z-index:30;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{background:var(--surf);width:100%;border-radius:28px 28px 0 0;padding:10px 18px 22px;max-height:85%;overflow-y:auto;animation:up .25s ease-out}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h4{font-size:19px;font-weight:800;margin-bottom:4px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:8px;text-align:left;font-weight:600;font-size:15px;min-height:52px}
+.opt.on{border-color:var(--pri);background:var(--pri-soft)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--mut);flex:none}
+.opt.on .dot{border:6px solid var(--pri)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.toast{position:absolute;left:14px;right:14px;bottom:86px;z-index:40;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;animation:up .25s ease-out;box-shadow:var(--sh)}
+.toast.static{position:static;animation:none}
+
+/* misc */
+.qc{perspective:900px;cursor:pointer;border:0;background:none;padding:0;width:100%;text-align:left}
+.qc .in{position:relative;height:170px;transition:transform .45s;transform-style:preserve-3d}
+.qc.on .in{transform:rotateY(180deg)}
+.qc .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.qc .fr{background:var(--plum);color:#fff}
+.dk .qc .fr{color:#1D2A21}
+.qc .bk{background:var(--surf);box-shadow:var(--sh);transform:rotateY(180deg)}
+.qc .fr h4{font-size:20px;line-height:1.3;font-weight:800}
+.qc small{font-size:13px;font-weight:600;opacity:.85}
+.gframe{border-radius:24px;overflow:hidden;background:var(--surf);box-shadow:var(--sh)}
+.gframe .gh{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--plum-soft);font-weight:700;font-size:14px;color:var(--plum)}
+.gframe .gh span{margin-left:auto;font-weight:600;color:var(--mut)}
+.gframe .gb{padding:16px;display:grid;gap:12px}
+.gframe .q{font-size:20px;font-weight:800;text-align:center}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopt{border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:16px 10px;font-weight:700;font-size:16px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.gopt.on{border-color:var(--pri);background:var(--pri-soft)}
+.gopt small{font-weight:600;font-size:12px;color:var(--mut)}
+.compat{border-radius:24px;padding:16px;background:linear-gradient(135deg,var(--pri-soft),var(--plum-soft))}
+.compat .top2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.compat .pct{font-size:40px;font-weight:800;color:var(--pri);line-height:1}
+.compat .bar{height:10px;border-radius:9px;background:rgba(255,255,255,.6);margin:12px 0 8px;overflow:hidden}
+.dk .compat .bar{background:rgba(0,0,0,.25)}
+.compat .bar i{display:block;height:100%;border-radius:9px;background:var(--pri)}
+.compat .fun{font-size:13px;font-weight:700;color:var(--plum);display:flex;align-items:center;gap:4px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 16px}
+.empty h4{font-size:19px;font-weight:800}.empty p{color:var(--mut);font-size:15px;max-width:26em}
+.sw{width:52px;height:32px;border-radius:999px;border:0;background:var(--line);position:relative;flex:none;transition:background .2s;box-shadow:0 0 0 6px transparent;margin:6px 0}
+.sw::before{content:"";position:absolute;inset:-6px}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--safe)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set .tx{flex:1}.set .tx b{display:block;font-size:15px;font-weight:600}.set .tx small{color:var(--mut);font-size:13px;display:block;line-height:1.35}
+.set .ico{width:40px;height:40px;border-radius:12px;background:var(--surf2);display:grid;place-items:center;flex:none}
+.grp{background:var(--surf);border-radius:20px;padding:4px 14px;margin-top:10px;box-shadow:var(--sh)}
+.grp .set:last-child{border-bottom:0}
+.grp-t{font-size:13px;font-weight:700;color:var(--mut);margin:18px 4px 0}
+.prog{height:8px;border-radius:9px;background:var(--surf2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.langs{display:grid;gap:8px}
+.lang{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--surf);border-radius:16px;padding:10px 14px;font-weight:600;min-height:52px;text-align:left;width:100%}
+.lang.on{border-color:var(--pri);background:var(--pri-soft)}
+.lang .code{width:36px;height:36px;border-radius:10px;background:var(--surf2);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.lang.on .code{background:var(--pri);color:var(--on-pri)}
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.otp span{height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);display:grid;place-items:center;font-size:22px;font-weight:800}
+.otp span.on{border-color:var(--pri)}
+.field{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surf);border-radius:16px;padding:0 14px;height:56px}
+.field b{padding-right:10px;border-right:1px solid var(--line)}
+.field input{border:0;background:none;flex:1;font-size:17px;height:100%}
+.field input:focus{outline:none}
+.mlist{display:grid;gap:4px}
+.mrow{display:flex;gap:12px;align-items:center;padding:10px 8px;border-radius:18px;border:0;background:none;width:100%;text-align:left}
+.mrow:hover{background:var(--surf2)}
+.mrow .tx{flex:1;line-height:1.3}.mrow b{font-size:16px}.mrow small{display:block;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .dotn{width:10px;height:10px;border-radius:50%;background:var(--pri);flex:none}
+.gl{display:grid;gap:10px}
+.gitem{display:flex;gap:12px;align-items:center;background:var(--surf);border-radius:20px;padding:12px;box-shadow:var(--sh);border:0;width:100%;text-align:left}
+.gitem .gi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.gitem b{display:block;font-size:15px}.gitem small{color:var(--mut);font-size:13px}
+.match{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;background:linear-gradient(180deg,var(--pri-soft),var(--bg) 70%);position:relative;overflow:hidden}
+.match h3{font-size:28px;font-weight:800;line-height:1.15}
+.pair{display:flex;align-items:center;margin:18px 0 6px}
+.pair .av{border:4px solid var(--surf);box-shadow:var(--sh)}
+.pair .av+.av{margin-left:-18px}
+.float{position:absolute;color:var(--pri2);opacity:.6;animation:rise 6s linear infinite}
+@keyframes rise{from{transform:translateY(40px);opacity:0}20%{opacity:.6}to{transform:translateY(-520px);opacity:0}}
+.opener{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surf);border-radius:18px;padding:12px 14px;font-size:15px;margin-top:8px;font-weight:500;min-height:48px}
+.opener:hover{border-color:var(--pri)}
+.detail .hero2{position:relative;height:330px}
+.detail .hero2>svg{width:100%;height:100%}
+.detail .hero2 .ib{position:absolute;top:10px;background:rgba(255,255,255,.85);color:#1D2A21}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumb{height:104px;border-radius:16px;overflow:hidden;position:relative}
+.thumb>svg{width:100%;height:100%}
+.thumb.lk>svg{filter:blur(10px);transform:scale(1.2)}
+.thumb .lockov{flex-direction:column;font-size:11px;font-weight:700;gap:2px;text-align:center;background:rgba(25,40,30,.4)}
+.sticky-acts{position:sticky;bottom:0;padding:12px 18px 14px;background:linear-gradient(transparent,var(--bg) 30%)}
+.kv{display:flex;flex-wrap:wrap;gap:6px}
+.sect-t{font-size:15px;font-weight:800;margin:18px 0 8px}
+
+/* gallery */
+.sec{background:var(--bg)}
+.gal{margin-top:28px;display:grid;gap:18px}
+.grow{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.grow>header{padding:20px;background:var(--surf);border-right:1px solid var(--line)}
+.grow>header h3{font-size:18px;font-weight:800}
+.grow>header p{font-size:14px;color:var(--mut);margin-top:4px}
+.cell{padding:20px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:12px;position:relative}
+.cell::before{content:attr(data-m);font-size:12px;font-weight:700;color:var(--mut)}
+.cellrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:1000px){.grow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grow>header{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:640px){.grow{grid-template-columns:minmax(0,1fr)}}
+.swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.swc{border-radius:16px;overflow:hidden;background:var(--surf);border:1px solid var(--line)}
+.swc i{display:block;height:52px}
+.swc div{padding:6px 8px;font-size:12px;line-height:1.3}
+.swc b{display:block;font-size:13px}
+.ts>*{line-height:1.2}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mgrid div{display:flex;flex-direction:column;align-items:center;background:var(--surf);border-radius:18px;padding:8px 4px;font-size:13px;font-weight:700}
+.radii{display:flex;gap:10px;flex-wrap:wrap}
+.radii div{width:64px;height:64px;background:var(--surf);box-shadow:var(--sh);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut)}
+footer{background:var(--band);color:var(--on-band)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer p{font-size:14px;opacity:.85}
+
+#ung-dung{scroll-margin-top:72px}
+.phone:lang(zh){font-family:"Be Vietnam Pro","Noto Sans SC",sans-serif}.phone:lang(ja){font-family:"Be Vietnam Pro","Noto Sans JP",sans-serif}.phone:lang(ko){font-family:"Be Vietnam Pro","Noto Sans KR",sans-serif}
+.agein{width:96px;min-height:44px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;font:inherit;font-size:16px;background:var(--surf);color:var(--ink)}
+.stkp .tabs span.soon{opacity:.55}
+.rtext{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;font:inherit;font-size:16px;background:var(--surf2);color:var(--ink);resize:vertical}
+.rtext:focus{outline:2px solid var(--pri);border-color:transparent}
+.imgrep{align-self:flex-start;font-size:13px;font-weight:700;color:var(--dan);background:none;border:0;padding:8px 2px;min-height:44px;display:flex;gap:6px;align-items:center}
+.flagin{align-self:flex-start;max-width:86%;font-size:13px;background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.flagin button{border:0;background:none;color:var(--dan);font-weight:700;font-size:13px;min-height:36px;padding:0 4px}
+/* feedback */
+.rate{display:flex;justify-content:space-between;gap:4px}
+.rate button{flex:1;border:2px solid transparent;background:var(--surf);border-radius:18px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:700;color:var(--mut);min-height:44px}
+.rate button.on{border-color:var(--pri);background:var(--pri-soft);color:var(--ink)}
+.fbq{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.fbq button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf);padding:0 14px;font-weight:700;color:var(--ink);display:flex;gap:6px;align-items:center}
+/* chat themes */
+.chat{--cbg:var(--bg);--cme:var(--pri);--con-me:var(--on-pri);--cthem:var(--surf);--con-them:var(--ink);--csys:var(--surf2);--csys-ink:var(--mut);--cfont:inherit;--cdeco:none}
+.chat .msgs{background:var(--cdeco),var(--cbg);background-attachment:local}
+.chat .bub{font-family:var(--cfont)}
+.chat .bub.me{background:var(--cme);color:var(--con-me)}
+.chat .bub.them{background:var(--cthem);color:var(--con-them)}
+.chat .msgs .sys,.chat .msgs .tm{background:var(--csys);color:var(--csys-ink)}
+.ct-romance{--cbg:#FFF1F3;--cme:#C2185B;--con-me:#fff;--cthem:#fff;--con-them:#4A1F2E;--csys:#FBD9E2;--csys-ink:#7A2E46;--cfont:'Lora',Georgia,serif;
+ --cdeco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M20 22c0-4 5-6 7-2c2-4 7-2 7 2c0 5-7 9-7 9s-7-4-7-9z' fill='%23F7B6C8' opacity='.55'/%3E%3Ccircle cx='68' cy='62' r='4' fill='%23F7B6C8' opacity='.45'/%3E%3Cpath d='M62 18q6-6 10 0q-4 6-10 0z' fill='%23E98AA8' opacity='.35'/%3E%3C/svg%3E")}
+.ct-vintage{--cbg:#F3E7CF;--cme:#6B4423;--con-me:#FFF6E6;--cthem:#FFF9EC;--con-them:#3B2A1A;--csys:#E6D4B0;--csys-ink:#5A4128;--cfont:'Lora',Georgia,serif;
+ --cdeco:repeating-linear-gradient(0deg,rgba(120,85,40,.05) 0 1px,transparent 1px 26px)}
+.ct-vintage .bub{border:1px solid rgba(90,60,30,.25)}
+.ct-mystic{--cbg:#1B1433;--cme:#7E57C2;--con-me:#fff;--cthem:#2C2350;--con-them:#EDE7FF;--csys:#2C2350;--csys-ink:#CBBEF5;--cfont:inherit;
+ --cdeco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23E8DDFF'%3E%3Ccircle cx='12' cy='20' r='1.2' opacity='.8'/%3E%3Ccircle cx='70' cy='12' r='.9' opacity='.6'/%3E%3Ccircle cx='100' cy='60' r='1.4' opacity='.7'/%3E%3Ccircle cx='40' cy='90' r='1' opacity='.5'/%3E%3Cpath d='M88 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' opacity='.55'/%3E%3C/g%3E%3Cpath d='M30 50a10 10 0 1 0 8 -16a8 8 0 1 1 -8 16z' fill='%23B39DDB' opacity='.35'/%3E%3C/svg%3E")}
+.ct-mystic .chead,.ct-mystic .comp,.ct-mystic .sug,.ct-mystic .stkp{background:#231A40;color:#EDE7FF;border-color:#3A2F66}
+.ct-mystic .chead .nm small{color:#CBBEF5}.ct-mystic .comp input{background:#2C2350;color:#EDE7FF}
+.ct-mystic .sug button{background:#2C2350;color:#EDE7FF;border-color:#9F86E0}.ct-mystic .sug .lbl{color:#CBBEF5}
+.ct-autumn{--cbg:#FDF3E1;--cme:#B5541B;--con-me:#fff;--cthem:#fff;--con-them:#40240F;--csys:#F6DDB8;--csys-ink:#6B3B14;
+ --cdeco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cpath d='M20 30c8-10 20-8 22 2c-10 6-18 6-22-2z' fill='%23E9A13B' opacity='.4'/%3E%3Cpath d='M80 80c6-9 16-7 18 2c-8 5-15 5-18-2z' fill='%23C8602A' opacity='.3'/%3E%3C/svg%3E")}
+.ct-ocean{--cbg:#E8F4F8;--cme:#0B5E7A;--con-me:#fff;--cthem:#fff;--con-them:#0E2F3B;--csys:#CBE6EF;--csys-ink:#185068;
+ --cdeco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cpath d='M0 30q20-10 40 0t40 0t40 0t40 0' fill='none' stroke='%239CCFDF' stroke-width='2' opacity='.5'/%3E%3C/svg%3E")}
+.ct-retro{--cbg:#FFF8E7;--cme:#1F6F5C;--con-me:#FFF8E7;--cthem:#FFE9B8;--con-them:#2B2418;--csys:#F3D9A4;--csys-ink:#5C4314;--cfont:'Courier New',monospace;
+ --cdeco:radial-gradient(rgba(180,120,40,.12) 1.2px,transparent 1.3px) 0 0/16px 16px}
+.ct-retro .bub{border:2px solid #2B2418;box-shadow:3px 3px 0 #2B2418}
+.chat .comp .send{background:var(--cme);color:var(--con-me)}
+.thg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.thc{border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;background:var(--surf);text-align:left;color:var(--ink)}
+.thc.on{border-color:var(--pri)}
+.thc .pv{height:84px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 10px;background:var(--cdeco),var(--cbg)}
+.thc .pv i{display:block;height:14px;border-radius:8px}
+.thc .pv i:first-child{width:62%;background:var(--cthem)}.thc .pv i:last-child{width:52%;align-self:flex-end;background:var(--cme)}
+.thc b{display:block;font-size:14px;padding:8px 10px 0}.thc small{display:block;font-size:12px;color:var(--mut);padding:0 10px 8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" id="logo"></a>
+  <nav aria-label="Mục chính"><a href="#gioi-thieu">Giới thiệu</a><a href="#ung-dung">Bản demo</a><a href="#thanh-phan">Thành phần</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero band" id="gioi-thieu"><div class="wrap">
+  <div>
+    <span class="badge bd-plum" style="margin-bottom:18px">Dành cho sinh viên và người đi làm trẻ ở Hà Nội</span>
+    <h1>Làm quen chậm rãi, gặp đúng người hợp mình</h1>
+    <p class="lead">Không quẹt, không đếm ngược, không ép phải đăng ảnh thật. Bạn nhận vài gợi ý mỗi ngày, cả hai cùng muốn mới nhắn tin, rồi chơi vài trò nhỏ để hiểu nhau hơn.</p>
+    <div class="cta"><a class="btn b-pri" href="#ung-dung">Bấm thử bản demo</a><a class="btn b-sec" href="#thanh-phan">Xem bộ thành phần</a></div>
+  </div>
+  <div class="art" id="heroArt" aria-hidden="true"></div>
+</div></section>
+
+<section class="feat band"><div class="wrap">
+  <h2>Bốn điều Leaf giữ cho bạn</h2>
+  <div class="fgrid" id="feats"></div>
+</div></section>
+
+<section class="band" style="background:var(--bg)"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800">Từ người lạ thành người thân quen</h2>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="demo band" id="ung-dung" style="background:var(--bg2)"><div class="wrap">
+  <div id="phoneHost"></div>
+  <div class="side">
+    <h2 style="font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800">Bản demo bấm thử được</h2>
+    <p class="muted" style="max-width:36em">Bấm trực tiếp trong khung điện thoại như dùng app thật, hoặc nhảy nhanh tới từng màn bên dưới. Thử gõ "chuyển khoản" trong khung chat để xem cảnh báo an toàn, và bật Giao diện tối trong mục Hồ sơ.</p>
+    <div class="jump" id="jump"></div>
+    <div class="notes" id="notes"></div>
+    <p class="muted" style="font-size:13px;margin-top:18px">Tên, trường, tin nhắn và ảnh minh hoạ đều là dữ liệu mẫu, chưa nối backend.</p>
+  </div>
+</div></section>
+
+<section class="sec band" id="thanh-phan"><div class="wrap">
+  <h2>Bộ thành phần, sáng và tối cạnh nhau</h2>
+  <p class="muted" style="margin-top:10px;max-width:44em">Tương đương trang /dev/ui trong Prompt 2. Mỗi hàng là một thành phần, bên trái chế độ sáng, bên phải chế độ tối. Màu chữ trên nền đều đạt tương phản WCAG AA.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="#top" id="logo2" style="color:inherit"></a>
+  <p>Bản demo giao diện, tháng 12 năm 2026. Font Be Vietnam Pro, linh vật Búp vẽ tạm bằng SVG.</p>
+</div></footer>
+
+<script>
+{
+/* ---------- icons ---------- */
+const P={
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+game:'<path d="M6 8h12a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.3A3 3 0 0 1 2 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10v4M5.5 12h4M16 11h.01M18 13h.01"/>',
+chat:'<path d="M4 5h16v11H9.5L4 20z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+next:'<path d="M9 5l7 7-7 7"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/>',
+pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/>',
+alert:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/>',
+eye:'<path d="M3 3l18 18M10.6 6.1A9 9 0 0 1 21 12a13 13 0 0 1-2.4 3.2M6.6 6.6A13 13 0 0 0 3 12c2 4 5.5 6 9 6a8.6 8.6 0 0 0 4-1"/>',
+pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>'
+};
+const ic=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* ---------- mascot Búp ---------- */
+let uid=0;
+function mit(st='chao',size=120,opt={}){
+  const k='m'+(uid++);
+  const ink='#22352A',fur='#A6DC9C',fur2='#5FA867',belly='#EEF9E4',ear='#7CC48E',str='#5FA867';
+  let eyes='',mouth=`<path d="M54 77q3 3.5 6 0q3 3.5 6 0" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`,blush=.55,extra='',paw='',brow='';
+  const dot=(x,y,r=4.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${ink}"/><circle cx="${x+1.6}" cy="${y-1.7}" r="${r*.35}" fill="#fff"/>`;
+  const arcU=(x,y)=>`<path d="M${x-5.5} ${y+1.5}q5.5-7 11 0" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+  const arcD=(x,y)=>`<path d="M${x-5.5} ${y-1}q5.5 5 11 0" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+  const raised=`<g transform="rotate(-35 102 56)"><path d="M102 40c9 6 9 18 0 24c-9-6-9-18 0-24z" fill="${fur}" stroke="${fur2}" stroke-width="2"/><path d="M102 44v17" stroke="${fur2}" stroke-width="1.5" stroke-linecap="round"/></g>`;
+  if(st==='chao'){eyes=dot(46,66)+dot(74,66);paw=raised;mouth=`<path d="M54 76q3 3.5 6 0q3 3.5 6 0" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M56 80q4 5 8 0z" fill="#E86B5E"/>`}
+  if(st==='vui'){eyes=arcU(46,66)+arcU(74,66);mouth=`<path d="M52 75q8 10 16 0z" fill="#E86B5E" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/>`;blush=.75;extra=`<path d="M18 40l3-6M14 50l-6-1M102 30l2-6M108 40l6-2" stroke="#7CC48E" stroke-width="2.6" stroke-linecap="round"/>`}
+  if(st==='ngai'){eyes=dot(43,68,4)+dot(71,68,4);mouth=`<path d="M55 79q2.5-2 5 0t5 0" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;blush=1;extra=`<path d="M33 73l4-3M37 75l4-3M79 73l4-3M83 75l4-3" stroke="#D9594C" stroke-width="1.6" stroke-linecap="round"/><path d="M92 36q3 5 0 8q-3-3 0-8z" fill="#9FD3F0"/>`}
+  if(st==='anui'){eyes=arcD(46,65)+arcD(74,65);brow=`<path d="M40 56l9-2M80 56l-9-2" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;extra=`<path d="M60 104s-11-6.5-11-14a6 6 0 0 1 11-3.4A6 6 0 0 1 71 90c0 7.5-11 14-11 14z" fill="#FF8F75" stroke="#E0624D" stroke-width="2"/>`}
+  if(st==='canh'){eyes=dot(46,66,6)+dot(74,66,6);brow=`<path d="M38 55l11 3M82 55l-11 3" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;mouth=`<ellipse cx="60" cy="79" rx="3.5" ry="4" fill="${ink}"/>`;blush=.25;extra=`<g transform="translate(84 76)"><path d="M14 0l13 5v9c0 8-6 13-13 15C7 27 1 22 1 14V5z" fill="#1D6B87" stroke="#fff" stroke-width="2"/><path d="M14 8v8M14 20h.01" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`}
+  if(st==='ngu'){eyes=`<path d="M40 67q6 4 12 0M68 67q6 4 12 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;mouth=`<ellipse cx="60" cy="78" rx="2.5" ry="2" fill="${ink}"/>`;extra=`<text x="88" y="38" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="15" fill="#5FA867">z</text><text x="98" y="26" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="11" fill="#5FA867">z</text>`}
+  const cup=opt.cup?`<g transform="translate(78 70)"><path d="M2 8h22l-3 26H5z" fill="#F3E2CC" stroke="#8A5A3C" stroke-width="2" stroke-linejoin="round"/><path d="M3 18h20" stroke="#C79A73" stroke-width="5"/><circle cx="9" cy="29" r="2" fill="#3A2630"/><circle cx="15" cy="30" r="2" fill="#3A2630"/><circle cx="12" cy="26" r="2" fill="#3A2630"/><path d="M0 8h26" stroke="#8A5A3C" stroke-width="3" stroke-linecap="round"/><path d="M16 8l4-10" stroke="#FF8F75" stroke-width="3" stroke-linecap="round"/></g>`:'';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Linh vật Búp">
+  <defs><radialGradient id="${k}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#D4F2C6"/><stop offset="1" stop-color="${fur}"/></radialGradient></defs>
+  <ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(20,50,30,.14)"/>
+  <path d="M60 22q-3-10 4-16" fill="none" stroke="#6B8F4E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 8c10-6 22-2 26 6c-10 5-21 3-26-6z" fill="${ear}" stroke="${fur2}" stroke-width="2" stroke-linejoin="round"/><path d="M66 9q10 1 20 5" fill="none" stroke="${fur2}" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M60 20C88 30 106 56 103 82C100 102 82 110 60 110C38 110 20 102 17 82C14 56 32 30 60 20Z" fill="url(#${k})" stroke="${fur2}" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="90" rx="24" ry="15" fill="${belly}"/>
+  <path d="M60 26v20M60 34l-8-6M60 34l8-6M60 42l-10-6M60 42l10-6" fill="none" stroke="${str}" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="36" cy="77" rx="7" ry="4.5" fill="#F49C8F" opacity="${blush}"/><ellipse cx="84" cy="77" rx="7" ry="4.5" fill="#F49C8F" opacity="${blush}"/>
+  ${brow}${eyes}${mouth}
+  <ellipse cx="46" cy="106" rx="9" ry="6" fill="${fur}" stroke="${fur2}" stroke-width="2"/><ellipse cx="74" cy="106" rx="9" ry="6" fill="${fur}" stroke="${fur2}" stroke-width="2"/>
+  ${paw}${extra}${cup}</svg>`;
+}
+const MOODS=[['chao','Chào'],['ngai','Ngại'],['vui','Vui'],['anui','An ủi'],['canh','Cảnh giác'],['ngu','Ngủ']];
+
+/* ---------- illustrated portraits (sample photos) ---------- */
+function portrait(p){
+  const k='g'+(uid++);
+  const long=p.hair==='long';
+  return `<svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient></defs>
+  <rect width="100" height="120" fill="url(#${k})"/>
+  <circle cx="76" cy="28" r="14" fill="rgba(255,255,255,.35)"/>
+  <path d="M0 96q25-10 50-2t50-4v30H0z" fill="rgba(255,255,255,.18)"/>
+  ${long?`<path d="M31 54c-4 18-3 34 1 44h10c-5-10-6-26-4-40zM69 54c4 18 3 34-1 44H58c5-10 6-26 4-40z" fill="${p.hc}"/>`:''}
+  <path d="M12 122c2-24 18-34 38-34s36 10 38 34z" fill="${p.sh}"/>
+  <path d="M43 72h14v18q-7 5-14 0z" fill="${p.sk}"/>
+  <ellipse cx="50" cy="57" rx="17" ry="20" fill="${p.sk}"/>
+  <path d="M32 58c-3-19 8-30 18-30s21 11 18 30c-3-9-9-14-18-15-10 1-15 6-18 15z" fill="${p.hc}"/>
+  <circle cx="43.5" cy="60" r="1.8" fill="#2B1D24"/><circle cx="56.5" cy="60" r="1.8" fill="#2B1D24"/>
+  <path d="M46 68q4 3 8 0" fill="none" stroke="#9A4A3A" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="40" cy="65" rx="3" ry="1.6" fill="#F49C8F" opacity=".5"/><ellipse cx="60" cy="65" rx="3" ry="1.6" fill="#F49C8F" opacity=".5"/></svg>`;
+}
+
+/* ---------- sample data ---------- */
+const ME={name:'Khánh Linh',age:21,g:'f',role:'stu',where:'NEU · Tài chính',school:'NEU',home:'Nam Định'};
+const PEOPLE=[
+ {id:'ma',name:'Minh Anh',age:21,g:'f',where:'FTU · Kinh tế đối ngoại',home:'Hải Phòng',purpose:'Tìm người yêu',z:'Sư Tử',zme:'Bạch Dương',pct:86,ver:true,
+  ph:{c1:'#FFB8A3',c2:'#C78BB8',sk:'#F6CFB4',hc:'#3A2630',sh:'#FFF3E6',hair:'long'},style:'Vui vẻ, thích khám phá',
+  tags:['Chụp film','Cà phê sách','Cầu lông','Indie Việt'],q:'Cuối tuần lý tưởng của mình là',a:'Đạp xe quanh Hồ Tây rồi tìm một quán cà phê có mèo.',
+  q2:'Điều nhỏ làm mình vui cả ngày',a2:'Cuộn film rửa ra không bị cháy tấm nào.',mutual:true},
+ {id:'hu',name:'Quang Huy',age:22,g:'m',where:'HUST · Công nghệ thông tin',home:'Nam Định',purpose:'Kết bạn trước',z:'Song Ngư',zme:'Bạch Dương',pct:72,ver:true,mascot:'vui',
+  tags:['Làm game','Bóng rổ','Phở gánh','Lo-fi'],q:'Mình sẽ rủ bạn đi',a:'Ăn bún chả rồi ngồi code chung ở thư viện Tạ Quang Bửu.',q2:'Một điều ít ai biết về mình',a2:'Mình từng thức trắng để làm một game về con mèo.',style:'Trầm tính, sâu sắc'},
+ {id:'th',name:'Thu Hà',age:20,g:'f',where:'VNU · Ngôn ngữ Hàn',home:'Đà Nẵng',purpose:'Trao đổi ngôn ngữ',z:'Xử Nữ',zme:'Bạch Dương',pct:64,
+  ph:{c1:'#A8D8C8',c2:'#F7C59F',sk:'#F2C9A8',hc:'#5A3A2E',sh:'#6E3B63',hair:'long'},
+  tags:['Học tiếng Nhật','Vẽ màu nước','K-drama','Mì Quảng'],q:'Mình muốn tìm người',a:'Cùng luyện nói tiếng Hàn mỗi tối, sai thì cười chứ đừng chê.',q2:'Bài hát đang nghe lặp lại',a2:'Một bài ballad cũ của mẹ hay mở.',style:'Ấm áp, chu đáo'},
+ {id:'dt',name:'Đức Thịnh',age:24,g:'m',mutual:true,where:'Đi làm · Kỹ sư dữ liệu',home:'Hà Nội',purpose:'Nghiêm túc',z:'Ma Kết',zme:'Bạch Dương',pct:78,ver:true,
+  ph:{c1:'#BFD7FF',c2:'#FFD6A5',sk:'#E8B996',hc:'#2B1D24',sh:'#2E7D55',hair:'short'},
+  tags:['Chạy bộ','Nấu ăn','Podcast','Cờ vua'],q:'Một buổi hẹn đầu tiên đúng gu mình',a:'Đi chợ đêm, mỗi người chọn một món lạ cho người kia thử.',q2:'Mình đang học',a2:'Làm bánh mì sourdough, đã thất bại 4 lần.',style:'Thực tế, chín chắn'},
+ {id:'bn',name:'Bảo Ngọc',age:19,g:'f',where:'NEU · Marketing',home:'Thái Bình',purpose:'Kết bạn trước',z:'Thiên Bình',zme:'Bạch Dương',pct:69,mascot:'ngai',
+  tags:['Hát karaoke','Trà chanh','Thú cưng','Review phim'],q:'Đừng ngại nhắn mình nếu bạn',a:'Cũng ghiền trà chanh vỉa hè và có một bộ phim muốn rủ người xem cùng.',q2:'Ba từ bạn bè hay tả mình',a2:'Lắm mồm, tốt bụng, mê ngủ.',style:'Hoạt bát, cởi mở'}
+];
+const byId=id=>PEOPLE.find(p=>p.id===id);
+const STK=[['chao','Chào cậu'],['vui','Hihi'],['ngai','Ngại quá'],['anui','Ôm cái nè'],['ngu','Ngủ ngon'],['vui','Trà sữa?',1],['canh','Ơ kìa'],['chao','Hẹn nhé']];
+const OPENERS={ma:['Cậu hay chụp film ở góc nào của Hà Nội nhất?','Quán cà phê có mèo nào cậu thích nhất, chỉ tớ với!','Tấm ảnh film cậu tự hào nhất là tấm nào?'],
+ def:['Tớ thấy hai đứa cùng thích vài thứ đó, cậu bắt đầu từ khi nào?','Cuối tuần này cậu định làm gì vui không?','Kể tớ nghe một quán ăn cậu muốn giới thiệu đi.']};
+const SUGGS={ma:['Cậu thích chụp ở phố đường tàu hay Hồ Tây hơn?','Đi theo nhóm thì vui đó, mấy giờ vậy?','Kể tớ nghe tấm ảnh cậu thích nhất đi'],
+ th:['Hà học tiếng Hàn lâu chưa? Tớ mới biết vài câu chào thôi','Hà thích bộ K-drama nào nhất?','Mì Quảng ở Hà Nội quán nào giống quê Hà nhất?'],
+ hu:['Câu trả lời của Huy là gì thế, kể tớ nghe với','Game Huy làm về con mèo đó chơi thử được không?','Đồng hương Nam Định đây, Huy ở gần đâu?'],
+ def:['Cuối tuần này cậu định làm gì vui không?','Kể tớ nghe một quán ăn cậu muốn giới thiệu đi','Dạo này có gì làm cậu vui không?']};
+const sugOf=id=>SUGGS[id]||SUGGS.def;
+const SUGG=SUGGS.ma;
+const REPLIES=['Haha đúng ý tớ luôn','Thế 8 giờ sáng Chủ nhật nhé, nhóm có 5 người thôi','Cậu đợi tớ tìm lại tấm đó đã'];
+/* bộ lọc an toàn: chuẩn hoá (bỏ dấu, đ→d, leet, ghép chữ bị chèn dấu chấm/cách) rồi so theo ranh giới từ */
+const LEET={'0':'o','1':'i','3':'e','4':'a','@':'a','5':'s','7':'t','$':'s'};
+function normTxt(s){
+  let t=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+  t=t.replace(/[a-z0-9@$]+/g,w=>(w.match(/[a-z]/g)||[]).length>=2&&/[0-9@$]/.test(w)&&!/^\d+(k|tr|m)$/.test(w)?w.replace(/[0-9@$]/g,c=>LEET[c]||c):w);
+  t=t.replace(/\b[a-z](?:[\s.\-_*,]+[a-z]\b){2,}/g,m=>m.replace(/[\s.\-_*,]+/g,''));
+  t=t.replace(/(\d)[\s.\-]+(?=\d{3})/g,'$1');
+  return t.replace(/\s+/g,' ').trim();
+}
+const MONEY=/\b(chuyen ?khoan|stk|so ?tk|so ?tai ?khoan|nap ?tien(?! (dien thoai|dt|the cao|game))|rut ?tien|vay (it |chut |)tien|muon (it |chut |)tien|vay \d+ ?(k|tr|trieu)\b|momo|zalopay|vietqr|ma otp|otp|ma xac (nhan|thuc))\b|\bck\b.{0,15}(\d+ ?(k|tr|trieu|nghin|ngan|cu|m)\b|tien|giup|ho\b)|\bdau tu\b.{0,25}(lai|loi nhuan|%|san|coin|crypto|forex|usdt)|\blai \d+ ?%|viec nhe luong cao|kiem them|cong tac vien|\bctv\b|lam nhiem vu|hoa hong|\b[1-9]\d{8,15}\b|\b0\d{10,15}\b/;
+const OFFAPP=/\b(zalo|zl|tele|telegram|insta|instagram|ig|fb|facebook|messenger|whatsapp|viber|sdt|so dt)\b|\b0\d{9}\b/;
+const HARASS=/\b(bac ky|nam ky|trung ky|bac cay|parky|thanh hoa thi|dan nghe an thi|dan [a-z ]{2,12} thi|do ngu|ngu nhu|con dien|do diem|im mom|xau nhu)\b/;
+const risk=s=>{const n=normTxt(s);return MONEY.test(n)?'money':HARASS.test(n)?'harass':OFFAPP.test(n)?'off':''};
+const SCAM={test:s=>risk(s)==='money'};
+const WEL={vi:['Chào cậu, tớ là Búp!','Cùng làm quen chậm rãi, theo nhịp của cậu.','Bắt đầu'],en:["Hi, I'm Búp!",'Get to know people slowly, at your own pace.','Get started'],
+ zh:['你好，我是 Búp！','按你的节奏，慢慢认识新朋友。','开始'],ja:['こんにちは、ブップだよ！','自分のペースで、ゆっくり知り合おう。','はじめる'],ko:['안녕, 나는 붑이야!','내 속도에 맞춰 천천히 알아가요.','시작하기']};
+const LANGS=[['vi','VI','Tiếng Việt'],['en','EN','English'],['zh','中','中文'],['ja','日','日本語'],['ko','한','한국어']];
+
+/* ---------- state ---------- */
+const S={scr:'welcome',theme:'',lang:'vi',picks:PEOPLE.map(p=>p.id),pid:'ma',cid:'ma',stk:false,sheet:null,toast:null,flip:false,pick:null,purpose:'Kết bạn trước',
+ set:{school:true,contacts:true,pause:false,ghost:false,dark:false},rep:null,pending:'',blocked:[],newm:['th','hu'],mid:'ma',ageR:null,gp:'ma',gq:0,gpts:20,ctheme:{},fb:{r:null,cat:null,sent:false,shot:true,contact:false},draft:'',av:'mascot',quick:{},
+ chats:{
+  ma:[{sys:'Hai cậu ghép đôi từ hôm qua. Gợi ý xưng hô: cậu, tớ'},{t:'Chào cậu! Thấy cậu cũng thích chụp film, cậu hay dùng máy gì thế?'},{me:1,t:'Tớ dùng con Pentax cũ của bố, hơi nặng nhưng mê lắm'},{me:1,s:1},{t:'Ồ xịn thế! Cuối tuần này nhóm tớ đi chụp ở phố đường tàu, cậu muốn đi cùng không?'},{game:1}],
+  tu:[{sys:'Tài khoản mới tạo 1 ngày, chưa xác minh khuôn mặt'},{t:'Chào em, anh làm bên tài chính, em xinh quá'},{img:1},{t:'Anh có kênh đầu tư lãi 30%/tháng, em chuyển khoản thử 2 triệu anh hướng dẫn nhé',nowarn:1},{warn:1}],
+  hu:[{t:'Tớ vừa trả lời câu hỏi của ngày rồi đó, vào xem đi'}],
+  th:[{sys:'Hai cậu vừa ghép đôi. Thu Hà muốn trao đổi tiếng Hàn, chào trước nhé'}]}
+};
+const TABS=[['goiy','spark','Gợi ý'],['choi','game','Chơi'],['tin','chat','Tin nhắn'],['hoso','user','Hồ sơ']];
+const TABOF={goiy:'goiy',detail:'goiy',choi:'choi',game:'choi',tin:'tin',hoso:'hoso',safety:'hoso',gopy:'hoso'};
+
+/* ---------- component builders (shared by app + gallery) ---------- */
+const avatar=(p,s=48,blur=false)=>`<div class="av ${p.mascot?'mascot-ph':''} ${blur?'blur':''}" style="width:${s}px;height:${s}px">${p.mascot?`<div style="padding:${s*.06}px">${mit(p.mascot,s*.88)}</div>`:portrait(p.ph)}${blur?`<div class="lockov">${ic('lock',s>40?20:14)}</div>`:''}</div>`;
+const badges=p=>`${p.ver?`<span class="badge bd-safe">${ic('shield',14)}Đã xác minh</span>`:''}${p.home===ME.home?`<span class="badge bd-plum">${ic('pin',14)}Đồng hương</span>`:''}${p.purpose===S.purpose?`<span class="badge bd-pri">${ic('heart',14)}Cùng mục đích</span>`:''}`;
+const chipsH=(arr,on=[])=>`<div class="chips">${arr.map(t=>`<span class="chip ${on.includes(t)?'on':''}">${t}</span>`).join('')}</div>`;
+function pcard(p,live=true){
+  return `<article class="card pcard">
+  <div class="ph ${p.mascot?'mascot-ph':''}" ${live?`data-act="open" data-id="${p.id}" role="button" tabindex="0" aria-label="Xem hồ sơ ${p.name}"`:''}>${p.mascot?`<div style="display:grid;place-items:center;height:100%;padding-bottom:36px">${mit(p.mascot,150)}</div>`:portrait(p.ph)}
+   <div class="meta"><h4>${p.name}, ${p.age}</h4><p>${ic('cap',15)}${p.where}</p><p>${ic('pin',15)}Quê ${p.home}</p></div></div>
+  <div class="bd"><div class="kv">${badges(p)}</div>
+   <div class="prompt"><small>${p.q}</small><p>${p.a}</p></div>
+   ${chipsH(p.tags.slice(0,3),p.id==='ma'?['Chụp film']:[])}
+   <div class="acts"><button class="btn b-soft" ${live?`data-act="skip" data-id="${p.id}"`:''}>Để sau</button><button class="btn b-pri" ${live?`data-act="like" data-id="${p.id}"`:''}>${ic('heart',18)}Muốn làm quen</button></div></div></article>`;
+}
+const stkMsg=(i,s=86)=>{const x=STK[i];return `<div class="stkmsg">${mit(x[0],s,{cup:x[2]})}<span>${x[1]}</span></div>`};
+const compat=p=>`<div class="compat"><div class="top2"><div><b style="font-size:15px">${p.zme} và ${p.z}</b><div class="muted" style="font-size:13px">Theo cung hoàng đạo</div></div><div class="pct">${Math.max(60,p.pct)}%</div></div>
+ <div class="bar"><i style="width:${Math.max(60,p.pct)}%"></i></div><div class="fun">${ic('star',14)}Chỉ để vui thôi nhé, không dùng để ghép đôi</div></div>`;
+const WTXT={send:['Khoan, cậu sắp nhắc tới chuyển tiền','Búp chỉ nhắc nhẹ thôi: đừng gửi tiền, số tài khoản hay mã OTP cho người mới quen qua mạng.'],
+ harass:['Tin này có thể làm người kia tổn thương','Câu này nghe như chê bai vùng miền hoặc xúc phạm. Leaf muốn ai cũng thấy được tôn trọng, cậu thử nói cách khác nhé?'],
+ off:['Rủ sang app khác hơi sớm đó','Nói chuyện trong Leaf thì có nút báo cáo và bộ lọc lừa đảo bảo vệ cả hai. Cứ thân hơn rồi hẵng trao đổi số nhé.'],
+ in:['Tin nhắn này có dấu hiệu lừa đảo','Người mới quen rủ đầu tư hoặc nhờ chuyển khoản là kiểu lừa phổ biến nhất. Đừng gửi tiền, mã OTP hay giấy tờ.']};
+const warnBanner=(mode='in')=>`<div class="warnc" role="alert"><div class="row">${mit('canh',64)}<div><h4>${(WTXT[mode]||WTXT.in)[0]}</h4>
+ <p>${(WTXT[mode]||WTXT.in)[1]}</p></div></div>
+ <div class="acts2">${mode!=='in'?`<button class="btn b-pri b-sm" data-act="cancelSend">${mode==='harass'?'Để tớ sửa lại':'Thôi, không gửi'}</button><button class="btn b-ghost b-sm" data-act="forceSend">Vẫn gửi</button>`:`<button class="btn b-pri b-sm" data-act="report">${ic('flag',16)}Báo cáo và chặn</button><button class="btn b-soft b-sm" data-go="safety">Mẹo an toàn</button>`}</div></div>`;
+const qcard=(on)=>`<button class="qc ${on?'on':''}" data-act="flip" aria-label="Lật thẻ câu hỏi"><div class="in">
+ <div class="f fr"><small>Câu hỏi của ngày · chạm để lật</small><h4>Món ăn vặt tuổi thơ cậu nhớ nhất là gì?</h4><small>134 người đã trả lời hôm nay</small></div>
+ <div class="f bk"><small class="muted">Câu trả lời của người đã ghép đôi</small><p style="font-weight:600"><b style="color:var(--pri)">Minh Anh:</b> Kem que đậu xanh cổng trường, 2 nghìn một que.</p><p style="font-weight:600"><b style="color:var(--plum)">Quang Huy:</b> Bim bim tôm cay, ăn xong cay chảy nước mắt.</p></div></div></button>`;
+const GQ=[['Sáng Chủ nhật, cậu chọn…','Trà sữa trân châu','Ngọt ngào','Cà phê muối','Đậm đà','b'],['Đi chơi tối nay…','Phố đi bộ Hồ Gươm','Đông vui','Ngồi quán yên tĩnh','Dễ nói chuyện','a'],['Mưa to bất chợt…','Trú mưa ăn bánh rán','Lãng mạn','Đội mưa về cho nhanh','Liều một chút','a'],['Kỳ nghỉ mơ ước…','Biển Quy Nhơn','Nắng gió','Núi Hà Giang','Mây và đèo','b'],['Nhắn tin hay gọi?','Nhắn tin','Có thời gian nghĩ','Gọi điện','Nghe giọng cho thật','a'],['Phim cuối tuần…','Hài nhẹ nhàng','Cười cho vui','Kinh dị','Có cớ nắm tay','b'],['Ăn khuya…','Phở gánh','Nóng hổi','Bánh mì nướng','Giòn thơm','a'],['Quà tặng ý nghĩa…','Thư viết tay','Chân thành','Món đồ cần dùng','Thực tế','a']];
+const gname=()=>S.gp==='rand'?'Bạn bí ẩn':byId(S.gp)?byId(S.gp).name:'Minh Anh';
+const gframe=(pick,live=true)=>{const q=GQ[live?S.gq%GQ.length:0],nm=live?gname():'Minh Anh',same=pick&&pick===q[5],other=q[5]==='a'?'b':'a';
+ const lab=v=>{if(!pick)return v==='a'?q[2]:q[4];const t=[];if(pick===v)t.push('Cậu chọn');if(q[5]===v)t.push(nm+' chọn');return t.join(' · ')||'&nbsp;'};
+ return `<div class="gframe"><div class="gh">${ic('game',18)}Chọn một trong hai<span>Câu ${(live?S.gq%GQ.length:2)+1}/${GQ.length}</span></div><div class="gb">
+ <div class="q">${q[0]}</div><div class="gopts">
+ <button class="gopt ${pick==='a'?'on':''}" ${live&&!pick?'data-act="pick" data-v="a"':''}>${q[1]}<small>${lab('a')}</small></button>
+ <button class="gopt ${pick==='b'?'on':''}" ${live&&!pick?'data-act="pick" data-v="b"':''}>${q[3]}<small>${lab('b')}</small></button></div>
+ ${pick?`<div class="sys" style="align-self:center">${same?'Hai cậu chọn giống nhau! +5 điểm thân thiết':'Khác gu nhưng vẫn vui, biết thêm về nhau rồi.'}</div>${live?`<button class="btn b-soft b-sm" style="align-self:center" data-act="gnext">Câu tiếp theo</button>`:''}`:`<p class="muted" style="text-align:center;font-size:13px">${nm} đã chọn xong, đến lượt cậu</p>`}</div></div>`};
+const reportSheet=(sel,live=true)=>{const o=['Quấy rối hoặc lời lẽ khó chịu','Lừa đảo, hỏi vay tiền','Hình ảnh nhạy cảm','Hồ sơ giả','Miệt thị vùng miền','Lý do khác'];
+ const who=live?repTarget():null;
+ return `<div class="sheet" role="dialog" aria-label="Báo cáo và chặn" ${live?'':'style="animation:none;border-radius:24px;box-shadow:var(--sh)"'}><div class="grab"></div><div style="display:flex;align-items:center;gap:8px"><h4 style="flex:1">Báo cáo và chặn${who?' '+esc(who.name):''}</h4>${live?`<button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button>`:''}</div><p class="muted" style="font-size:14px">Người kia sẽ không biết ai báo cáo. Đội an toàn xem trong 24 giờ và báo kết quả cho cậu.</p>
+ ${live?`<button class="btn b-soft full" style="margin:10px 0 4px" data-act="blockonly">${ic('x',18)}Chặn ngay, không cần báo cáo</button>`:''}
+ ${o.map((t,i)=>`<button class="opt ${sel===i?'on':''}" ${live?`data-act="rsel" data-v="${i}"`:''}><span class="dot"></span>${t}</button>`).join('')}
+ ${sel!=null&&live?`<textarea class="rtext" id="rnote" style="margin-top:10px" placeholder="Kể thêm nếu muốn (không bắt buộc). Tin nhắn gần nhất được đính kèm tự động." aria-label="Mô tả thêm"></textarea>`:''}
+ <button class="btn b-dan full" style="margin-top:14px" ${live?'data-act="rsend"':''} ${sel==null?'disabled':''}>Gửi báo cáo và chặn</button></div>`};
+const empty=()=>`<div class="empty">${mit('ngu',120)}<h4>Hết gợi ý hôm nay rồi</h4><p>Mai Búp lại tìm thêm người hợp với cậu nhé. Trong lúc chờ, ghé Phòng chơi trả lời câu hỏi của ngày?</p><button class="btn b-sec" data-go="choi">Sang Phòng chơi</button>
+ <div class="fbq">${S.quick.goiy?'<span class="muted">Cảm ơn cậu, Búp ghi nhận rồi!</span>':`<span class="muted" style="width:100%">Gợi ý hôm nay có hợp với cậu không?</span><button data-act="quick" data-v="goiy:up">${ic('heart',16)}Khá hợp</button><button data-act="quick" data-v="goiy:down">${ic('x',16)}Chưa hợp lắm</button>`}</div></div>`;
+const langPick=(cur,live=true)=>`<div class="langs">${LANGS.map(([c,k,n])=>`<button class="lang ${cur===c?'on':''}" ${live?`data-act="lang" data-v="${c}"`:''}><span class="code">${k}</span>${n}${cur===c?`<span style="margin-left:auto;color:var(--pri)">${ic('check',20)}</span>`:''}</button>`).join('')}</div>`;
+const sw=(on,key,label='Bật tắt')=>`<button class="sw" role="switch" aria-checked="${on}" ${key?`data-act="sw" data-v="${key}"`:''} aria-label="${label}"></button>`;
+const sugBar=(live=true)=>`<div class="sug"><span class="lbl">${ic('spark',14)}Gợi ý</span>${(live?lineSet(SUGT,S.cid,S.lang):SUGG).map((t,i)=>`<button ${live?`data-act="sug" data-v="${i}"`:''}>${t}</button>`).join('')}</div>`;
+const stkPicker=(live=true)=>`<div class="stkp"><div class="tabs"><span class="on">Búp</span><span class="soon" title="Sắp có">Đồ ăn · sắp có</span><span class="soon" title="Sắp có">Hà Nội · sắp có</span></div><div class="sgrid">${STK.map((s,i)=>`<button ${live?`data-act="stk" data-v="${i}"`:''} aria-label="Sticker ${s[1]}">${mit(s[0],52,{cup:s[2]})}<small>${s[1]}</small></button>`).join('')}</div></div>`;
+
+/* ---------- screens ---------- */
+const SCR={
+welcome(){const w=WEL.vi;return `<div class="pad" style="display:flex;flex-direction:column;min-height:100%;gap:18px">
+ <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding-top:10px">
+ <div style="background:var(--pri-soft);border-radius:50%;padding:18px">${mit('chao',150)}</div>
+ <h3 style="font-size:26px;font-weight:800;line-height:1.2">${w[0]}</h3><p class="muted">${w[1]}</p></div>
+ <div><p class="sect-t" style="margin-top:0">${ic('globe',16)} Ngôn ngữ</p>${langPick(S.lang)}</div>
+ <button class="btn b-pri full" data-go="otp">${w[2]}</button></div>`},
+otp(){return `<div class="hdr"><button class="ib" data-go="welcome" aria-label="Quay lại">${ic('back')}</button></div><div class="pad" style="display:grid;gap:16px">
+ <h3 style="font-size:24px;font-weight:800;line-height:1.2">Nhập số điện thoại của cậu</h3><p class="muted" style="margin-top:-8px">Búp gửi mã 6 số qua tin nhắn. Số này không hiện cho ai cả.</p>
+ <div class="field"><b>+84</b><input id="ph" inputmode="tel" value="912 345 678" aria-label="Số điện thoại"></div>
+ <p style="font-weight:700;margin-bottom:-6px">Mã xác nhận</p><div class="otp">${'482 1'.split('').map((c,i)=>`<span class="${i===4?'on':''}">${c.trim()}</span>`).join('')}<span></span></div>
+ <p class="muted" style="font-size:14px">Gửi lại mã sau 0:42 · Dùng được cả số nước ngoài</p>
+ <button class="btn b-pri full" data-go="onb">Tiếp tục</button><button class="btn b-ghost full" data-go="onb">Đăng nhập bằng Google hoặc email</button>
+ <p class="muted" style="font-size:13px;text-align:center">Chỉ dành cho người từ 18 tuổi. Tiếp tục nghĩa là cậu đồng ý với cách Leaf dùng dữ liệu, giải thích bằng lời đơn giản.</p></div>`},
+onb(){const o=[['Kết bạn trước','users'],['Tìm người yêu','heart'],['Trao đổi ngôn ngữ','globe'],['Nghiêm túc','star']];
+ return `<div class="hdr"><button class="ib" data-go="otp" aria-label="Quay lại">${ic('back')}</button><div style="flex:1"><div class="prog"><i style="width:50%"></i></div></div><span class="muted" style="font-size:13px;font-weight:700">3/6</span></div>
+ <div class="pad" style="display:grid;gap:12px"><div style="display:flex;gap:12px;align-items:center">${mit('vui',72)}<div><h3 style="font-size:22px;font-weight:800;line-height:1.2">Cậu đến Leaf để làm gì?</h3><p class="muted" style="font-size:14px">Đổi lúc nào cũng được</p></div></div>
+ ${o.map(([t,i])=>`<button class="opt ${S.purpose===t?'on':''}" data-act="purpose" data-v="${t}"><span class="dot"></span>${t}<span style="margin-left:auto;color:var(--mut)">${ic(i,20)}</span></button>`).join('')}
+ <p class="sect-t">Cậu là</p><div class="acts" style="grid-template-columns:1fr 1fr"><button class="opt ${ME.role==='stu'?'on':''}" data-act="role" data-v="stu"><span class="dot"></span>Sinh viên</button><button class="opt ${ME.role==='work'?'on':''}" data-act="role" data-v="work"><span class="dot"></span>Đi làm</button></div>
+ <label class="sect-t" for="age" style="display:flex;align-items:center;gap:12px;justify-content:space-between">Tuổi của cậu<input id="age" class="agein" type="number" inputmode="numeric" min="18" max="60" value="${ME.age}"></label>
+ <p class="sect-t">Muốn gặp người trong khoảng tuổi</p><div class="chips">${[['18–22',18,22],['20–25',20,25],['23–30',23,30],['Tuỳ',0,0]].map(([t,a,b])=>`<button class="chip ${(S.ageR?S.ageR[0]===a:a===0)?'on':''}" data-act="ager" data-v="${a}-${b}" style="min-height:40px">${t}</button>`).join('')}</div>
+ <p class="sect-t">Chọn ảnh đại diện</p><div style="display:flex;gap:12px;align-items:center"><div class="av mascot-ph" style="width:64px;height:64px;padding:4px">${mit('chao',56)}</div><p style="font-size:14px;flex:1">Chưa muốn dùng ảnh thật? Dùng Búp làm avatar, mở ảnh sau cũng được.</p></div>
+ <div class="acts" style="grid-template-columns:1fr 1fr"><button class="opt ${S.av==='mascot'?'on':''}" data-act="av" data-v="mascot"><span class="dot"></span>Dùng Búp</button><button class="opt ${S.av==='photo'?'on':''}" data-act="av" data-v="photo"><span class="dot"></span>Tải ảnh lên</button></div>
+ <button class="btn b-pri full" data-go="goiy" style="margin-top:8px">Tiếp tục</button><button class="btn b-ghost full" data-go="goiy">Để sau</button></div>`},
+goiy(){const base=S.picks.filter(id=>!S.blocked.includes(id)).map(byId);const ok=S.ageR?base.filter(p=>p.age>=S.ageR[0]&&p.age<=S.ageR[1]):base;const list=S.purpose==='Nghiêm túc'?[...ok].sort((a,b)=>(b.purpose==='Nghiêm túc')-(a.purpose==='Nghiêm túc')||b.age-a.age):ok;
+ return `<div class="hdr"><div style="flex:1"><p class="muted" style="font-size:13px;font-weight:600">Thứ Tư, 16 tháng 12</p><h3>Gợi ý hôm nay</h3></div><button class="ib" data-go="gopy" aria-label="Góp ý cho Leaf">${ic('edit')}</button><button class="ib" data-go="safety" aria-label="An toàn">${ic('shield')}</button></div>
+ <div class="pad" style="padding-top:6px">${list.length?`<div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;margin-bottom:14px;background:var(--plum-soft);box-shadow:none">${mit('chao',44)}<p style="font-size:14px;flex:1">Búp chọn ${list.length} người hợp với cậu${S.purpose==='Nghiêm túc'?', ưu tiên người cũng muốn nghiêm túc':''}${S.ageR?', độ tuổi '+S.ageR[0]+'–'+S.ageR[1]:''}. Xem kỹ rồi hẵng quyết, không vội đâu.</p>${S.ageR?`<button class="btn b-ghost b-sm" data-go="onb">Đổi</button>`:''}</div>`+list.map(p=>pcard(p)).join(''):base.length&&S.ageR?`<div class="empty">${mit('ngai',110)}<h4>Chưa có ai trong khoảng tuổi này hôm nay.</h4><button class="btn b-sec" data-act="ager" data-v="0-0">Nới khoảng tuổi</button></div>`:empty()}</div>`},
+detail(){const p=byId(S.pid);const ph=p.ph||PEOPLE[0].ph;
+ return `<div class="detail"><div class="hero2 ${p.mascot?'mascot-ph':''}">${p.mascot?`<div style="display:grid;place-items:center;height:100%">${mit(p.mascot,200)}</div>`:portrait(p.ph)}
+ <button class="ib" style="left:12px" data-go="goiy" aria-label="Quay lại">${ic('back')}</button><button class="ib" style="right:12px" data-act="report" aria-label="Báo cáo">${ic('flag')}</button></div>
+ <div class="pad"><h3 style="font-size:28px;font-weight:800">${p.name}, ${p.age}</h3><p class="muted" style="display:flex;gap:6px;align-items:center">${ic('cap',16)}${p.where} · Quê ${p.home}</p>
+ <div class="kv" style="margin-top:10px">${badges(p)}<span class="badge bd-plum">${p.purpose}</span></div>
+ <p class="sect-t">Ảnh</p><div class="thumbs">${[0,1,2].map(i=>`<div class="thumb ${i?'lk':''} ${p.mascot?'mascot-ph':''}">${p.mascot?`<div style="display:grid;place-items:center;height:100%">${mit(MOODS[i+1][0],80)}</div>`:portrait({...ph,c1:i===2?'#F7C59F':ph.c1})}${i?`<div class="lockov">${ic('lock',18)}${i===1?'Mở khi thân hơn':'Mở sau 3 game'}</div>`:''}</div>`).join('')}</div>
+ <div class="prompt" style="margin-top:14px"><small>${p.q}</small><p>${p.a}</p></div><div class="prompt" style="margin-top:8px"><small>${p.q2}</small><p>${p.a2}</p></div>
+ <p class="sect-t">Sở thích</p>${chipsH(p.tags,p.id==='ma'?['Chụp film','Cà phê sách']:[])}
+ <p class="sect-t">Phong cách trò chuyện</p><p style="font-size:15px">${p.style}</p>
+ <p class="sect-t">Hợp nhau bao nhiêu?</p>${compat(p)}</div>
+ <div class="sticky-acts"><div class="acts"><button class="btn b-soft" data-act="skip" data-id="${p.id}">Để sau</button><button class="btn b-pri" data-act="like" data-id="${p.id}">${ic('heart',18)}Muốn làm quen</button></div></div></div>`},
+match(){const p=byId(S.mid)||byId('ma'),x=pron(p);return `<div class="match">${[12,30,52,70,86].map((l,i)=>`<span class="float" style="left:${l}%;bottom:-30px;animation-delay:${i*1.1}s">${ic('heart',18+i%3*6)}</span>`).join('')}
+ ${mit('vui',110)}<h3 style="margin-top:6px">Hai cậu ghép đôi rồi!</h3><p class="muted">Cậu và ${p.name} đều muốn làm quen.</p>
+ <div class="pair">${avatar({mascot:'chao'},84)}${avatar(p,84)}</div>
+ <p class="sect-t" style="align-self:flex-start">Câu mở đầu gợi ý theo hồ sơ của ${p.name}</p>
+ ${lineSet(OPT,p.id,S.lang).map((t,i)=>`<button class="opener" data-act="opener" data-v="${i}">${t}</button>`).join('')}
+ <p class="muted" style="font-size:13px;align-self:flex-start;margin-top:6px">Gợi ý xưng hô: ${x.you}, ${x.me} (${x.why})</p>
+ <button class="btn b-pri full" style="margin-top:14px" data-act="chat" data-id="${p.id}">${ic('chat',18)}Nhắn tin</button><button class="btn b-ghost full" data-go="goiy">Xem tiếp gợi ý</button></div>`},
+choi(){const g=[['Hai sự thật một lời nói dối','5 phút · chơi cùng lúc','#FBE4DC','#B0432A','dice'],['Chọn một trong hai','Chơi lúc rảnh trong 48 giờ','#DAEEF5','#1D6B87','game'],['Đoán gu nhau','8 câu · mở 1 ảnh khi xong','#D9EFDC','#2D7A4C','heart'],['Vẽ đoán chữ','Chơi cùng lúc · cần 2 người','#FFEBCF','#9A4A06','edit']];
+ return `<div class="hdr"><h3>Phòng chơi</h3></div><div class="pad" style="display:grid;gap:14px">
+ <div class="card" style="padding:16px;display:flex;gap:12px;align-items:center;background:var(--pri);color:var(--on-pri)"><div style="background:rgba(255,255,255,.25);border-radius:20px">${mit('vui',76)}</div><div style="flex:1"><b style="font-size:17px">Ghép game ngẫu nhiên</b><p style="font-size:13px;opacity:.9">Ẩn ảnh, chỉ thấy linh vật. Hợp nhau thì mới gửi lời làm quen.</p><button class="btn b-sm" style="background:var(--surf);color:var(--ink);margin-top:8px" data-act="game" data-v="rand">Vào chơi</button></div></div>
+ ${qcard(S.flip)}
+ <p class="sect-t" style="margin:4px 0 0">Trò chơi với người đã ghép đôi</p><div class="gl">${g.map(x=>`<button class="gitem" data-act="game" data-v="ma"><span class="gi" style="background:${x[2]};color:${x[3]}">${ic(x[4],26)}</span><span style="flex:1"><b>${x[0]}</b><small>${x[1]}</small></span>${ic('next',18)}</button>`).join('')}</div></div>`},
+game(){const rnd=S.gp==='rand',gp=rnd?{mascot:'ngai'}:byId(S.gp)||byId('ma');return `<div class="hdr"><button class="ib" data-go="choi" aria-label="Quay lại">${ic('back')}</button><h3 style="font-size:18px;flex:1">Chơi với ${gname()}</h3>${avatar(gp,40)}</div>
+ ${rnd?`<div class="pad" style="padding-bottom:0"><div class="sys" style="max-width:100%">Ảnh và tên được ẩn. Chơi xong, nếu cả hai muốn nói tiếp thì mới mở hồ sơ.</div></div>`:''}
+ <div class="pad" style="display:grid;gap:14px">${gframe(S.pick)}
+ <div class="card" style="padding:14px;display:flex;gap:10px;align-items:center">${mit('anui',52)}<p style="font-size:14px">Mỗi câu chọn giống nhau được +5 điểm thân thiết. Đủ 30 điểm, ảnh thứ hai của hai cậu tự mở.</p></div>
+ <div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Điểm thân thiết</span><span style="color:var(--pri)">${Math.min(30,S.gpts)}/30</span></div><div class="prog" style="margin-top:6px"><i style="width:${Math.min(100,S.gpts/30*100)}%"></i></div></div>
+ ${S.pick&&!rnd?`<button class="btn b-pri full" data-act="chat" data-id="${S.gp}">Kể cho ${gname()} nghe vì sao</button>`:''}${S.pick&&rnd?`<button class="btn b-pri full" data-act="randok">Muốn nói chuyện tiếp</button>`:''}</div>`},
+tin(){const last=id=>{const m=[...S.chats[id]].reverse().find(x=>x.t||x.s!=null);return m?(m.s!=null?'Sticker':m.t):''};
+ const extra=Object.keys(S.chats).filter(k=>!['ma','th','hu','tu'].includes(k)).map(k=>[k,byId(k).name,last(k)||'Hai cậu vừa ghép đôi, chào trước nhé','Hôm nay',1]);
+ const rows=[...extra,['ma','Minh Anh',last('ma')||'Hai cậu vừa ghép đôi, chào trước nhé','10:24',1],['th','Thu Hà','Hai cậu vừa ghép đôi, chào trước nhé','Hôm qua',1],['hu','Quang Huy',last('hu'),'Hôm qua',0],['tu','Tuấn','Tin nhắn bị Búp đánh dấu cần chú ý','T2',0]].filter(r=>!S.blocked.includes(r[0]));
+ const nm=S.newm.filter(id=>!S.blocked.includes(id));
+ return `<div class="hdr"><h3>Tin nhắn</h3></div><div class="pad" style="padding-top:4px">
+ ${nm.length?`<p class="sect-t" style="margin-top:4px">Mới ghép đôi</p><div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:6px">${nm.map(id=>{const p=byId(id);return `<button data-act="chat" data-id="${id}" style="border:0;background:none;color:inherit;text-align:center;font-size:13px;font-weight:600;padding:0">${avatar(p,60)}<div style="margin-top:4px">${p.name.split(' ').pop()}</div></button>`}).join('')}</div>`:''}
+ <p class="sect-t">Trò chuyện</p><div class="mlist">${rows.length?'':'<p class="muted">Chưa có cuộc trò chuyện nào.</p>'}${rows.map(([id,n,m,t,u])=>{const p=id==='tu'?{ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
+ return `<button class="mrow" data-act="chat" data-id="${id}">${avatar(p,54,id==='tu')}<span class="tx"><b>${n}</b> ${id==='tu'?`<span class="badge bd-warn">${ic('alert',13)}Cần chú ý</span>`:''}<small>${esc(m)}</small></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><small class="muted" style="font-size:12px">${t}</small>${u?'<span class="dotn"></span>':''}</span></button>`}).join('')}</div></div>`},
+chat(){const id=S.cid,isTu=id==='tu',p=isTu?{name:'Tuấn',ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
+ const ms=S.chats[id].map(m=>m.sys?`<div class="sys">${esc(m.sys)}</div>`:m.game?`<div class="gev">${ic('game',22)}<p><b>Minh Anh</b> mời cậu chơi “Chọn một trong hai”</p><button class="btn b-pri b-sm" data-act="game" data-v="ma">Chơi</button></div>`
+ :m.warn?warnBanner():m.img?`<button class="imgblur" data-act="unblur" aria-label="Ảnh bị làm mờ">${portrait(p.ph)}<span class="lockov">${ic('eye',20)}Ảnh từ người mới quen được làm mờ. Chạm để xem</span></button><button class="imgrep" data-act="report">${ic('flag',15)}Báo cáo ảnh này</button>`
+ :m.s!=null?`<div class="bub stk ${m.me?'me':'them'}">${stkMsg(m.s)}</div>`:`<div class="bub ${m.me?'me':'them'}">${esc(m.t)}</div>${!m.me&&risk(m.t)&&!m.nowarn?`<div class="flagin">${ic('alert',15)}${risk(m.t)==='harass'?'Tin này có lời lẽ khó chịu.':risk(m.t)==='off'?'Người kia rủ sang app khác. Cứ từ từ nhé.':'Tin có nhắc tới tiền. Đừng chuyển khoản cho người mới quen.'}<button data-act="report">Báo cáo</button></div>`:''}`).join('');
+ const th=S.ctheme[id]||'leaf';
+ return `<div class="chat ct-${th}"><div class="chead"><button class="ib" data-go="tin" aria-label="Quay lại">${ic('back')}</button>${avatar(p,42,isTu)}<div class="nm"><b>${p.name}</b><small>${isTu?'Tài khoản mới · bị hạn chế 3 ngày':'Vừa hoạt động'}</small></div>
+ <button class="ib" data-act="themes" aria-label="Đổi chủ đề trò chuyện">${ic('spark')}</button>${isTu?'':`<button class="ib" data-act="game" data-v="${id}" aria-label="Mời chơi game">${ic('dice')}</button>`}<button class="ib" data-act="report" aria-label="Báo cáo và chặn" style="color:var(--dan)">${ic('flag')}</button></div>
+ <div class="msgs" id="msgs"><div class="tm">Hôm nay</div>${ms}${S.typing?`<div class="bub them" style="color:var(--mut)">đang gõ…</div>`:''}</div>
+ ${isTu?'':sugBar()}
+ <div class="comp"><button class="ib" data-act="stkt" aria-label="Sticker" style="${S.stk?'background:var(--pri-soft);color:var(--pri)':''}">${ic('smile')}</button><input id="msg" placeholder="Nhắn gì đó dễ thương…" autocomplete="off" aria-label="Tin nhắn" value="${esc(S.draft)}"><button class="ib send" data-act="send" aria-label="Gửi">${ic('send',20)}</button></div>
+ ${S.stk?stkPicker():''}</div>`},
+hoso(){const st=S.set;return `<div class="hdr"><h3 style="flex:1">Hồ sơ</h3><button class="ib" data-act="editp" aria-label="Chỉnh sửa hồ sơ">${ic('edit')}</button></div><div class="pad" style="padding-top:4px">
+ <div class="card" style="padding:16px;display:flex;gap:14px;align-items:center"><div class="av mascot-ph" style="width:76px;height:76px;padding:4px">${mit('chao',68)}</div><div style="flex:1"><b style="font-size:19px">${ME.name}, ${ME.age}</b><p class="muted" style="font-size:14px">${ME.where} · Quê ${ME.home}</p>
+ <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:8px"><span>Hồ sơ hoàn thiện</span><span>80%</span></div><div class="prog" style="margin-top:4px"><i style="width:80%"></i></div></div></div>
+ <p class="grp-t">Riêng tư</p><div class="grp">
+ ${[['school','cap','Ẩn với bạn cùng trường',st.school?`Người ${ME.school} sẽ không thấy cậu`:`Đang tắt: người ${ME.school} có thể thấy cậu`],['contacts','phone','Ẩn với danh bạ','So khớp bằng mã băm, không lưu số'],['pause','pause','Tạm dừng nhận lời làm quen','Vẫn nhắn tin với người đã ghép đôi'],['ghost','eye','Ẩn hẳn hồ sơ','Không ai tìm thấy cậu']].map(([k,i,t,d])=>`<div class="set"><span class="ico">${ic(i,20)}</span><span class="tx"><b>${t}</b><small>${d}</small></span>${sw(st[k],k,t)}</div>`).join('')}</div>
+ <p class="grp-t">Giao diện</p><div class="grp"><div class="set"><span class="ico">${ic('moon',20)}</span><span class="tx"><b>Giao diện tối</b><small>Dịu mắt khi nhắn tin đêm</small></span>${sw(S.theme==='dk','dark','Giao diện tối')}</div>
+ <button class="set" style="width:100%;border:0;background:none;text-align:left" data-act="sheetlang"><span class="ico">${ic('globe',20)}</span><span class="tx"><b>Ngôn ngữ</b><small>${LANGS.find(l=>l[0]===S.lang)[2]}</small></span>${ic('next',18)}</button></div>
+ <p class="grp-t">An toàn</p><div class="grp"><button class="set" style="width:100%;border:0;background:none;text-align:left" data-go="safety"><span class="ico" style="color:var(--safe)">${ic('shield',20)}</span><span class="tx"><b>An toàn khi hẹn hò</b><small>Mẹo gặp mặt và hỗ trợ khi bị lừa</small></span>${ic('next',18)}</button>
+ <button class="set" style="width:100%;border:0;background:none;text-align:left" data-act="del"><span class="ico" style="color:var(--dan)">${ic('trash',20)}</span><span class="tx"><b style="color:var(--dan)">Xoá tài khoản</b><small>Xoá luôn toàn bộ dữ liệu, có bước xác nhận</small></span>${ic('next',18)}</button></div>
+ <p class="grp-t">Góp ý</p><div class="grp"><button class="set" style="width:100%;border:0;background:none;text-align:left" data-go="gopy"><span class="ico" style="color:var(--pri)">${ic('edit',20)}</span><span class="tx"><b>Góp ý cho Leaf</b><small>Báo lỗi, gửi ý tưởng, chấm điểm trải nghiệm</small></span>${ic('next',18)}</button></div></div>`},
+safety(){const tips=[['Gặp lần đầu ở nơi đông người','Quán cà phê, thư viện, phố đi bộ. Tự đi và tự về.'],['Báo cho một người bạn','Gửi tên, địa điểm và giờ hẹn cho bạn thân.'],['Không chuyển tiền, không gửi OTP','Dù lý do nghe hợp lý đến đâu.'],['Thấy khó chịu thì cứ rời đi','Cậu không nợ ai một buổi hẹn trọn vẹn.']];
+ return `<div class="hdr"><button class="ib" data-go="hoso" aria-label="Quay lại">${ic('back')}</button><h3 style="font-size:19px">An toàn khi hẹn hò</h3></div><div class="pad" style="display:grid;gap:10px">
+ <div class="card" style="padding:16px;display:flex;gap:12px;align-items:center;background:var(--safe-soft);box-shadow:none">${mit('anui',64)}<p style="font-size:14px">Búp luôn ở đây. Nút báo cáo và chặn luôn nằm trên đầu khung chat, người kia không biết ai báo.</p></div>
+ ${tips.map(([t,d])=>`<div class="card" style="padding:14px;display:flex;gap:12px"><span style="color:var(--safe)">${ic('check',22,2.5)}</span><div><b>${t}</b><p class="muted" style="font-size:14px">${d}</p></div></div>`).join('')}
+ <p class="sect-t">Lỡ bị lừa đảo?</p><div class="warnc"><p><b>Gọi Công an: 113.</b> Giữ lại toàn bộ tin nhắn, số tài khoản, ảnh chụp màn hình. Báo ngân hàng khoá giao dịch ngay.</p><button class="btn b-pri b-sm" data-go="tin">Mở Tin nhắn để báo cáo một người</button></div></div>`},
+gopy(){const f=S.fb,cats=[['bug','alert','Báo lỗi'],['idea','spark','Ý tưởng'],['love','heart','Khen Leaf'],['other','chat','Khác']],faces=[['canh','Tệ'],['ngai','Chưa ổn'],['ngu','Tạm'],['chao','Ổn'],['vui','Rất thích']];
+ if(f.sent)return `<div class="hdr"><button class="ib" data-go="hoso" aria-label="Quay lại">${ic('back')}</button><h3 style="font-size:19px">Góp ý cho Leaf</h3></div><div class="pad" style="text-align:center;display:grid;gap:10px;justify-items:center;padding-top:40px">${mit('vui',130)}<h3 style="font-size:22px;font-weight:800">Cảm ơn cậu nhiều!</h3><p class="muted">Đội Leaf đọc mọi góp ý. Nếu cậu cho phép liên hệ, tụi mình sẽ báo khi lỗi được sửa.</p><button class="btn b-pri" data-act="fbagain">Gửi thêm góp ý</button><button class="btn b-ghost" data-go="goiy">Về trang Gợi ý</button></div>`;
+ return `<div class="hdr"><button class="ib" data-go="hoso" aria-label="Quay lại">${ic('back')}</button><h3 style="font-size:19px">Góp ý cho Leaf</h3></div><div class="pad" style="display:grid;gap:12px">
+ <div class="card" style="padding:14px;display:flex;gap:10px;align-items:center;background:var(--pri-soft);box-shadow:none">${mit('chao',52)}<p style="font-size:14px">Leaf còn mới, mỗi góp ý của cậu giúp tụi mình làm tốt hơn. Mất chưa tới một phút.</p></div>
+ <p class="sect-t" style="margin:4px 0 0">Cậu thấy Leaf thế nào?</p><div class="rate">${faces.map(([m,t],i)=>`<button class="${f.r===i?'on':''}" data-act="fbrate" data-v="${i}" aria-label="${t}">${mit(m,40)}${t}</button>`).join('')}</div>
+ <p class="sect-t" style="margin:4px 0 0">Góp ý về</p><div class="chips">${cats.map(([k,i,t])=>`<button class="chip ${f.cat===k?'on':''}" data-act="fbcat" data-v="${k}" style="min-height:40px;display:inline-flex;gap:6px;align-items:center">${ic(i,15)}${t}</button>`).join('')}</div>
+ <textarea class="rtext" id="fbtext" placeholder="${f.cat==='bug'?'Lỗi xảy ra ở màn nào, cậu đã bấm gì?':'Cậu muốn Leaf có thêm gì, hay bớt gì?'}" aria-label="Nội dung góp ý"></textarea>
+ <div class="grp"><div class="set"><span class="ico">${ic('eye',20)}</span><span class="tx"><b>Đính kèm ảnh màn hình</b><small>Che sẵn tên và ảnh của người khác</small></span>${sw(f.shot,'fbshot','Đính kèm ảnh màn hình')}</div>
+ <div class="set"><span class="ico">${ic('chat',20)}</span><span class="tx"><b>Cho phép Leaf liên hệ lại</b><small>Qua thông báo trong app, không gọi điện</small></span>${sw(f.contact,'fbcontact','Cho phép Leaf liên hệ lại')}</div></div>
+ <button class="btn b-pri full" data-act="fbsend" ${f.r==null&&!f.cat?'disabled':''}>Gửi góp ý</button>
+ <p class="muted" style="font-size:13px;text-align:center">Góp ý không gắn với hồ sơ hẹn hò của cậu. Muốn báo cáo một người cụ thể, dùng nút cờ đỏ trong khung chat.</p></div>`}
+};
+const MAIN=['goiy','choi','tin','hoso'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- i18n: chữ giao diện dịch theo bảng; chữ người dùng tự viết (giới thiệu, tin nhắn, tên, quê) giữ nguyên ---------- */
+const TRL=[
+['Chào cậu, tớ là Búp!',"Hi, I'm Búp!",'你好，我是 Búp！','こんにちは、Búpだよ！','안녕, 나는 Búp이야!'],
+['Cùng làm quen chậm rãi, theo nhịp của cậu.','Get to know people slowly, at your own pace.','按你的节奏，慢慢认识新朋友。','自分のペースで、ゆっくり知り合おう。','내 속도에 맞춰 천천히 알아가요.'],
+['Ngôn ngữ','Language','语言','言語','언어'],
+['Bắt đầu','Get started','开始','はじめる','시작하기'],
+['Linh vật Búp','Búp the mascot','吉祥物 Búp','マスコットのBúp','마스코트 Búp'],
+['Nhập số điện thoại của cậu','Enter your phone number','输入你的手机号','電話番号を入力','전화번호를 입력하세요'],
+['Búp gửi mã 6 số qua tin nhắn. Số này không hiện cho ai cả.','Búp will text you a 6-digit code. Your number is never shown to anyone.','Búp 会发送 6 位验证码短信。你的号码不会显示给任何人。','Búpが6桁のコードをSMSで送ります。番号は誰にも表示されません。','Búp이 6자리 코드를 문자로 보내요. 번호는 누구에게도 보이지 않아요.'],
+['Mã xác nhận','Verification code','验证码','確認コード','인증 코드'],
+['Gửi lại mã sau 0:42 · Dùng được cả số nước ngoài','Resend in 0:42 · Foreign numbers work too','0:42 后可重发 · 支持外国号码','0:42後に再送 · 海外の番号もOK','0:42 후 재전송 · 해외 번호도 가능'],
+['Tiếp tục','Continue','继续','続ける','계속'],
+['Đăng nhập bằng Google hoặc email','Sign in with Google or email','用 Google 或邮箱登录','Googleまたはメールでログイン','Google 또는 이메일로 로그인'],
+['Chỉ dành cho người từ 18 tuổi. Tiếp tục nghĩa là cậu đồng ý với cách Leaf dùng dữ liệu, giải thích bằng lời đơn giản.','18+ only. By continuing you agree to how Leaf uses your data, explained in plain words.','仅限 18 岁以上。继续即表示你同意 Leaf 使用数据的方式（用简单的话说明）。','18歳以上限定。続けると、Leafのデータの使い方（やさしい言葉で説明）に同意したことになります。','만 18세 이상만 가능해요. 계속하면 Leaf의 데이터 사용 방식(쉬운 말로 설명)에 동의하는 거예요.'],
+['Quay lại','Back','返回','戻る','뒤로'],
+['Số điện thoại','Phone number','手机号','電話番号','전화번호'],
+['Cậu đến Leaf để làm gì?','What brings you to Leaf?','你来 Leaf 想做什么？','Leafで何をしたい？','Leaf에서 무엇을 하고 싶어요?'],
+['Đổi lúc nào cũng được','You can change this anytime','随时可以更改','いつでも変更できます','언제든 바꿀 수 있어요'],
+['Kết bạn trước','Friends first','先做朋友','まずは友達から','친구부터'],
+['Tìm người yêu','Looking for love','找对象','恋人探し','연애 상대 찾기'],
+['Trao đổi ngôn ngữ','Language exchange','语言交换','言語交換','언어 교환'],
+['Nghiêm túc','Something serious','认真交往','真剣な関係','진지한 만남'],
+['Chọn ảnh đại diện','Choose a profile picture','选择头像','プロフィール画像','프로필 사진 선택'],
+['Chưa muốn dùng ảnh thật? Dùng Búp làm avatar, mở ảnh sau cũng được.','Not ready for a real photo? Use Búp as your avatar and add photos later.','还不想用真实照片？先用 Búp 当头像，之后再放照片也行。','まだ本当の写真は使いたくない？Búpをアバターにして、写真は後からでもOK。','아직 실제 사진이 부담돼요? Búp을 아바타로 쓰고 사진은 나중에 올려도 돼요.'],
+['Dùng Búp','Use Búp','用 Búp','Búpを使う','Búp 사용'],
+['Tải ảnh lên','Upload a photo','上传照片','写真をアップ','사진 올리기'],
+['Để sau','Maybe later','以后再说','あとで','나중에'],
+['Cậu là','You are','你是','あなたは','나는'],
+['Sinh viên','A student','学生','学生','학생'],
+['Đi làm','Working','上班族','社会人','직장인'],
+['Tuổi của cậu','Your age','你的年龄','あなたの年齢','내 나이'],
+['Muốn gặp người trong khoảng tuổi','Show me people aged','想认识的年龄段','会いたい人の年齢','만나고 싶은 나이대'],
+['Tuỳ','Any','不限','こだわらない','상관없음'],
+['Gợi ý hôm nay','Today’s picks','今日推荐','今日のおすすめ','오늘의 추천'],
+['Đã xác minh','Verified','已认证','認証済み','인증됨'],
+['Muốn làm quen','I’d like to meet','想认识','知り合いたい','알아가고 싶어요'],
+['Đồng hương','Same hometown','同乡','同郷','같은 고향'],
+['Cùng mục đích','Same goal','目标相同','目的が同じ','같은 목적'],
+['Cuối tuần lý tưởng của mình là','My ideal weekend is','我理想的周末是','理想の週末は','내가 꿈꾸는 주말은'],
+['Mình sẽ rủ bạn đi','I’d invite you to','我会约你去','誘うならここ','같이 가자고 할 곳은'],
+['Mình muốn tìm người','I’m looking for someone to','我想找一个人','こんな人を探しています','이런 사람을 찾아요'],
+['Một buổi hẹn đầu tiên đúng gu mình','My kind of first date','我心中的第一次约会','理想の初デート','내 취향의 첫 데이트'],
+['Đừng ngại nhắn mình nếu bạn','Message me if you','如果你也……就来找我','こんな人は気軽にメッセージを','이런 분이면 편하게 연락 주세요'],
+['Điều nhỏ làm mình vui cả ngày','A small thing that makes my day','让我开心一整天的小事','一日がハッピーになる小さなこと','하루를 기분 좋게 하는 작은 것'],
+['Một điều ít ai biết về mình','Something few people know about me','很少人知道的我','あまり知られていない私のこと','사람들이 잘 모르는 나'],
+['Bài hát đang nghe lặp lại','Song on repeat','单曲循环中的歌','リピート中の曲','요즘 반복 재생 중인 노래'],
+['Mình đang học','I’m learning','我正在学','今がんばっていること','요즘 배우는 것'],
+['Ba từ bạn bè hay tả mình','Three words my friends use for me','朋友形容我的三个词','友達が私を表す3つの言葉','친구들이 말하는 나를 세 단어로'],
+['Chụp film','Film photography','胶片摄影','フィルム写真','필름 사진'],['Cà phê sách','Book cafés','书咖','ブックカフェ','북카페'],['Cầu lông','Badminton','羽毛球','バドミントン','배드민턴'],['Indie Việt','Vietnamese indie','越南独立音乐','ベトナムのインディー','베트남 인디'],
+['Làm game','Making games','做游戏','ゲーム制作','게임 만들기'],['Bóng rổ','Basketball','篮球','バスケ','농구'],['Phở gánh','Street phở','街边河粉','屋台のフォー','길거리 쌀국수'],
+['Học tiếng Nhật','Learning Japanese','学日语','日本語の勉強','일본어 공부'],['Vẽ màu nước','Watercolor','水彩画','水彩画','수채화'],['Mì Quảng','Mì Quảng noodles','广南面','ミークアン','미꽝 국수'],
+['Chạy bộ','Running','跑步','ランニング','러닝'],['Nấu ăn','Cooking','做饭','料理','요리'],['Cờ vua','Chess','国际象棋','チェス','체스'],
+['Hát karaoke','Karaoke','唱K','カラオケ','노래방'],['Trà chanh','Lemon tea','柠檬茶','レモンティー','레몬티'],['Thú cưng','Pets','宠物','ペット','반려동물'],['Review phim','Movie reviews','影评','映画レビュー','영화 리뷰'],
+['Gợi ý','Picks','推荐','おすすめ','추천'],['Chơi','Play','游戏','あそぶ','놀이'],['Tin nhắn','Messages','消息','メッセージ','메시지'],['Hồ sơ','Profile','我的','プロフィール','프로필'],
+['Góp ý cho Leaf','Feedback for Leaf','给 Leaf 提意见','Leafへのフィードバック','Leaf에 의견 보내기'],['An toàn','Safety','安全','安全','안전'],
+['Điều hướng app','App navigation','应用导航','アプリのナビゲーション','앱 탐색'],
+['Hết gợi ý hôm nay rồi','That’s all for today','今天的推荐看完了','今日のおすすめはここまで','오늘 추천은 여기까지예요'],
+['Mai Búp lại tìm thêm người hợp với cậu nhé. Trong lúc chờ, ghé Phòng chơi trả lời câu hỏi của ngày?','Búp will find more people for you tomorrow. Meanwhile, answer the question of the day in the Playroom?','明天 Búp 会再帮你找合适的人。等待的时候，去游戏室回答今日问题吧？','明日もBúpが合う人を探すね。待つ間、プレイルームで今日の質問に答えてみる？','내일 Búp이 또 찾아볼게요. 그동안 놀이방에서 오늘의 질문에 답해 볼래요?'],
+['Sang Phòng chơi','Go to the Playroom','去游戏室','プレイルームへ','놀이방으로'],
+['Gợi ý hôm nay có hợp với cậu không?','Were today’s picks a good fit?','今天的推荐合适吗？','今日のおすすめは合っていた？','오늘 추천이 잘 맞았나요?'],
+['Khá hợp','Pretty good','挺合适','けっこう合ってた','꽤 잘 맞아요'],['Chưa hợp lắm','Not really','不太合适','いまいち','별로예요'],
+['Cảm ơn cậu, Búp ghi nhận rồi!','Thanks, Búp has noted it!','谢谢，Búp 记下了！','ありがとう、Búpがメモしたよ！','고마워요, Búp이 기억할게요!'],
+['Ảnh','Photos','照片','写真','사진'],['Mở khi thân hơn','Unlocks as you get closer','更熟后解锁','仲良くなったら公開','더 친해지면 공개'],['Mở sau 3 game','Unlocks after 3 games','玩 3 局后解锁','3ゲーム後に公開','게임 3판 후 공개'],
+['Sở thích','Interests','兴趣','趣味','관심사'],['Phong cách trò chuyện','Chat style','聊天风格','会話スタイル','대화 스타일'],
+['Vui vẻ, thích khám phá','Cheerful, loves exploring','开朗，爱探索','明るくて好奇心旺盛','밝고 탐험을 좋아함'],['Trầm tính, sâu sắc','Quiet and thoughtful','安静，有深度','物静かで思慮深い','차분하고 깊이 있음'],['Ấm áp, chu đáo','Warm and caring','温暖，体贴','あたたかくて気配り上手','따뜻하고 세심함'],['Thực tế, chín chắn','Practical and mature','务实，稳重','現実的で落ち着いている','현실적이고 성숙함'],['Hoạt bát, cởi mở','Lively and open','活泼，外向','元気でオープン','활발하고 개방적'],
+['Hợp nhau bao nhiêu?','How compatible?','有多合拍？','相性はどれくらい？','얼마나 잘 맞을까?'],['Theo cung hoàng đạo','By zodiac sign','按星座','星座で見ると','별자리 기준'],
+['Chỉ để vui thôi nhé, không dùng để ghép đôi','Just for fun, never used for matching','仅供娱乐，不用于配对','お遊びです。マッチングには使いません','재미로만 봐요, 매칭에는 쓰지 않아요'],
+['Báo cáo','Report','举报','通報','신고'],
+['Hai cậu ghép đôi rồi!','It’s a match!','你们配对成功了！','マッチしました！','매칭됐어요!'],
+['Nhắn tin','Send a message','发消息','メッセージを送る','메시지 보내기'],['Xem tiếp gợi ý','Keep browsing','继续看推荐','おすすめをもっと見る','추천 더 보기'],
+['Phòng chơi','Playroom','游戏室','プレイルーム','놀이방'],['Ghép game ngẫu nhiên','Random game match','随机游戏配对','ランダムでゲーム','랜덤 게임 매칭'],
+['Ẩn ảnh, chỉ thấy linh vật. Hợp nhau thì mới gửi lời làm quen.','Photos hidden, mascots only. Send a hello only if you click.','隐藏照片，只显示吉祥物。合得来再打招呼。','写真は非表示、マスコットだけ。気が合えば挨拶を送ろう。','사진은 숨기고 마스코트만 보여요. 잘 맞으면 그때 인사해요.'],
+['Vào chơi','Play now','开始玩','遊ぶ','시작'],
+['Câu hỏi của ngày · chạm để lật','Question of the day · tap to flip','今日问题 · 点击翻面','今日の質問 · タップでめくる','오늘의 질문 · 탭해서 뒤집기'],
+['Món ăn vặt tuổi thơ cậu nhớ nhất là gì?','Which childhood snack do you miss most?','你最怀念的童年零食是什么？','一番なつかしい子どもの頃のおやつは？','가장 그리운 어린 시절 간식은?'],
+['Câu trả lời của người đã ghép đôi','Answers from your matches','已配对的人的回答','マッチした人の回答','매칭된 사람들의 답변'],
+['Trò chơi với người đã ghép đôi','Games with your matches','和配对对象玩游戏','マッチした人と遊ぶ','매칭된 사람과 게임'],
+['Hai sự thật một lời nói dối','Two truths and a lie','两真一假','2つの真実と1つの嘘','두 개의 진실과 하나의 거짓말'],['5 phút · chơi cùng lúc','5 min · play together live','5 分钟 · 同时进行','5分 · 同時プレイ','5분 · 동시에 플레이'],
+['Chọn một trong hai','This or that','二选一','どっち派？','둘 중 하나'],['Chơi lúc rảnh trong 48 giờ','Play anytime within 48 hours','48 小时内有空就玩','48時間以内にいつでも','48시간 안에 아무 때나'],
+['Đoán gu nhau','Guess each other’s taste','猜猜对方的喜好','好みを当てよう','서로 취향 맞히기'],['8 câu · mở 1 ảnh khi xong','8 questions · unlock 1 photo','8 题 · 完成后解锁 1 张照片','8問 · 終わると写真が1枚公開','8문제 · 끝나면 사진 1장 공개'],
+['Vẽ đoán chữ','Draw and guess','你画我猜','お絵かき当て','그림 맞히기'],['Chơi cùng lúc · cần 2 người','Live · needs 2 players','同时进行 · 需要 2 人','同時プレイ · 2人必要','동시 플레이 · 2명 필요'],
+['Lật thẻ câu hỏi','Flip the question card','翻开问题卡','質問カードをめくる','질문 카드 뒤집기'],
+['Mỗi câu chọn giống nhau được +5 điểm thân thiết. Đủ 30 điểm, ảnh thứ hai của hai cậu tự mở.','Each matching answer gives +5 closeness points. At 30, your second photos unlock.','每题选得一样 +5 亲密度。满 30 分，你们的第二张照片会自动解锁。','同じ答えで親密度+5。30ポイントで2枚目の写真が公開されます。','같은 답을 고르면 친밀도 +5. 30점이 되면 두 번째 사진이 공개돼요.'],
+['Điểm thân thiết','Closeness','亲密度','親密度','친밀도'],['Cậu chọn','You picked','你选的','あなたの答え','내 선택'],
+['Khác gu nhưng vẫn vui, biết thêm về nhau rồi.','Different tastes, still fun. Now you know more.','口味不同也没关系，又多了解了一点。','好みは違っても楽しい。また少し分かり合えたね。','취향은 달라도 재밌어요. 서로 더 알게 됐네요.'],
+['Câu tiếp theo','Next question','下一题','次の質問','다음 질문'],['Hai cậu chọn giống nhau! +5 điểm thân thiết','Same pick! +5 closeness','你们选得一样！+5 亲密度','同じ答え！親密度+5','같은 선택! 친밀도 +5'],
+['Sáng Chủ nhật, cậu chọn…','Sunday morning, you’d pick…','周日早上，你选……','日曜の朝、選ぶなら…','일요일 아침, 너의 선택은…'],['Trà sữa trân châu','Bubble tea','珍珠奶茶','タピオカミルクティー','버블티'],['Ngọt ngào','Sweet','甜甜的','甘い','달콤함'],['Cà phê muối','Salted coffee','咸咖啡','塩コーヒー','소금 커피'],['Đậm đà','Bold','浓郁','濃厚','진한 맛'],
+['Đi chơi tối nay…','Going out tonight…','今晚出去玩……','今夜のお出かけ…','오늘 밤 외출…'],['Phố đi bộ Hồ Gươm','Hoan Kiem walking street','还剑湖步行街','ホアンキエム湖の歩行者天国','호안끼엠 보행자 거리'],['Đông vui','Lively','热闹','にぎやか','북적북적'],['Ngồi quán yên tĩnh','A quiet café','安静的小店','静かなお店','조용한 카페'],['Dễ nói chuyện','Easy to talk','方便聊天','話しやすい','대화하기 좋음'],
+['Mưa to bất chợt…','Sudden downpour…','突然下大雨……','突然の大雨…','갑자기 소나기…'],['Trú mưa ăn bánh rán','Shelter and eat fried cakes','躲雨吃煎饼','雨宿りして揚げ菓子','비 피하며 도넛 먹기'],['Lãng mạn','Romantic','浪漫','ロマンチック','로맨틱'],['Đội mưa về cho nhanh','Run home in the rain','冒雨赶紧回家','雨の中を走って帰る','비 맞고 빨리 귀가'],['Liều một chút','A bit daring','有点冒险','ちょっと大胆','조금 무모하게'],
+['Kỳ nghỉ mơ ước…','Dream holiday…','梦想的假期……','夢の休暇…','꿈의 휴가…'],['Biển Quy Nhơn','Quy Nhơn beach','归仁海滩','クイニョンの海','꾸이년 바다'],['Nắng gió','Sun and wind','阳光海风','太陽と風','햇살과 바람'],['Núi Hà Giang','Hà Giang mountains','河江山区','ハザンの山','하장 산'],['Mây và đèo','Clouds and passes','云海山路','雲と峠','구름과 고갯길'],
+['Nhắn tin hay gọi?','Text or call?','发消息还是打电话？','メッセージ派？電話派？','문자 아니면 전화?'],['Có thời gian nghĩ','Time to think','有时间想','考える時間がある','생각할 시간이 있음'],['Gọi điện','Call','打电话','電話','전화'],['Nghe giọng cho thật','Hear the real voice','听到真实的声音','声を聞きたい','진짜 목소리 듣기'],
+['Phim cuối tuần…','Weekend movie…','周末电影……','週末の映画…','주말 영화…'],['Hài nhẹ nhàng','Light comedy','轻喜剧','ゆるいコメディ','가벼운 코미디'],['Cười cho vui','Just for laughs','开心一笑','笑って楽しく','웃으면서'],['Kinh dị','Horror','恐怖片','ホラー','공포'],['Có cớ nắm tay','An excuse to hold hands','有理由牵手','手をつなぐ口実','손잡을 핑계'],
+['Ăn khuya…','Late-night snack…','夜宵……','夜食…','야식…'],['Nóng hổi','Piping hot','热乎乎','アツアツ','따끈따끈'],['Bánh mì nướng','Grilled bánh mì','烤法棍','焼きバインミー','구운 반미'],['Giòn thơm','Crispy','香脆','カリカリ','바삭바삭'],
+['Quà tặng ý nghĩa…','A meaningful gift…','有意义的礼物……','心に残るプレゼント…','의미 있는 선물…'],['Thư viết tay','Handwritten letter','手写信','手紙','손편지'],['Chân thành','Heartfelt','真诚','心がこもってる','진심'],['Món đồ cần dùng','Something useful','实用的东西','役に立つもの','쓸모 있는 물건'],['Thực tế','Practical','实际','実用的','실용적'],
+['Bạn bí ẩn','Mystery friend','神秘朋友','ミステリーさん','미스터리 친구'],
+['Ảnh và tên được ẩn. Chơi xong, nếu cả hai muốn nói tiếp thì mới mở hồ sơ.','Photos and names are hidden. Profiles open only if you both want to keep talking.','照片和名字已隐藏。玩完后双方都想继续聊，才会公开资料。','写真と名前は非表示。終わってお互い話したければプロフィールが開きます。','사진과 이름은 숨겨져요. 둘 다 더 이야기하고 싶으면 프로필이 열려요.'],
+['Muốn nói chuyện tiếp','I want to keep talking','想继续聊','もっと話したい','더 이야기하고 싶어요'],
+['Mới ghép đôi','New matches','新配对','新しいマッチ','새 매칭'],['Trò chuyện','Chats','聊天','トーク','대화'],['Chưa có cuộc trò chuyện nào.','No chats yet.','还没有聊天。','まだトークはありません。','아직 대화가 없어요.'],
+['Hai cậu vừa ghép đôi, chào trước nhé','You just matched, say hi first','你们刚配对，先打个招呼吧','マッチしたばかり、先に挨拶しよう','방금 매칭됐어요, 먼저 인사해요'],['Hôm qua','Yesterday','昨天','昨日','어제'],['T2','Mon','周一','月','월'],['Cần chú ý','Caution','需注意','注意','주의'],
+['Tin nhắn bị Búp đánh dấu cần chú ý','Búp flagged a message here','Búp 标记了需注意的消息','Búpが注意マークを付けました','Búp이 주의 표시한 메시지'],['Sticker','Sticker','贴纸','スタンプ','스티커'],
+['Vừa hoạt động','Active just now','刚刚在线','さっきまでオンライン','방금 활동'],['Hôm nay','Today','今天','今日','오늘'],
+['Đổi chủ đề trò chuyện','Change chat theme','更换聊天主题','トークのテーマを変更','대화 테마 바꾸기'],['Mời chơi game','Invite to a game','邀请玩游戏','ゲームに誘う','게임 초대'],['Báo cáo và chặn','Report and block','举报并拉黑','通報してブロック','신고 및 차단'],
+['Nhắn gì đó dễ thương…','Say something nice…','说点可爱的话……','やさしい一言を…','다정한 한마디…'],['Gửi','Send','发送','送信','보내기'],
+['Người kia sẽ không biết ai báo cáo. Đội an toàn xem trong 24 giờ và báo kết quả cho cậu.','They won’t know who reported. Our safety team reviews within 24 hours and tells you the outcome.','对方不会知道是谁举报的。安全团队会在 24 小时内处理并告诉你结果。','誰が通報したかは相手に分かりません。安全チームが24時間以内に確認し、結果をお知らせします。','상대는 누가 신고했는지 몰라요. 안전팀이 24시간 안에 확인하고 결과를 알려드려요.'],
+['Chặn ngay, không cần báo cáo','Block now, no report','直接拉黑，不举报','通報せずにブロック','신고 없이 바로 차단'],
+['Quấy rối hoặc lời lẽ khó chịu','Harassment or offensive words','骚扰或令人不适的言语','嫌がらせ・不快な言葉','괴롭힘 또는 불쾌한 말'],['Lừa đảo, hỏi vay tiền','Scam or asking for money','诈骗、借钱','詐欺・お金の要求','사기, 돈 요구'],['Hình ảnh nhạy cảm','Explicit images','敏感图片','不適切な画像','민감한 이미지'],['Hồ sơ giả','Fake profile','虚假资料','なりすまし','가짜 프로필'],['Miệt thị vùng miền','Regional slurs','地域歧视','地域差別','지역 비하'],['Lý do khác','Other reason','其他原因','その他','기타 사유'],
+['Gửi báo cáo và chặn','Send report and block','提交举报并拉黑','通報してブロック','신고하고 차단'],['Đóng','Close','关闭','閉じる','닫기'],['Mô tả thêm','More details','补充说明','詳しく','추가 설명'],
+['Kể thêm nếu muốn (không bắt buộc). Tin nhắn gần nhất được đính kèm tự động.','Add details if you like (optional). Recent messages are attached automatically.','愿意的话可补充（选填）。最近的消息会自动附上。','よければ詳しく（任意）。直近のメッセージは自動で添付されます。','원하면 더 적어 주세요(선택). 최근 메시지는 자동 첨부돼요.'],
+['Chủ đề trò chuyện','Chat theme','聊天主题','トークのテーマ','대화 테마'],['Đổi cho cả hai người cùng thấy. Người kia sẽ nhận một dòng thông báo nhỏ.','Changes it for both of you. They’ll see a small notice.','双方都会看到更改，对方会收到一条小提示。','2人とも同じテーマになります。相手には小さなお知らせが届きます。','두 사람 모두에게 바뀌어요. 상대에게 작은 알림이 가요.'],
+['Lá non','Fresh leaf','嫩叶','若葉','새잎'],['Mặc định, tươi mát','Default, fresh','默认，清新','デフォルト、さわやか','기본, 상큼함'],['Hồng phấn, tim bay nhẹ','Soft pink, floating hearts','粉嫩，爱心飘飘','淡いピンクとハート','연분홍, 떠다니는 하트'],['Cổ kính','Vintage','古典','クラシック','고풍'],['Giấy cũ, chữ có chân','Old paper, serif type','旧纸张，衬线字','古い紙と明朝体','오래된 종이, 세리프'],['Huyền bí','Mystic','神秘','ミステリアス','신비'],['Đêm tím, trăng sao','Purple night, moon and stars','紫夜，星月','紫の夜、月と星','보랏빛 밤, 달과 별'],['Thu Hà Nội','Hanoi autumn','河内之秋','ハノイの秋','하노이의 가을'],['Lá vàng, nắng hanh','Golden leaves, dry sun','黄叶，暖阳','黄葉と乾いた陽ざし','노란 잎, 건조한 햇살'],['Biển xanh','Blue sea','蓝色海洋','青い海','푸른 바다'],['Sóng nhẹ, mát mắt','Gentle waves, easy on the eyes','微浪，护眼','やさしい波で目にやさしい','잔잔한 파도, 눈이 편안'],['Hoài cổ 8x','Retro 80s','80 后怀旧','80年代レトロ','80년대 레트로'],['Máy chữ, viền đậm','Typewriter, bold outlines','打字机，粗边框','タイプライター、太い枠','타자기, 굵은 테두리'],
+['Khoan, cậu sắp nhắc tới chuyển tiền','Wait, you’re about to mention money','等等，你要提到转账了','ちょっと待って、お金の話をしようとしています','잠깐, 송금 얘기를 하려고 해요'],
+['Búp chỉ nhắc nhẹ thôi: đừng gửi tiền, số tài khoản hay mã OTP cho người mới quen qua mạng.','Just a gentle reminder from Búp: never send money, bank details or OTP codes to someone you just met online.','Búp 轻声提醒：不要给网上刚认识的人转账、发账号或验证码。','Búpからのひとこと：ネットで知り合ったばかりの人に、お金・口座番号・OTPを送らないで。','Búp의 작은 당부: 온라인에서 막 알게 된 사람에게 돈, 계좌번호, OTP를 보내지 마세요.'],
+['Thôi, không gửi','Don’t send','算了，不发','やめておく','보내지 않을게요'],['Vẫn gửi','Send anyway','仍然发送','それでも送る','그래도 보내기'],
+['Tin này có thể làm người kia tổn thương','This may hurt them','这条消息可能伤害对方','相手を傷つけるかもしれません','상대에게 상처가 될 수 있어요'],
+['Câu này nghe như chê bai vùng miền hoặc xúc phạm. Leaf muốn ai cũng thấy được tôn trọng, cậu thử nói cách khác nhé?','This sounds like a regional insult or a put-down. Leaf wants everyone to feel respected. Try saying it another way?','这句话听起来像地域歧视或侮辱。Leaf 希望每个人都被尊重，换个说法好吗？','地域を見下したり侮辱したりしているように聞こえます。Leafでは誰もが尊重されてほしい。言い方を変えてみない？','지역 비하나 모욕처럼 들려요. Leaf는 모두가 존중받길 원해요. 다르게 말해 볼까요?'],
+['Để tớ sửa lại','Let me rephrase','我改一下','言い直す','다시 쓸게요'],
+['Rủ sang app khác hơi sớm đó','A bit early to move to another app','这么快就换到别的应用有点早','別のアプリに誘うのはまだ早いかも','다른 앱으로 옮기기엔 좀 일러요'],
+['Nói chuyện trong Leaf thì có nút báo cáo và bộ lọc lừa đảo bảo vệ cả hai. Cứ thân hơn rồi hẵng trao đổi số nhé.','In Leaf you both have reporting and scam filters. Swap contacts once you know each other better.','在 Leaf 里聊有举报按钮和防诈骗过滤保护双方。熟一点再交换联系方式吧。','Leaf内なら通報ボタンと詐欺フィルターが2人を守ります。連絡先の交換はもっと仲良くなってから。','Leaf 안에서는 신고 버튼과 사기 필터가 두 사람을 지켜줘요. 더 친해지면 연락처를 교환해요.'],
+['Tin nhắn này có dấu hiệu lừa đảo','This message looks like a scam','这条消息疑似诈骗','このメッセージは詐欺の疑いがあります','이 메시지는 사기 징후가 있어요'],
+['Người mới quen rủ đầu tư hoặc nhờ chuyển khoản là kiểu lừa phổ biến nhất. Đừng gửi tiền, mã OTP hay giấy tờ.','A new contact pitching investments or asking for transfers is the most common scam. Never send money, OTP codes or ID documents.','刚认识的人拉你投资或让你转账，是最常见的骗局。不要转账、发验证码或证件。','知り合ったばかりの人からの投資話や送金依頼は、最も多い詐欺です。お金・OTP・身分証は送らないで。','막 알게 된 사람이 투자를 권하거나 송금을 부탁하는 건 가장 흔한 사기예요. 돈, OTP, 신분증을 보내지 마세요.'],
+['Mẹo an toàn','Safety tips','安全提示','安全のヒント','안전 팁'],['Ảnh bị làm mờ','Blurred image','已模糊的图片','ぼかし画像','흐리게 처리된 사진'],
+['Búp','Búp','Búp','Búp','Búp'],['Đồ ăn · sắp có','Food · coming soon','美食 · 即将推出','フード · 近日公開','음식 · 곧 출시'],['Hà Nội · sắp có','Hanoi · coming soon','河内 · 即将推出','ハノイ · 近日公開','하노이 · 곧 출시'],['Sắp có','Coming soon','即将推出','近日公開','곧 출시'],
+['Chào cậu','Hello','你好','やあ','안녕'],['Hihi','Hehe','嘻嘻','えへへ','히히'],['Ngại quá','So shy','好害羞','照れる','부끄러워'],['Ôm cái nè','Hug!','抱抱','ぎゅー','안아줄게'],['Ngủ ngon','Good night','晚安','おやすみ','잘 자'],['Trà sữa?','Bubble tea?','奶茶？','タピる？','버블티?'],['Ơ kìa','Huh?','咦？','あれ？','어라?'],['Hẹn nhé','See you!','说好了','約束ね','약속해'],
+['Tài khoản mới · bị hạn chế 3 ngày','New account · limited for 3 days','新账号 · 限制 3 天','新規アカウント · 3日間制限中','새 계정 · 3일간 제한'],
+['Tài khoản mới tạo 1 ngày, chưa xác minh khuôn mặt','Account created 1 day ago, face not verified','账号创建 1 天，未进行人脸认证','作成から1日、顔認証なし','생성 1일 된 계정, 얼굴 인증 안 됨'],
+['Ảnh từ người mới quen được làm mờ. Chạm để xem','Photos from new contacts are blurred. Tap to view','新认识的人发的照片已模糊。点击查看','知り合ったばかりの人の写真はぼかしています。タップで表示','새로 알게 된 사람의 사진은 흐리게 보여요. 탭해서 보기'],
+['Ảnh có thể nhạy cảm. Chạm lần nữa để xem','May be sensitive. Tap again to view','可能含敏感内容。再点一次查看','不適切な可能性があります。もう一度タップで表示','민감할 수 있어요. 한 번 더 탭하면 보여요'],
+['Báo cáo ảnh này','Report this photo','举报这张照片','この写真を通報','이 사진 신고'],
+['Tin này có lời lẽ khó chịu.','This message has offensive language.','这条消息含有令人不适的言语。','不快な表現が含まれています。','불쾌한 표현이 있어요.'],['Người kia rủ sang app khác. Cứ từ từ nhé.','They’re asking to move to another app. No rush.','对方邀你换到别的应用。慢慢来。','別のアプリに誘われています。急がなくて大丈夫。','다른 앱으로 오라고 해요. 천천히 해요.'],['Tin có nhắc tới tiền. Đừng chuyển khoản cho người mới quen.','This mentions money. Don’t transfer money to someone new.','消息提到钱。不要给刚认识的人转账。','お金の話が出ています。知り合ったばかりの人に送金しないで。','돈 얘기가 있어요. 막 알게 된 사람에게 송금하지 마세요.'],
+['Hồ sơ hoàn thiện','Profile complete','资料完成度','プロフィール完成度','프로필 완성도'],['Riêng tư','Privacy','隐私','プライバシー','개인정보'],['Ẩn với bạn cùng trường','Hide from classmates','对同校同学隐藏','同じ学校の人に非表示','같은 학교 사람에게 숨기기'],
+['Ẩn với danh bạ','Hide from contacts','对通讯录隐藏','連絡先に非表示','연락처에서 숨기기'],['So khớp bằng mã băm, không lưu số','Matched by hash, numbers never stored','用哈希匹配，不保存号码','ハッシュで照合、番号は保存しません','해시로 대조, 번호는 저장 안 함'],
+['Tạm dừng nhận lời làm quen','Pause new hellos','暂停接收认识请求','新しいリクエストを一時停止','새 인사 잠시 멈춤'],['Vẫn nhắn tin với người đã ghép đôi','You can still chat with your matches','仍可与已配对的人聊天','マッチした人とは引き続きトーク可','매칭된 사람과는 계속 대화 가능'],
+['Ẩn hẳn hồ sơ','Hide my profile completely','完全隐藏资料','プロフィールを完全に非表示','프로필 완전히 숨기기'],['Không ai tìm thấy cậu','Nobody can find you','没有人能找到你','誰にも見つかりません','아무도 찾을 수 없어요'],
+['Giao diện','Appearance','外观','表示','화면'],['Giao diện tối','Dark mode','深色模式','ダークモード','다크 모드'],['Dịu mắt khi nhắn tin đêm','Easier on the eyes at night','夜间聊天更护眼','夜のトークも目にやさしい','밤에 눈이 편해요'],
+['An toàn khi hẹn hò','Dating safety','约会安全','デートの安全','데이트 안전'],['Mẹo gặp mặt và hỗ trợ khi bị lừa','Meeting tips and help if scammed','见面提示与受骗求助','会うときのコツと詐欺被害の相談','만남 팁과 사기 피해 지원'],
+['Xoá tài khoản','Delete account','删除账号','アカウント削除','계정 삭제'],['Xoá luôn toàn bộ dữ liệu, có bước xác nhận','Deletes all your data, with a confirmation step','删除全部数据，需要确认','すべてのデータを削除（確認あり）','모든 데이터 삭제, 확인 단계 있음'],
+['Góp ý','Feedback','意见反馈','フィードバック','의견'],['Báo lỗi, gửi ý tưởng, chấm điểm trải nghiệm','Report bugs, share ideas, rate your experience','报告问题、提建议、为体验打分','不具合の報告、アイデア、体験の評価','버그 신고, 아이디어, 경험 평가'],
+['Chỉnh sửa hồ sơ','Edit profile','编辑资料','プロフィールを編集','프로필 수정'],
+['Bản demo dịch giao diện ứng dụng. Phần giới thiệu và tin nhắn do người dùng tự viết thì giữ nguyên.','This demo translates the app interface. Bios and messages written by people stay as written.','此演示翻译了应用界面。用户自己写的简介和消息保持原文。','このデモはアプリの画面を翻訳します。ユーザーが書いた自己紹介やメッセージは原文のままです。','이 데모는 앱 화면을 번역해요. 사람들이 직접 쓴 소개와 메시지는 그대로예요.'],
+['Xoá tài khoản?','Delete account?','删除账号？','アカウントを削除しますか？','계정을 삭제할까요?'],
+['Hồ sơ, ảnh, tin nhắn và kết quả trắc nghiệm sẽ bị xoá hẳn trong 24 giờ. Bản demo này không xoá gì thật cả.','Your profile, photos, messages and quiz results will be permanently deleted within 24 hours. This demo doesn’t delete anything.','资料、照片、消息和测验结果将在 24 小时内永久删除。此演示不会真的删除任何内容。','プロフィール・写真・メッセージ・診断結果は24時間以内に完全に削除されます。このデモでは何も削除されません。','프로필, 사진, 메시지, 테스트 결과가 24시간 안에 영구 삭제돼요. 이 데모에서는 실제로 삭제되지 않아요.'],
+['Xoá vĩnh viễn','Delete forever','永久删除','完全に削除','영구 삭제'],['Giữ lại tài khoản','Keep my account','保留账号','アカウントを残す','계정 유지'],
+['Búp luôn ở đây. Nút báo cáo và chặn luôn nằm trên đầu khung chat, người kia không biết ai báo.','Búp is always here. Report and block sit at the top of every chat, and nobody knows who reported.','Búp 一直都在。举报和拉黑按钮始终在聊天顶部，对方不会知道是谁举报的。','Búpはいつもここに。通報とブロックはトーク画面の上にあり、誰が通報したかは分かりません。','Búp이 늘 곁에 있어요. 신고와 차단은 대화 맨 위에 있고, 누가 신고했는지 아무도 몰라요.'],
+['Gặp lần đầu ở nơi đông người','Meet in a public place first','第一次见面选人多的地方','初めては人の多い場所で','첫 만남은 사람 많은 곳에서'],['Quán cà phê, thư viện, phố đi bộ. Tự đi và tự về.','Cafés, libraries, walking streets. Get there and back on your own.','咖啡店、图书馆、步行街。自己去自己回。','カフェ、図書館、歩行者天国。行き帰りは自分で。','카페, 도서관, 보행자 거리. 오가는 길은 혼자서.'],
+['Báo cho một người bạn','Tell a friend','告诉一个朋友','友達に伝える','친구에게 알리기'],['Gửi tên, địa điểm và giờ hẹn cho bạn thân.','Send the name, place and time to a close friend.','把对方名字、地点和时间发给好友。','名前・場所・時間を親しい友達に送ろう。','이름, 장소, 시간을 친한 친구에게 보내요.'],
+['Không chuyển tiền, không gửi OTP','No transfers, no OTP codes','不转账，不发验证码','送金しない、OTPを送らない','송금 금지, OTP 금지'],['Dù lý do nghe hợp lý đến đâu.','No matter how reasonable it sounds.','无论理由听起来多合理。','どんなにもっともらしい理由でも。','아무리 그럴듯해도요.'],
+['Thấy khó chịu thì cứ rời đi','If it feels wrong, just leave','觉得不舒服就离开','嫌だと感じたら帰っていい','불편하면 그냥 떠나요'],['Cậu không nợ ai một buổi hẹn trọn vẹn.','You don’t owe anyone a full date.','你不欠任何人一场完整的约会。','最後まで付き合う義務はありません。','누구에게도 데이트를 끝까지 할 의무는 없어요.'],
+['Lỡ bị lừa đảo?','Been scammed?','不小心被骗了？','詐欺にあったら？','사기를 당했나요?'],['Gọi Công an: 113.','Call the police: 113.','报警：113。','警察に電話：113。','경찰 신고: 113.'],
+['Giữ lại toàn bộ tin nhắn, số tài khoản, ảnh chụp màn hình. Báo ngân hàng khoá giao dịch ngay.','Keep all messages, account numbers and screenshots. Ask your bank to freeze transactions right away.','保留所有消息、账号和截图。立即通知银行冻结交易。','メッセージ・口座番号・スクショをすべて保存。すぐに銀行に取引停止を依頼して。','메시지, 계좌번호, 스크린샷을 모두 남겨 두세요. 바로 은행에 거래 정지를 요청하세요.'],
+['Mở Tin nhắn để báo cáo một người','Open Messages to report someone','打开消息举报某人','メッセージから通報する','메시지에서 신고하기'],
+['Leaf còn mới, mỗi góp ý của cậu giúp tụi mình làm tốt hơn. Mất chưa tới một phút.','Leaf is new, and every bit of feedback helps us improve. It takes under a minute.','Leaf 还很新，你的每条意见都能帮我们做得更好。不到一分钟。','Leafはまだ新しいので、あなたの声が改善の力になります。1分もかかりません。','Leaf는 아직 새로워요. 의견 하나하나가 큰 도움이 돼요. 1분도 안 걸려요.'],
+['Cậu thấy Leaf thế nào?','How do you like Leaf?','你觉得 Leaf 怎么样？','Leafはどう？','Leaf 어때요?'],['Tệ','Bad','很差','イマイチ','별로'],['Chưa ổn','Meh','一般','まあまあ','아쉬움'],['Tạm','Okay','还行','ふつう','보통'],['Ổn','Good','不错','いいね','좋아요'],['Rất thích','Love it','很喜欢','大好き','최고예요'],
+['Góp ý về','Feedback about','反馈类型','内容','의견 종류'],['Báo lỗi','Bug','报告问题','不具合','버그'],['Ý tưởng','Idea','建议','アイデア','아이디어'],['Khen Leaf','Praise','夸夸 Leaf','ほめる','칭찬'],['Khác','Other','其他','その他','기타'],
+['Đính kèm ảnh màn hình','Attach a screenshot','附上截图','スクショを添付','스크린샷 첨부'],['Che sẵn tên và ảnh của người khác','Other people’s names and photos are hidden','自动遮挡他人的名字和照片','他の人の名前と写真は隠れます','다른 사람의 이름과 사진은 가려져요'],
+['Cho phép Leaf liên hệ lại','Let Leaf follow up','允许 Leaf 回复你','Leafからの連絡を許可','Leaf가 답변해도 돼요'],['Qua thông báo trong app, không gọi điện','Via in-app notice, never by phone','通过应用内通知，不打电话','アプリ内通知のみ、電話はしません','앱 알림으로만, 전화는 안 해요'],
+['Gửi góp ý','Send feedback','提交反馈','送信する','의견 보내기'],['Góp ý không gắn với hồ sơ hẹn hò của cậu. Muốn báo cáo một người cụ thể, dùng nút cờ đỏ trong khung chat.','Feedback isn’t linked to your dating profile. To report a person, use the red flag in the chat.','反馈不会与你的交友资料关联。要举报某个人，请用聊天里的红旗按钮。','フィードバックはプロフィールとは紐づきません。特定の人を通報するにはトークの赤い旗を使ってください。','의견은 데이트 프로필과 연결되지 않아요. 특정인을 신고하려면 대화창의 빨간 깃발을 눌러요.'],
+['Nội dung góp ý','Your feedback','反馈内容','フィードバック内容','의견 내용'],['Cậu muốn Leaf có thêm gì, hay bớt gì?','What should Leaf add or drop?','你希望 Leaf 增加或减少什么？','Leafに足してほしいこと、減らしてほしいことは？','Leaf에 더하거나 빼고 싶은 게 있나요?'],['Lỗi xảy ra ở màn nào, cậu đã bấm gì?','Which screen, and what did you tap?','在哪个页面，你点了什么？','どの画面で、何をタップしましたか？','어느 화면에서 무엇을 눌렀나요?'],
+['Cảm ơn cậu nhiều!','Thank you so much!','非常感谢！','本当にありがとう！','정말 고마워요!'],['Đội Leaf đọc mọi góp ý. Nếu cậu cho phép liên hệ, tụi mình sẽ báo khi lỗi được sửa.','The Leaf team reads every message. If you allowed follow-up, we’ll tell you when it’s fixed.','Leaf 团队会阅读每一条反馈。如果你允许联系，问题修好后会告诉你。','Leafチームはすべて読んでいます。連絡を許可した場合、修正されたらお知らせします。','Leaf 팀은 모든 의견을 읽어요. 연락을 허용했다면 고쳐지면 알려드릴게요.'],
+['Gửi thêm góp ý','Send more feedback','再提一条','もう一度送る','의견 더 보내기'],['Về trang Gợi ý','Back to Picks','回到推荐','おすすめに戻る','추천으로 돌아가기'],
+['Đã để sau. Cậu ấy không nhận được thông báo gì đâu.','Saved for later. They won’t be notified.','已稍后再看。对方不会收到任何通知。','あとでにしました。相手には通知されません。','나중으로 미뤘어요. 상대에게 알림은 가지 않아요.'],
+['Đã gửi lời làm quen. Nếu cậu ấy cũng muốn, Búp sẽ báo nhé.','Hello sent. If they feel the same, Búp will let you know.','已发送认识请求。如果对方也想认识你，Búp 会告诉你。','あいさつを送りました。相手も同じ気持ちならBúpが知らせるね。','인사를 보냈어요. 상대도 원하면 Búp이 알려줄게요.'],
+['Đã gửi lời muốn nói tiếp. Nếu bạn bí ẩn cũng muốn, hồ sơ hai bên sẽ mở.','Request sent. If your mystery friend agrees, both profiles open.','已发送继续聊天的请求。如果神秘朋友也愿意，双方资料会公开。','リクエストを送りました。相手も同じならプロフィールが公開されます。','요청을 보냈어요. 미스터리 친구도 원하면 서로의 프로필이 열려요.'],
+['Bản demo chưa tải ảnh được. Ảnh sẽ được làm mờ với người lạ.','The demo can’t upload photos yet. Photos are blurred for strangers.','演示版暂不能上传照片。照片对陌生人会模糊显示。','デモでは写真をアップできません。写真は知らない人にはぼかされます。','데모에서는 아직 사진을 올릴 수 없어요. 사진은 낯선 사람에게 흐리게 보여요.'],
+['Màn chỉnh sửa hồ sơ (trường, quê, ảnh, câu hỏi) có ở bản sau.','Profile editing (school, hometown, photos, prompts) comes in the next version.','编辑资料（学校、家乡、照片、问题）将在下一版推出。','プロフィール編集（学校・出身・写真・質問）は次のバージョンで。','프로필 수정(학교, 고향, 사진, 질문)은 다음 버전에 나와요.'],
+['Đã gửi báo cáo. Cảm ơn cậu đã giúp Leaf an toàn hơn.','Report sent. Thanks for keeping Leaf safe.','举报已提交。谢谢你让 Leaf 更安全。','通報しました。Leafを安全にしてくれてありがとう。','신고했어요. Leaf를 더 안전하게 해줘서 고마워요.'],
+['Đây là bản demo nên không có gì bị xoá.','This is a demo, so nothing was deleted.','这是演示版，所以没有删除任何内容。','デモなので何も削除されていません。','데모라서 아무것도 삭제되지 않았어요.'],
+['Chưa có ai trong khoảng tuổi này hôm nay.','Nobody in this age range today.','今天这个年龄段还没有人。','今日はこの年齢の人がいません。','오늘은 이 나이대에 아무도 없어요.'],['Nới khoảng tuổi','Widen age range','放宽年龄范围','年齢の幅を広げる','나이 범위 넓히기'],['Đổi','Change','更改','変更','변경'],
+['Thứ Tư, 16 tháng 12','Wednesday, December 16','12月16日 星期三','12月16日（水）','12월 16일 수요일'],
+['FTU · Kinh tế đối ngoại','FTU · International Economics','FTU · 国际经济','FTU · 国際経済','FTU · 국제경제'],['HUST · Công nghệ thông tin','HUST · IT','HUST · 信息技术','HUST · 情報技術','HUST · IT'],['VNU · Ngôn ngữ Hàn','VNU · Korean Studies','VNU · 韩语','VNU · 韓国語','VNU · 한국어'],['Đi làm · Kỹ sư dữ liệu','Working · Data engineer','上班 · 数据工程师','社会人 · データエンジニア','직장인 · 데이터 엔지니어'],['NEU · Marketing','NEU · Marketing','NEU · 市场营销','NEU · マーケティング','NEU · 마케팅'],['NEU · Tài chính','NEU · Finance','NEU · 金融','NEU · 金融','NEU · 금융'],['Đi làm · Ngân hàng','Working · Banking','上班 · 银行','社会人 · 銀行','직장인 · 은행']
+];
+const ZD={'Bạch Dương':['Aries','白羊座','牡羊座','양자리'],'Sư Tử':['Leo','狮子座','獅子座','사자자리'],'Song Ngư':['Pisces','双鱼座','魚座','물고기자리'],'Xử Nữ':['Virgo','处女座','乙女座','처녀자리'],'Ma Kết':['Capricorn','摩羯座','山羊座','염소자리'],'Thiên Bình':['Libra','天秤座','天秤座','천칭자리']};
+const LIX={en:0,zh:1,ja:2,ko:3};
+const TRM={};for(const r of TRL){for(const l in LIX){(TRM[l]=TRM[l]||{})[r[0]]=r[LIX[l]+1]}}
+const tw=(t,l)=>(TRM[l]&&TRM[l][t])||t;
+/* mẫu có biến: [regex, {en,zh,ja,ko}] — $1,$2 là phần giữ nguyên hoặc dịch qua tw */
+const PT=[
+[/^(.+) · Quê (.+)$/,{en:'$T1 · From $2',zh:'$T1 · 来自$2',ja:'$T1 · $2出身',ko:'$T1 · 고향 $2'}],
+[/^Quê (.+)$/,{en:'From $1',zh:'来自$1',ja:'$1出身',ko:'고향 $1'}],
+[/^Sticker (.+)$/,{en:'Sticker $T1',zh:'贴纸 $T1',ja:'スタンプ $T1',ko:'스티커 $T1'}],
+[/^Xem hồ sơ (.+)$/,{en:'View $1’s profile',zh:'查看$1的资料',ja:'$1のプロフィールを見る',ko:'$1 프로필 보기'}],
+[/^Búp chọn (\d+) người hợp với cậu(, ưu tiên người cũng muốn nghiêm túc)?(, độ tuổi ([\d–]+))?\. Xem kỹ rồi hẵng quyết, không vội đâu\.$/,{en:'Búp picked $1 people for you$2$3. Take your time, no rush.',zh:'Búp 为你挑了 $1 个人$2$3。慢慢看，不着急。',ja:'Búpが$1人選んだよ$2$3。じっくり見て、急がなくていいよ。',ko:'Búp이 $1명을 골랐어요$2$3. 천천히 보고 정해요.'},{2:{en:', prioritising people who also want something serious',zh:'，优先想认真交往的人',ja:'（真剣な人を優先）',ko:' (진지한 만남 우선)'},3:{en:', aged $4',zh:'，年龄 $4',ja:'（$4歳）',ko:' ($4세)'}}],
+[/^Cậu và (.+) đều muốn làm quen\.$/,{en:'You and $1 both want to meet.',zh:'你和$1都想认识对方。',ja:'あなたと$1はお互いに知り合いたいと思っています。',ko:'당신과 $1 모두 알아가고 싶어해요.'}],
+[/^Câu mở đầu gợi ý theo hồ sơ của (.+)$/,{en:'Openers based on $1’s profile',zh:'根据$1的资料推荐的开场白',ja:'$1のプロフィールから考えた話しかけ方',ko:'$1 프로필 기반 첫마디 추천'}],
+[/^Gợi ý xưng hô: (.+), (.+) \((.+)\)$/,{en:'In Vietnamese you’d say “$1 – $2” ($3)',zh:'越南语称呼建议：“$1 – $2”（$3）',ja:'ベトナム語の呼び方：「$1 – $2」（$3）',ko:'베트남어 호칭 추천: “$1 – $2” ($3)'},{3:'AGE'}],
+[/^Hai cậu (vừa ghép đôi|ghép đôi từ hôm qua)\. Gợi ý xưng hô: (.+), (.+)$/,{en:'You matched. In Vietnamese you’d say “$2 – $3”.',zh:'你们配对了。越南语称呼建议：“$2 – $3”。',ja:'マッチしました。ベトナム語なら「$2 – $3」と呼び合います。',ko:'매칭됐어요. 베트남어로는 “$2 – $3”라고 불러요.'}],
+[/^Hai cậu vừa ghép đôi\. (.+) muốn trao đổi tiếng Hàn, chào trước nhé$/,{en:'You just matched. $1 wants a Korean exchange, say hi first',zh:'你们刚配对。$1想交换韩语，先打个招呼吧',ja:'マッチしました。$1は韓国語の交換をしたいそう、先に挨拶しよう',ko:'방금 매칭됐어요. $1 님이 한국어 교환을 원해요, 먼저 인사해요'}],
+[/^Chơi với (.+)$/,{en:'Playing with $T1',zh:'和$T1一起玩',ja:'$T1と遊ぶ',ko:'$T1와 게임'}],
+[/^(.+) đã chọn xong, đến lượt cậu$/,{en:'$T1 has picked, your turn',zh:'$T1已经选好了，轮到你',ja:'$T1は選び終わったよ、あなたの番',ko:'$T1 선택 완료, 이제 당신 차례'}],
+[/^Cậu chọn · (.+) chọn$/,{en:'You · $T1 picked',zh:'你 · $T1都选了',ja:'あなた · $T1の答え',ko:'나 · $T1의 선택'}],
+[/^(.+) chọn$/,{en:'$T1 picked',zh:'$T1选的',ja:'$T1の答え',ko:'$T1의 선택'}],
+[/^Kể cho (.+) nghe vì sao$/,{en:'Tell $1 why',zh:'告诉$1为什么',ja:'$1に理由を話す',ko:'$1에게 이유 말하기'}],
+[/^Câu (\d+)\/(\d+)$/,{en:'Q $1/$2',zh:'第 $1/$2 题',ja:'Q $1/$2',ko:'$1/$2번'}],
+[/^(\d+) người đã trả lời hôm nay$/,{en:'$1 people answered today',zh:'今天有 $1 人回答',ja:'今日 $1 人が回答',ko:'오늘 $1명이 답했어요'}],
+[/^mời cậu chơi “(.+)”$/,{en:'invited you to play “$T1”',zh:'邀请你玩“$T1”',ja:'が「$T1」に誘っています',ko:' 님이 “$T1” 게임에 초대했어요'}],
+[/^Báo cáo và chặn (.+)$/,{en:'Report and block $1',zh:'举报并拉黑$1',ja:'$1を通報してブロック',ko:'$1 신고 및 차단'}],
+[/^Người (.+) sẽ không thấy cậu$/,{en:'People at $1 won’t see you',zh:'$1的人看不到你',ja:'$1の人には表示されません',ko:'$1 사람들은 나를 볼 수 없어요'}],
+[/^Đang tắt: người (.+) có thể thấy cậu$/,{en:'Off: people at $1 can see you',zh:'已关闭：$1的人可以看到你',ja:'オフ：$1の人にも表示されます',ko:'꺼짐: $1 사람들도 나를 볼 수 있어요'}],
+[/^Cậu đã đổi chủ đề thành “(.+)”$/,{en:'You changed the theme to “$T1”',zh:'你把主题换成了“$T1”',ja:'テーマを「$T1」に変更しました',ko:'테마를 “$T1”(으)로 바꿨어요'}],
+[/^Đã chặn (.+)\. Cậu ấy sẽ không thấy hay nhắn cho cậu nữa\.$/,{en:'$1 is blocked. They can’t see or message you anymore.',zh:'已拉黑$1。对方再也看不到你，也无法给你发消息。',ja:'$1をブロックしました。もうあなたを見たりメッセージしたりできません。',ko:'$1 님을 차단했어요. 더 이상 나를 보거나 메시지를 보낼 수 없어요.'}],
+[/^Đã báo cáo và chặn (.+)\. Đội an toàn sẽ báo kết quả cho cậu\.$/,{en:'Reported and blocked $1. The safety team will tell you the outcome.',zh:'已举报并拉黑$1。安全团队会告诉你结果。',ja:'$1を通報してブロックしました。結果は安全チームからお知らせします。',ko:'$1 님을 신고하고 차단했어요. 안전팀이 결과를 알려드려요.'}],
+[/^(.+) và (.+)$/,{en:'$Z1 & $Z2',zh:'$Z1 与 $Z2',ja:'$Z1 × $Z2',ko:'$Z1 & $Z2'},'ZODIAC']
+];
+const AGEX={en:[/^(.+) hơn cậu (\d+) tuổi$/,'$1 is $2 years older'],zh:[/^(.+) hơn cậu (\d+) tuổi$/,'$1比你大$2岁'],ja:[/^(.+) hơn cậu (\d+) tuổi$/,'$1が$2歳年上'],ko:[/^(.+) hơn cậu (\d+) tuổi$/,'$1 님이 $2살 많음']};
+const AGEY={en:[/^cậu hơn (.+) (\d+) tuổi$/,'you are $2 years older'],zh:[/^cậu hơn (.+) (\d+) tuổi$/,'你比$1大$2岁'],ja:[/^cậu hơn (.+) (\d+) tuổi$/,'あなたが$2歳年上'],ko:[/^cậu hơn (.+) (\d+) tuổi$/,'내가 $2살 많음']};
+const AGES={en:'about the same age',zh:'年龄相近',ja:'同年代',ko:'비슷한 나이'};
+function trStr(t,l){
+  if(l==='vi'||!t)return t;
+  const d=TRM[l]&&TRM[l][t];if(d)return d;
+  for(const p of PT){const m=t.match(p[0]);if(!m)continue;
+    if(p[2]==='ZODIAC'){if(!ZD[m[1]]||!ZD[m[2]])continue;return p[1][l].replace('$Z1',ZD[m[1]][LIX[l]]).replace('$Z2',ZD[m[2]][LIX[l]])}
+    let o=p[1][l];
+    if(p[2]&&typeof p[2]==='object'){for(const k in p[2]){const sub=p[2][k];if(sub==='AGE'){const g=m[k];let r=AGES[l];const a=g.match(AGEX[l][0]),b=g.match(AGEY[l][0]);if(a)r=g.replace(AGEX[l][0],AGEX[l][1]);else if(b)r=g.replace(AGEY[l][0],AGEY[l][1]);o=o.replace('$'+k,r)}else o=o.replace('$'+k,m[k]?sub[l].replace(/\$(\d)/g,(_,i)=>m[i]):'')}}
+    return o.replace(/\$T(\d)/g,(_,i)=>tw(m[i],l)).replace(/\$(\d)/g,(_,i)=>m[i]||'');}
+  return t;
+}
+function translateDom(root,l){
+  if(l==='vi')return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=w.nextNode())ns.push(n);
+  for(const n of ns){const raw=n.nodeValue,t=raw.trim();if(!t||!/[A-Za-zÀ-ỹ]/.test(t))continue;if(n.parentElement&&n.parentElement.closest('.bub:not(.stk),.prompt p,.qc .bk p,[data-raw]'))continue;
+    const r=trStr(t,l);if(r!==t)n.nodeValue=raw.replace(t,r)}
+  root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>['aria-label','placeholder','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=trStr(v,l);if(r!==v)e.setAttribute(a,r)}}));
+}
+const CJKF={zh:'Noto+Sans+SC',ja:'Noto+Sans+JP',ko:'Noto+Sans+KR'};
+function loadFont(l){if(!CJKF[l]||document.getElementById('f-'+l))return;const k=document.createElement('link');k.id='f-'+l;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+CJKF[l]+':wght@400;500;700&display=swap';document.head.appendChild(k)}
+/* câu gợi ý bắt chuyện: tiếng Việt có xưng hô theo tuổi, ngôn ngữ khác dịch sẵn */
+function pron(p){const gap=p.age-ME.age;if(Math.abs(gap)<=2)return{you:'cậu',me:'tớ',why:Math.abs(gap)?'chênh '+Math.abs(gap)+' tuổi':'hai cậu cùng '+ME.age+' tuổi'};
+  if(gap>0)return{you:p.g==='m'?'anh':'chị',me:'em',why:p.name.split(' ').pop()+' hơn cậu '+gap+' tuổi'};
+  return{you:'em',me:ME.g==='m'?'anh':'chị',why:'cậu hơn '+p.name.split(' ').pop()+' '+(-gap)+' tuổi'}}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fillP=(t,p)=>{const x=pron(p);return t.replace(/\{you\}/g,x.you).replace(/\{You\}/g,cap(x.you)).replace(/\{me\}/g,x.me).replace(/\{Me\}/g,cap(x.me))};
+const SUGT={
+ ma:{vi:['{You} thích chụp ở phố đường tàu hay Hồ Tây hơn?','Đi theo nhóm thì vui đó, mấy giờ vậy {you}?','Kể {me} nghe tấm ảnh {you} thích nhất đi'],en:['Do you prefer shooting at Train Street or West Lake?','A group trip sounds fun, what time?','Tell me about your favourite shot'],zh:['你更喜欢在火车街还是西湖拍照？','一群人去挺好玩的，几点呀？','跟我说说你最喜欢的那张照片吧'],ja:['線路沿いの通りと西湖、撮るならどっち派？','みんなで行くの楽しそう、何時から？','一番お気に入りの写真の話を聞かせて'],ko:['기찻길 골목이랑 서호 중 어디서 찍는 게 좋아요?','다 같이 가면 재밌겠다, 몇 시예요?','제일 좋아하는 사진 얘기 들려줘요']},
+ th:{vi:['{You} học tiếng Hàn lâu chưa? {Me} mới biết vài câu chào thôi','{You} thích bộ K-drama nào nhất?','Mì Quảng ở Hà Nội quán nào giống quê {you} nhất?'],en:['How long have you been learning Korean?','Which K-drama is your favourite?','Which Mì Quảng place in Hanoi tastes most like home?'],zh:['你学韩语多久了？','你最喜欢哪部韩剧？','河内哪家广南面最像你家乡的味道？'],ja:['韓国語はどれくらい勉強してる？','一番好きな韓国ドラマは？','ハノイで地元の味に一番近いミークアンのお店は？'],ko:['한국어 공부한 지 얼마나 됐어요?','제일 좋아하는 K드라마는 뭐예요?','하노이에서 고향 맛이랑 제일 비슷한 미꽝 집은 어디예요?']},
+ hu:{vi:['Câu trả lời của {you} là gì thế, kể {me} nghe với','Game {you} làm về con mèo đó chơi thử được không?','Đồng hương Nam Định đây, {you} ở gần đâu?'],en:['What was your answer? Tell me','Can I try that cat game you made?','Fellow Nam Định here, which part are you from?'],zh:['你的回答是什么？说给我听听','你做的那个猫咪游戏能试玩吗？','我也是南定人，你住哪边？'],ja:['どんな答えだった？教えて','作った猫のゲーム、遊んでみてもいい？','同じナムディン出身だよ、どのあたり？'],ko:['뭐라고 답했어요? 알려줘요','만든 고양이 게임 해봐도 돼요?','저도 남딘 출신이에요, 어디 근처예요?']},
+ dt:{vi:['{You} làm kỹ sư dữ liệu có hay phải thức khuya không?','Chợ đêm nào {you} thấy có nhiều món lạ nhất?','Sourdough lần thứ 5 của {you} thế nào rồi?'],en:['Do data engineers stay up late a lot?','Which night market has the strangest food?','How did your fifth sourdough go?'],zh:['做数据工程师经常熬夜吗？','哪个夜市的奇特小吃最多？','你的第五次酸面包做得怎么样？'],ja:['データエンジニアって夜ふかし多い？','珍しい食べ物が一番多い夜市はどこ？','5回目のサワードウはどうだった？'],ko:['데이터 엔지니어는 야근이 많아요?','특이한 음식이 제일 많은 야시장은 어디예요?','다섯 번째 사워도우는 어땠어요?']},
+ def:{vi:['Cuối tuần này {you} định làm gì vui không?','Kể {me} nghe một quán ăn {you} muốn giới thiệu đi','Dạo này có gì làm {you} vui không?'],en:['Any fun plans this weekend?','Tell me about a place to eat you’d recommend','What’s been making you happy lately?'],zh:['这周末有什么好玩的计划吗？','给我推荐一家你喜欢的店吧','最近有什么开心的事吗？'],ja:['今週末は何か楽しい予定ある？','おすすめのお店を教えて','最近うれしかったことは？'],ko:['이번 주말에 재밌는 계획 있어요?','추천하고 싶은 맛집 알려줘요','요즘 기분 좋은 일 있었어요?']}};
+const OPT={
+ ma:{vi:['{You} hay chụp film ở góc nào của Hà Nội nhất?','Quán cà phê có mèo nào {you} thích nhất, chỉ {me} với!','Tấm ảnh film {you} tự hào nhất là tấm nào?'],en:['Where in Hanoi do you shoot film most?','Which cat café is your favourite? Tell me!','Which film photo are you proudest of?'],zh:['你最常在河内哪里拍胶片？','你最喜欢哪家猫咖？告诉我吧！','你最得意的胶片照片是哪张？'],ja:['ハノイでよくフィルムを撮る場所は？','一番好きな猫カフェはどこ？教えて！','一番自信のあるフィルム写真は？'],ko:['하노이에서 필름 사진 제일 자주 찍는 곳은 어디예요?','제일 좋아하는 고양이 카페 알려줘요!','제일 자랑스러운 필름 사진은 뭐예요?']},
+ dt:{vi:['Nếu đi chợ đêm, {you} sẽ chọn món lạ nào cho {me} thử?','{You} chạy bộ ở hồ nào vậy?','Podcast nào {you} đang nghe nhiều nhất?'],en:['At a night market, what strange dish would you pick for me?','Which lake do you run around?','Which podcast are you into lately?'],zh:['去夜市的话，你会给我挑什么奇特小吃？','你在哪个湖边跑步？','你最近最常听哪个播客？'],ja:['夜市なら、私にどんな珍しい料理を選ぶ？','どの湖の周りを走ってる？','最近よく聴いてるポッドキャストは？'],ko:['야시장에 가면 저한테 어떤 특이한 음식 골라줄 거예요?','어느 호수에서 달려요?','요즘 제일 많이 듣는 팟캐스트는요?']}};
+const lineSet=(set,id,lang)=>{const s=set[id]||set.def||set.ma;const arr=s[lang]||s.vi;return lang==='vi'&&byId(id)?arr.map(t=>fillP(t,byId(id))):arr};
+
+/* ---------- render phone ---------- */
+const host=document.getElementById('phoneHost');
+let last='';
+function render(){
+  const tab=TABOF[S.scr];const showNav=MAIN.includes(S.scr)||S.scr==='game'||S.scr==='safety';
+  let sheet='';
+  if(S.sheet==='report')sheet=`<div class="scrim" data-act="close">${reportSheet(S.rep)}</div>`;
+  if(S.sheet==='send')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner('send')}</div></div>`;
+  if(S.sheet==='harass'||S.sheet==='off')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner(S.sheet)}</div></div>`;
+  if(S.sheet==='themes'){const cur=S.ctheme[S.cid]||'leaf';sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Chủ đề trò chuyện"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Chủ đề trò chuyện</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><p class="muted" style="font-size:14px">Đổi cho cả hai người cùng thấy. Người kia sẽ nhận một dòng thông báo nhỏ.</p><div class="thg">${CTHEMES.map(([k,n,d])=>`<button class="thc ct-${k} ${cur===k?'on':''}" data-act="ctheme" data-v="${k}"><div class="pv"><i></i><i></i></div><b>${n}</b><small>${d}</small></button>`).join('')}</div></div></div>`}
+  if(S.sheet==='lang')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div><h4>Ngôn ngữ</h4><p class="muted" style="font-size:14px;margin-bottom:10px">Bản demo dịch giao diện ứng dụng. Phần giới thiệu và tin nhắn do người dùng tự viết thì giữ nguyên.</p>${langPick(S.lang)}</div></div>`;
+  if(S.sheet==='del')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div><div style="display:flex;justify-content:center">${mit('anui',96)}</div><h4 style="text-align:center">Xoá tài khoản?</h4><p class="muted" style="text-align:center;font-size:14px">Hồ sơ, ảnh, tin nhắn và kết quả trắc nghiệm sẽ bị xoá hẳn trong 24 giờ. Bản demo này không xoá gì thật cả.</p><button class="btn b-dan full" style="margin-top:14px" data-act="delok">Xoá vĩnh viễn</button><button class="btn b-ghost full" data-act="close">Giữ lại tài khoản</button></div></div>`;
+  const mi=document.getElementById('msg');if(mi)S.draft=mi.value;const hadFocus=document.activeElement&&document.activeElement.id==='msg';
+  const rn=document.getElementById('rnote'),rv=rn?rn.value:'';const fbt=document.getElementById('fbtext'),fv=fbt?fbt.value:'';
+  host.innerHTML=`<div class="phone ${S.theme}" lang="${S.lang}"><div class="sbar"><span>9:41</span><span style="display:flex;gap:6px;align-items:center">${ic('globe',14)}<svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.5" fill="currentColor"/></svg></span></div>
+  <div class="scr" id="scr">${SCR[S.scr]()}</div>
+  ${showNav?`<nav class="bnav" aria-label="Điều hướng app">${TABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-go="${k}" ${tab===k?'aria-current="page"':''}>${ic(i,22)}${t}</button>`).join('')}</nav>`:''}
+  ${sheet}${S.toast&&!S.sheet?`<div class="toast" role="status">${mit('vui',36)}<span>${S.toast}</span></div>`:''}</div>`;
+  translateDom(host,S.lang);
+  const mi2=document.getElementById('msg');if(mi2&&hadFocus){mi2.focus();mi2.setSelectionRange(mi2.value.length,mi2.value.length)}
+  const rn2=document.getElementById('rnote');if(rn2)rn2.value=rv;const fb2=document.getElementById('fbtext');if(fb2)fb2.value=fv;
+  const scr=document.getElementById('scr');
+  if(S.scr!==last){scr.scrollTop=0;last=S.scr}
+  const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;
+  document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.go===S.scr));
+}
+let tt;
+function toast(t){S.toast=t;render();clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render()},2800)}
+function go(s){if(s!==S.scr){S.toast=null;if(s!=='chat')S.draft=''}S.scr=s;S.sheet=null;S.stk=false;render()}
+const CTHEMES=[['leaf','Lá non','Mặc định, tươi mát'],['romance','Lãng mạn','Hồng phấn, tim bay nhẹ'],['vintage','Cổ kính','Giấy cũ, chữ có chân'],['mystic','Huyền bí','Đêm tím, trăng sao'],['autumn','Thu Hà Nội','Lá vàng, nắng hanh'],['ocean','Biển xanh','Sóng nhẹ, mát mắt'],['retro','Hoài cổ 8x','Máy chữ, viền đậm']];
+function repTarget(){const id=S.scr==='detail'?S.pid:S.scr==='chat'?S.cid:null;if(!id)return null;return id==='tu'?{id:'tu',name:'Tuấn'}:byId(id)?{id,name:byId(id).name}:null}
+function doBlock(msg){const t=repTarget();S.sheet=null;if(t){S.blocked.push(t.id);S.picks=S.picks.filter(x=>x!==t.id);S.newm=S.newm.filter(x=>x!==t.id)}
+  const back=S.scr==='detail'?'goiy':'tin';S.draft='';go(back);toast(t?msg.replace('{n}',t.name):msg.replace(' {n}',''))}
+function send(text,force){
+  const v=text.trim();if(!v)return;
+  const rk=force?'':risk(v);
+  if(rk){S.pending=v;S.sheet=rk==='money'?'send':rk;render();return}
+  S.chats[S.cid].push({me:1,t:v});S.sheet=null;S.draft='';const mi=document.getElementById('msg');if(mi)mi.value='';render();
+  if(S.cid==='ma'){const n=S.chats.ma.filter(x=>x.me&&x.t).length;S.typing=true;setTimeout(()=>{render()},50);
+    setTimeout(()=>{S.typing=false;S.chats.ma.push({t:REPLIES[n%REPLIES.length]});if(S.scr==='chat')render()},1300)}
+}
+host.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go],[data-act]');
+  if(!a)return;
+  if(a.dataset.act==='close'&&e.target!==a)return;
+  if(a.dataset.go){go(a.dataset.go);return}
+  const id=a.dataset.id,v=a.dataset.v;
+  switch(a.dataset.act){
+   case 'open':S.pid=id;go('detail');break;
+   case 'skip':S.newm=S.newm.filter(x=>x!==id);S.picks=S.picks.filter(x=>x!==id);if(S.scr==='detail')go('goiy');else render();toast('Đã để sau. Cậu ấy không nhận được thông báo gì đâu.');break;
+   case 'like':S.picks=S.picks.filter(x=>x!==id);if(byId(id).mutual){const x=pron(byId(id));S.mid=id;S.chats[id]=[{sys:'Hai cậu vừa ghép đôi. Gợi ý xưng hô: '+x.you+', '+x.me}];if(!S.newm.includes(id))S.newm.unshift(id);go('match')}else{if(S.scr==='detail')go('goiy');else render();toast('Đã gửi lời làm quen. Nếu cậu ấy cũng muốn, Búp sẽ báo nhé.')}break;
+   case 'chat':S.cid=id||'ma';go('chat');break;
+   case 'opener':S.cid=S.mid;S.chats[S.mid].push({me:1,t:lineSet(OPT,S.mid,S.lang)[+v]});go('chat');break;
+   case 'flip':S.flip=!S.flip;render();break;
+   case 'game':S.pick=null;S.gp=v||(S.scr==='chat'?S.cid:'ma');go('game');break;
+   case 'pick':{S.pick=v;const q=GQ[S.gq%GQ.length];if(v===q[5])S.gpts+=5;render();break}
+   case 'gnext':S.gq++;S.pick=null;render();break;
+   case 'randok':toast('Đã gửi lời muốn nói tiếp. Nếu bạn bí ẩn cũng muốn, hồ sơ hai bên sẽ mở.');break;
+   case 'role':ME.role=v;ME.where=v==='work'?'Đi làm · Ngân hàng':'NEU · Tài chính';render();break;
+   case 'ager':{const [a,b]=v.split('-').map(Number);S.ageR=a?[a,b]:null;S.picks=PEOPLE.map(p=>p.id).filter(id=>!S.blocked.includes(id));render();break}
+   case 'av':S.av=v;render();if(v==='photo')toast('Bản demo chưa tải ảnh được. Ảnh sẽ được làm mờ với người lạ.');break;
+   case 'themes':S.stk=false;S.sheet='themes';render();break;
+   case 'ctheme':{const n=CTHEMES.find(x=>x[0]===v);if((S.ctheme[S.cid]||'leaf')!==v){S.ctheme[S.cid]=v;S.chats[S.cid].push({sys:'Cậu đã đổi chủ đề thành “'+n[1]+'”'})}S.sheet=null;render();break}
+   case 'blockonly':doBlock('Đã chặn {n}. Cậu ấy sẽ không thấy hay nhắn cho cậu nữa.');break;
+   case 'quick':{const [k,val]=v.split(':');S.quick[k]=val;render();break}
+   case 'editp':toast('Màn chỉnh sửa hồ sơ (trường, quê, ảnh, câu hỏi) có ở bản sau.');break;
+   case 'fbrate':S.fb.r=+v;render();break;
+   case 'fbcat':S.fb.cat=S.fb.cat===v?null:v;render();break;
+   case 'fbsend':S.fb.sent=true;render();break;
+   case 'fbagain':S.fb={r:null,cat:null,sent:false,shot:true,contact:false};render();break;
+   case 'stkt':S.stk=!S.stk;render();break;
+   case 'stk':S.chats[S.cid].push({me:1,s:+v});render();break;
+   case 'sug':{const i=document.getElementById('msg');i.value=lineSet(SUGT,S.cid,S.lang)[+v];S.draft=i.value;i.focus();break}
+   case 'send':send(document.getElementById('msg').value);break;
+   case 'cancelSend':S.draft=S.pending;S.sheet=null;render();{const i=document.getElementById('msg');if(i){i.focus()}}break;
+   case 'forceSend':send(S.pending,true);break;
+   case 'unblur':{const ov=a.querySelector('.lockov');if(!ov)break;if(!a.dataset.ask){a.dataset.ask=1;ov.innerHTML='Ảnh có thể nhạy cảm. Chạm lần nữa để xem';break}a.querySelector('svg').style.filter='none';ov.remove();break}
+   case 'report':S.rep=null;S.sheet='report';render();break;
+   case 'rsel':S.rep=+v;render();break;
+   case 'rsend':if(repTarget())doBlock('Đã báo cáo và chặn {n}. Đội an toàn sẽ báo kết quả cho cậu.');else{S.sheet=null;toast('Đã gửi báo cáo. Cảm ơn cậu đã giúp Leaf an toàn hơn.')}break;
+   case 'close':S.sheet=null;render();break;
+   case 'purpose':S.purpose=v;render();break;
+   case 'lang':S.lang=v;loadFont(v);if(S.sheet)S.sheet=null;render();break;
+   case 'sheetlang':S.sheet='lang';render();break;
+   case 'del':S.sheet='del';render();break;
+   case 'delok':S.sheet=null;toast('Đây là bản demo nên không có gì bị xoá.');break;
+   case 'sw':if(v==='dark'){S.theme=S.theme==='dk'?'lt':'dk'}else if(v==='fbshot'||v==='fbcontact'){const k=v==='fbshot'?'shot':'contact';S.fb[k]=!S.fb[k]}else S.set[v]=!S.set[v];render();break;
+  }
+});
+host.addEventListener('input',e=>{if(e.target.id==='msg')S.draft=e.target.value;if(e.target.id==='age'){const n=parseInt(e.target.value,10);if(n>=18&&n<=60)ME.age=n}});
+host.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='msg'){e.preventDefault();send(e.target.value)}
+  if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}
+  if(e.key==='Enter'&&e.target.dataset.act==='open'){e.target.click()}
+});
+
+window.__leaf={S,render,go,toast};
+/* ---------- jump list & notes ---------- */
+const JUMP=[['welcome','Chào mừng'],['otp','Đăng ký OTP'],['onb','Onboarding'],['goiy','Gợi ý hằng ngày'],['detail','Hồ sơ chi tiết'],['match','Màn ghép đôi'],['choi','Phòng chơi'],['game','Khung game'],['tin','Tin nhắn'],['chat','Trò chuyện'],['hoso','Hồ sơ và riêng tư'],['safety','An toàn'],['gopy','Góp ý']];
+document.getElementById('jump').innerHTML=JUMP.map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('');
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go==='chat')S.cid='ma';if(b.dataset.go==='detail')S.pid='ma';if(b.dataset.go==='goiy'&&!S.picks.length)S.picks=PEOPLE.map(p=>p.id);go(b.dataset.go)});
+document.getElementById('notes').innerHTML=[
+ 'Gợi ý là danh sách thẻ để đọc kỹ, chỉ có nút "Muốn làm quen" và "Để sau", không có cử chỉ quẹt.',
+ 'Chỉ nhắn tin được khi cả hai cùng muốn. Bấm "Muốn làm quen" với Minh Anh để xem màn ghép đôi.',
+ 'Ảnh mở dần theo điểm thân thiết qua game. Ảnh từ người mới quen luôn bị làm mờ.',
+ 'Thẻ % hợp nhau theo cung hoàng đạo luôn ghi "Chỉ để vui thôi nhé".',
+ 'Mở cuộc trò chuyện với Tuấn để xem cảnh báo lừa đảo nổi bật kèm nút báo cáo. Báo cáo hoặc chặn xong, người đó biến mất khỏi danh sách.',
+ 'Trong khung chat, bấm biểu tượng lấp lánh để đổi chủ đề: Lãng mạn, Cổ kính, Huyền bí, Thu Hà Nội, Biển xanh, Hoài cổ 8x.',
+ 'Góp ý cho Leaf nằm trong mục Hồ sơ và trên đầu trang Gợi ý: chấm điểm bằng Búp, chọn loại góp ý, đính kèm ảnh màn hình.'
+].map(t=>`<div>${ic('check',18,2.5)}<span>${t}</span></div>`).join('');
+
+/* ---------- landing ---------- */
+const logo=`${mit('chao',36)}Leaf`;
+document.getElementById('logo').innerHTML=logo;document.getElementById('logo2').innerHTML=logo;
+{const ma=byId('ma');
+document.getElementById('heroArt').innerHTML=`
+ <div class="blob" style="width:78%;aspect-ratio:1;left:11%;top:6%;background:var(--pri-soft)"></div>
+ <div class="blob" style="width:34%;aspect-ratio:1;right:0;top:0;background:var(--plum-soft)"></div>
+ <div style="position:absolute;left:4%;top:8%;width:44%" class="card"><div class="fsv" style="height:150px;border-radius:24px 24px 0 0;overflow:hidden">${portrait(ma.ph)}</div><div style="padding:10px 12px"><b style="font-size:15px">Minh Anh, 21</b><div style="margin-top:4px"><span class="badge bd-safe">${ic('shield',13)}Đã xác minh</span></div></div></div>
+ <div style="position:absolute;right:2%;top:30%;width:50%;display:grid;gap:8px">
+  <div class="bub them" style="max-width:100%;font-size:14px;animation:none">Cậu cũng chụp film à? Máy gì thế?</div>
+  <div class="bub me" style="max-width:90%;font-size:14px;animation:none;justify-self:end">Pentax cũ của bố, hihi</div>
+  <div class="compat" style="padding:12px"><div class="top2"><b style="font-size:13px">Bạch Dương và Sư Tử</b><span class="pct" style="font-size:26px">86%</span></div><div class="fun" style="font-size:12px;margin-top:4px">Chỉ để vui thôi nhé</div></div>
+ </div>
+ <div style="position:absolute;left:14%;bottom:0;width:40%;z-index:0">${mit('chao',260).replace('width="260" height="260"','width="100%" height="100%"')}</div>`;}
+document.getElementById('feats').innerHTML=[
+ ['heart','Không quẹt, không vội','Mỗi ngày 8 đến 10 gợi ý để đọc kỹ. Không đếm ngược, không số đỏ nhấp nháy.'],
+ ['game','Game phá băng','Ngại mở lời thì chơi trước. Chọn giống nhau thì mở dần ảnh của nhau.'],
+ ['shield','An toàn có mặt khắp nơi','Ảnh người lạ làm mờ, cảnh báo lừa đảo nổi bật, báo cáo và chặn một chạm.'],
+ ['eye','Riêng tư với người quen','Ẩn với bạn cùng trường, đồng nghiệp, danh bạ. Dùng Búp thay ảnh thật cũng được.']
+].map(([i,t,d])=>`<article><div class="fi">${ic(i,24)}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
+document.getElementById('flow').innerHTML=[['chao','Tạo hồ sơ','Bằng số điện thoại, avatar Búp nếu chưa muốn lộ mặt'],['ngai','Đọc gợi ý','Vài người hợp gu mỗi ngày, xem kỹ rồi mới quyết'],['vui','Cùng muốn mới nhắn','Hai chiều mới mở chat, kèm câu mở đầu gợi ý'],['anui','Chơi và mở dần','Game nhỏ, câu hỏi của ngày, thân hơn thì mở ảnh']]
+ .map(([m,t,d])=>`<div>${mit(m,84)}<b>${t}</b><span>${d}</span></div>`).join('');
+
+/* ---------- gallery ---------- */
+const LT={'Nền sương':'#F5F8EE','Nền lá non':'#E6F0DA','Mặt thẻ':'#FFFFFF','Chữ':'#1D2A21','Chữ phụ':'#55665A','Lá (chính)':'#2D7A4C','Chồi':'#7CC48E','Hoa (phụ)':'#B0432A','Rừng (dải màu)':'#1F4A31','Hồ (an toàn)':'#1D6B87','Cam (cảnh báo)':'#9A4A06','Đỏ (nguy hiểm)':'#B42318','Viền':'#D8E3CD'};
+const DK={'Nền đêm':'#111915','Nền phụ':'#17211B','Mặt thẻ':'#1B2620','Chữ':'#E9F2E5','Chữ phụ':'#A3B3A7','Lá (chính)':'#8FD39C','Chồi':'#8FD39C','Hoa (phụ)':'#FF9F86','Rừng (dải màu)':'#16301F','Hồ (an toàn)':'#7CC8E0','Cam (cảnh báo)':'#F5B454','Đỏ (nguy hiểm)':'#FF8A80','Viền':'#2E3C33'};
+const sample={...PEOPLE[0]};
+const GAL=[
+ ['Màu','Nền sương nhạt, màu chính là xanh lá, phụ là hồng hoa cho phần cảm xúc. Xanh hồ chỉ dùng cho an toàn, đỏ chỉ cho nguy hiểm thật.',m=>`<div class="swg">${Object.entries(m==='dk'?DK:LT).map(([n,h])=>`<div class="swc"><i style="background:${h}"></i><div><b>${n}</b>${h}</div></div>`).join('')}</div>`],
+ ['Chữ','Be Vietnam Pro, nền 16 px, dấu tiếng Việt rõ ở mọi cỡ.',m=>`<div class="ts" style="display:grid;gap:10px"><div style="font-size:40px;font-weight:800">Ghép đôi rồi!</div><div style="font-size:28px;font-weight:800">Gợi ý hôm nay</div><div style="font-size:20px;font-weight:700">Phòng chơi cuối tuần</div><div style="font-size:16px;line-height:1.55">Ước gì được đi Đà Lạt ngắm hoa dã quỳ, ăn bánh tráng nướng và uống sữa đậu nành nóng.</div><div style="font-size:14px" class="muted">Chú thích 14 px · Vừa hoạt động</div><div style="font-size:13px;font-weight:600" class="muted">Nhãn 13 px · English text fits too</div></div>`],
+ ['Bo góc và bóng','Bước 4/8 px, bo 16 đến 24 px, bóng mềm.',m=>`<div class="radii"><div style="border-radius:8px">8</div><div style="border-radius:16px">16</div><div style="border-radius:24px">24</div><div style="border-radius:999px">tròn</div></div>`],
+ ['Linh vật Búp','Chồi lá tròn nguyên bản, 6 trạng thái. Cũng là avatar cho người chưa muốn dùng ảnh thật.',m=>`<div class="mgrid">${MOODS.map(([k,n])=>`<div>${mit(k,84)}${n}</div>`).join('')}</div>`],
+ ['Button','Vùng chạm tối thiểu 44 px.',m=>`<div class="cellrow"><button class="btn b-pri">${ic('heart',18)}Muốn làm quen</button><button class="btn b-soft">Để sau</button><button class="btn b-sec">Xem hồ sơ</button><button class="btn b-dan">Chặn</button><button class="btn b-pri" disabled>Đang gửi</button><button class="ib" aria-label="Gửi">${ic('send',20)}</button></div>`],
+ ['Badge','Đã xác minh, đồng hương, cùng mục đích, cảnh báo.',m=>`<div class="cellrow"><span class="badge bd-safe">${ic('shield',14)}Đã xác minh</span><span class="badge bd-plum">${ic('pin',14)}Đồng hương</span><span class="badge bd-pri">${ic('heart',14)}Cùng mục đích</span><span class="badge bd-warn">${ic('alert',14)}Tài khoản mới</span></div>`],
+ ['Chip sở thích','Chip trùng sở thích được tô màu.',m=>chipsH(['Chụp film','Cà phê sách','Cầu lông','Indie Việt','Phở gánh'],['Chụp film','Cầu lông'])],
+ ['Avatar','Ảnh, linh vật, ảnh mờ khi chưa mở khoá.',m=>`<div class="cellrow">${avatar(sample,64)}${avatar({mascot:'chao'},64)}${avatar(sample,64,true)}${avatar(PEOPLE[3],44)}${avatar({mascot:'ngai'},44)}</div>`],
+ ['Card hồ sơ','Đọc kỹ rồi chọn, không quẹt.',m=>`<div style="max-width:360px">${pcard(sample,false)}</div>`],
+ ['Bong bóng chat','Tin của mình, của bạn, tin hệ thống và sticker.',m=>`<div style="display:flex;flex-direction:column;gap:8px"><div class="sys">Gợi ý xưng hô: cậu, tớ</div><div class="bub them" style="animation:none">Cuối tuần cậu rảnh không?</div><div class="bub me" style="animation:none">Rảnh nè, đi chụp ảnh nhé</div><div class="bub stk me" style="animation:none">${stkMsg(5,72)}</div></div>`],
+ ['Thanh gợi ý câu nói','Gợi ý dựa trên sở thích chung, chạm để điền vào ô nhắn.',m=>`<div style="background:var(--surf);border-radius:20px">${sugBar(false)}</div>`],
+ ['Bảng chọn sticker','Bộ sticker Búp, vẽ tạm bằng SVG.',m=>`<div style="border-radius:20px;overflow:hidden;border:1px solid var(--line)">${stkPicker(false)}</div>`],
+ ['Thẻ câu hỏi','Chạm để lật.',m=>`<div class="qwrap">${qcard(false)}</div>`],
+ ['Khung game','Chọn một trong hai, có điểm thân thiết.',m=>gframe(m==='dk'?'b':null,false)],
+ ['Thẻ % hợp nhau','Luôn kèm "Chỉ để vui thôi nhé", không hiện số dưới 60%.',m=>compat(sample)],
+ ['Banner cảnh báo an toàn','Khối nổi bật có linh vật cảnh giác, không phải dòng chữ nhỏ.',m=>warnBanner()],
+ ['Sheet báo cáo','Một chạm từ khung chat và hồ sơ.',m=>reportSheet(1,false)],
+ ['Empty state','Linh vật thay cho màn hình trống.',m=>`<div class="card">${empty()}</div>`],
+ ['Toast','Thông báo ngắn, tự ẩn.',m=>`<div class="toast static">${mit('vui',36)}<span>Đã gửi lời làm quen. Nếu cậu ấy cũng muốn, Búp sẽ báo nhé.</span></div>`],
+ ['Chủ đề trò chuyện','7 chủ đề cho khung chat, đổi cho cả hai người. Mỗi chủ đề tự đủ tương phản ở cả chế độ sáng và tối.',m=>`<div class="thg" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${CTHEMES.map(([k,n,d])=>`<div class="thc ct-${k}"><div class="pv"><i></i><i></i></div><b>${n}</b><small>${d}</small></div>`).join('')}</div>`],
+ ['Góp ý trong app','Chấm điểm bằng Búp, chọn loại góp ý, ghi chú và đính kèm ảnh màn hình đã che thông tin người khác.',m=>`<div class="rate">${[['canh','Tệ'],['ngai','Chưa ổn'],['ngu','Tạm'],['chao','Ổn'],['vui','Rất thích']].map(([x,t],i)=>`<button class="${i===3?'on':''}">${mit(x,40)}${t}</button>`).join('')}</div>`],
+ ['Công tắc và tiến độ','Cài đặt riêng tư, thanh tiến độ onboarding.',m=>`<div class="set" style="border:0"><span class="ico">${ic('cap',20)}</span><span class="tx"><b>Ẩn với bạn cùng trường</b><small>Người NEU sẽ không thấy cậu</small></span>${sw(true)}</div><div class="set" style="border:0"><span class="ico">${ic('pause',20)}</span><span class="tx"><b>Tạm dừng nhận lời làm quen</b></span>${sw(false)}</div><div class="prog"><i style="width:50%"></i></div>`],
+ ['Bộ chọn ngôn ngữ','Tiếng Việt mặc định, có English, 中文, 日本語, 한국어.',m=>langPick('vi',false)]
+];
+const gal=document.getElementById('gal');
+gal.innerHTML=GAL.map(([t,d,f])=>`<div class="grow"><header><h3>${t}</h3><p>${d}</p></header><div class="cell lt" data-m="Sáng">${f('lt')}</div><div class="cell dk" data-m="Tối">${f('dk')}</div></div>`).join('');
+gal.addEventListener('click',e=>{const q=e.target.closest('.qc');if(q)q.classList.toggle('on')});
+
+render();
+}
+</script>
+</body>
+</html>
