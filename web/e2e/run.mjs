@@ -166,6 +166,23 @@ try {
   assert.equal((await s.db.query(`select 1 from app.profiles where name = 'Lan'`)).rowCount, 0);
   assert.equal((await s.db.query('select 1 from storage.objects')).rowCount, 0, 'ảnh phải bị xoá');
   assert.deepEqual(errors, []);
+
+  // Diễn tập ghi lỗi: đi hết luồng thật không được sinh lỗi nào, rồi gây hai lỗi giả
+  const log = async () => (await s.db.query('select kind, name, place, screen from app.client_errors order by id')).rows;
+  assert.deepEqual(await log(), []);
+  await s.db.query('alter function public.my_feedback() rename to my_feedback_off');
+  await boss.evaluate(() => { location.hash = '/feedback'; });
+  for (let i = 0; i < 50 && !(await log()).length; i++) await boss.waitForTimeout(100);
+  await s.db.query('alter function public.my_feedback_off() rename to my_feedback');
+  assert.deepEqual(await log(), [{ kind: 'rpc', name: '42883', place: 'my_feedback', screen: 'feedback' }]);
+  await boss.evaluate(() => {
+    const src = [...document.scripts].find((x) => x.src.includes('/_next/static/')).src, e = new TypeError('tin nhắn riêng');
+    e.stack = `TypeError: tin nhắn riêng\n    at f (${src}:1:2)`;
+    dispatchEvent(new ErrorEvent('error', { error: e }));
+  });
+  for (let i = 0; i < 50 && (await log()).length < 2; i++) await boss.waitForTimeout(100);
+  const [, js] = await log();
+  assert.equal(js.name, 'TypeError'); assert.match(js.place, /^[\w.~-]+\.js:1:2$/);
   console.log('E2E đạt');
 } catch (e) {
   for (const [i, c] of b.contexts().entries()) for (const p of c.pages()) await p.screenshot({ path: `/tmp/e2e-fail-${i}.png` }).catch(() => {});

@@ -281,7 +281,7 @@
   "fb_reply": "Leaf trả lời",
   "banned": "Tài khoản này đã bị khoá vì vi phạm quy tắc an toàn của Leaf.",
   "pol_t": "Chính sách dữ liệu",
-  "pol0": "Leaf lưu gì: email đăng nhập, thông tin hồ sơ, ảnh cậu tải lên, tin nhắn, lượt thích và góp ý.",
+  "pol0": "Leaf lưu gì: email đăng nhập, thông tin hồ sơ, ảnh cậu tải lên, tin nhắn, lượt thích và góp ý. Khi web gặp lỗi, Leaf ghi loại lỗi, vị trí lỗi trong mã, màn hình, phiên bản web và loại trình duyệt, không kèm danh tính hay nội dung của cậu, và xoá sau 30 ngày không gặp lại.",
   "pol1": "Để làm gì: gợi ý người phù hợp, giúp hai bên nhắn tin và giữ an toàn. Leaf không bán dữ liệu.",
   "pol2": "Ai xem được: người được gợi ý thấy tên, tuổi, trường, ảnh và phần giới thiệu. Không ai thấy email hay ngày sinh.",
   "pol3": "Quản trị viên chỉ đọc 30 tin gần nhất khi có người báo cáo cuộc trò chuyện đó.",
