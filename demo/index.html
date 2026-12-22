@@ -152,6 +152,7 @@ svg{display:block}
 .sug button{flex:none;scroll-snap-align:start;border:1.5px dashed var(--pri);background:var(--pri-soft);color:var(--ink);border-radius:16px;padding:8px 12px;font-size:14px;max-width:240px;text-align:left;min-height:44px}
 .sug .lbl{flex:none;align-self:center;font-size:12px;font-weight:700;color:var(--pri);display:flex;align-items:center;gap:4px}
 .comp{display:flex;align-items:center;gap:6px;padding:8px 10px 12px;background:var(--surf);border-top:1px solid var(--line)}
+.comp textarea{flex:1;min-width:0;min-height:44px;max-height:112px;field-sizing:content;resize:none;font:inherit;line-height:1.4;padding:10px 16px;color:inherit;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}.comp textarea:focus{outline:none;border-color:var(--pri)}.ct-mystic .comp textarea{background:#2C2350;color:#EDE7FF}
 .comp input{flex:1;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px}
 .comp input:focus{outline:none;border-color:var(--pri)}
 .send{background:var(--pri);color:var(--on-pri)}
@@ -185,12 +186,16 @@ svg{display:block}
 .trl{display:block;margin-top:4px;font-size:12.5px;opacity:.75;font-style:italic;font-weight:400}
 .trtog{border:0;background:none;color:var(--pri);font:inherit;font-weight:700;font-size:13px;padding:6px 4px;min-height:32px;cursor:pointer}
 .trnote{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;color:var(--mut);padding:6px 14px 0}.trnote span{font-weight:700;color:var(--safe)}.trnote small{flex-basis:100%;font-style:italic}
+.vtx{min-height:44px}.mact button{min-width:44px;height:44px}.mact .rcl{color:var(--dan)}.mbar{min-height:44px}.popt{min-height:44px}.card.dck .chip{min-height:44px}
+.recbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;background:var(--surf);border-top:1px solid var(--line)}.recbar small{flex-basis:100%;order:3;color:var(--mut);font-size:12px}.recbar b{flex:1}.recdot{width:10px;height:10px;border-radius:50%;background:var(--dan);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.3}}
+.few{display:block;font-size:13px;color:var(--mut);margin-top:2px}.card.dck{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:4px 0 12px;background:var(--pri-soft);box-shadow:none}.dck b{display:block;font-size:15px}.dck small{display:block;font-size:13px}.chip.warnc{color:var(--dan);border-color:var(--dan)}
+.trnote .xh{color:var(--ink,inherit);font-size:12.5px;font-style:normal}
 .tray{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px;background:var(--surf);border-top:1px solid var(--line)}.tray button{border:0;background:none;color:inherit;font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:4px;border-radius:14px}.tray button span{width:40px;height:40px;border-radius:14px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
 .mbar{display:flex;align-items:center;gap:6px;border:0;width:100%;padding:7px 14px;background:var(--pri-soft);color:var(--pri);font:inherit;font-size:13px;text-align:left}.mbar span{flex:1;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbar u{font-weight:700}
 .bub{cursor:pointer}.bub.letter{border-radius:16px;padding:12px 16px;line-height:1.55}.slowt{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-top:-4px}.slowt.me{align-self:flex-end}
 .qrep{display:block;font-size:13px;opacity:.8;border-left:3px solid currentColor;padding-left:8px;margin-bottom:6px}
 .rx{align-self:flex-start;margin-top:-12px;margin-left:10px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-size:14px}.rx.me{align-self:flex-end;margin-left:0;margin-right:10px}
-.mact{align-self:flex-start;display:flex;gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh)}.mact.me{align-self:flex-end}.mact button{border:0;background:none;color:var(--txt);min-width:36px;height:36px;border-radius:50%;font-size:18px;display:grid;place-items:center}
+.mact{align-self:flex-start;display:flex;gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh)}.mact.me{align-self:flex-end}.mact button{border:0;background:none;color:inherit;min-width:36px;height:36px;border-radius:50%;font-size:18px;display:grid;place-items:center}
 .recall{align-self:flex-start;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-style:italic;border:1px dashed var(--line);border-radius:16px;padding:8px 12px}.recall.me{align-self:flex-end}
 .vbub{align-self:flex-start;background:var(--surf);border-radius:20px;padding:10px 12px;max-width:80%;display:grid;gap:6px}.vbub.me{align-self:flex-end;background:var(--cme,var(--pri));color:var(--con-me,#fff)}.vrow{display:flex;align-items:center;gap:8px}.vplay{width:32px;height:32px;border-radius:50%;background:currentColor;display:grid;place-items:center}.vplay svg{color:var(--surf)}.vbub.me .vplay svg{color:var(--cme,var(--pri))}.wave{display:flex;align-items:center;gap:2px}.wave i{width:3px;border-radius:2px;background:currentColor;opacity:.7}.vtx{justify-self:start;border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;padding:2px 0}.vt{font-size:14px;line-height:1.45}
 .card2{align-self:stretch;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:grid;gap:10px}.c2h{display:flex;align-items:center;gap:6px;color:var(--pri)}.c2h small{margin-left:auto;color:var(--mut);font-size:12px;text-align:right}.pq{font-weight:700;font-size:15px}
@@ -521,21 +526,21 @@ function portrait(p){
 }
 
 /* ---------- sample data ---------- */
-const ME={name:'Khánh Linh',age:21,g:'f',role:'stu',where:'NEU · Tài chính',school:'NEU',home:'Nam Định'};
+const ME={name:'Khánh Linh',age:21,g:'f',role:'stu',where:'NEU · Tài chính',school:'NEU',home:'Nam Định',learn:'',xh:'auto'};
 const PEOPLE=[
- {id:'ma',name:'Minh Anh',age:21,g:'f',where:'FTU · Kinh tế đối ngoại',home:'Hải Phòng',purpose:'Tìm người yêu',z:'Sư Tử',zme:'Bạch Dương',pct:86,ver:true,
+ {id:'ma',name:'Minh Anh',age:21,g:'f',where:'FTU · Kinh tế đối ngoại',home:'Hải Phòng',purpose:'Tìm người yêu',z:'Sư Tử',zme:'Bạch Dương',pct:86,ver:true,sp:['Tiếng Anh'],
   ph:{c1:'#FFB8A3',c2:'#C78BB8',sk:'#F6CFB4',hc:'#3A2630',sh:'#FFF3E6',hair:'long'},style:'Vui vẻ, thích khám phá',
   tags:['Chụp film','Cà phê sách','Cầu lông','Indie Việt'],q:'Cuối tuần lý tưởng của mình là',a:'Đạp xe quanh Hồ Tây rồi tìm một quán cà phê có mèo.',
   q2:'Điều nhỏ làm mình vui cả ngày',a2:'Cuộn film rửa ra không bị cháy tấm nào.',mutual:true},
  {id:'hu',name:'Quang Huy',age:22,g:'m',where:'HUST · Công nghệ thông tin',home:'Nam Định',purpose:'Kết bạn trước',z:'Song Ngư',zme:'Bạch Dương',pct:72,ver:true,mascot:'vui',
   tags:['Làm game','Bóng rổ','Phở gánh','Lo-fi'],q:'Mình sẽ rủ bạn đi',a:'Ăn bún chả rồi ngồi code chung ở thư viện Tạ Quang Bửu.',q2:'Một điều ít ai biết về mình',a2:'Mình từng thức trắng để làm một game về con mèo.',style:'Trầm tính, sâu sắc'},
- {id:'th',name:'Thu Hà',age:20,g:'f',where:'VNU · Ngôn ngữ Hàn',home:'Đà Nẵng',purpose:'Trao đổi ngôn ngữ',z:'Xử Nữ',zme:'Bạch Dương',pct:64,
+ {id:'th',name:'Thu Hà',age:20,g:'f',where:'VNU · Ngôn ngữ Hàn',home:'Đà Nẵng',purpose:'Trao đổi ngôn ngữ',z:'Xử Nữ',zme:'Bạch Dương',pct:64,sp:['Tiếng Hàn','Tiếng Anh'],
   ph:{c1:'#A8D8C8',c2:'#F7C59F',sk:'#F2C9A8',hc:'#5A3A2E',sh:'#6E3B63',hair:'long'},
   tags:['Học tiếng Nhật','Vẽ màu nước','K-drama','Mì Quảng'],q:'Mình muốn tìm người',a:'Cùng luyện nói tiếng Hàn mỗi tối, sai thì cười chứ đừng chê.',q2:'Bài hát đang nghe lặp lại',a2:'Một bài ballad cũ của mẹ hay mở.',style:'Ấm áp, chu đáo'},
- {id:'dt',name:'Đức Thịnh',age:24,g:'m',mutual:true,where:'Đi làm · Kỹ sư dữ liệu',home:'Hà Nội',purpose:'Nghiêm túc',z:'Ma Kết',zme:'Bạch Dương',pct:78,ver:true,
+ {id:'dt',name:'Đức Thịnh',age:24,g:'m',mutual:true,sp:['Tiếng Nhật'],where:'Đi làm · Kỹ sư dữ liệu',home:'Hà Nội',purpose:'Nghiêm túc',z:'Ma Kết',zme:'Bạch Dương',pct:78,ver:true,
   ph:{c1:'#BFD7FF',c2:'#FFD6A5',sk:'#E8B996',hc:'#2B1D24',sh:'#2E7D55',hair:'short'},
   tags:['Chạy bộ','Nấu ăn','Podcast','Cờ vua'],q:'Một buổi hẹn đầu tiên đúng gu mình',a:'Đi chợ đêm, mỗi người chọn một món lạ cho người kia thử.',q2:'Mình đang học',a2:'Làm bánh mì sourdough, đã thất bại 4 lần.',style:'Thực tế, chín chắn'},
- {id:'bn',name:'Bảo Ngọc',age:19,g:'f',where:'NEU · Marketing',home:'Thái Bình',purpose:'Kết bạn trước',z:'Thiên Bình',zme:'Bạch Dương',pct:69,mascot:'ngai',
+ {id:'bn',name:'Bảo Ngọc',age:19,g:'f',sp:['Tiếng Trung'],where:'NEU · Marketing',home:'Thái Bình',purpose:'Kết bạn trước',z:'Thiên Bình',zme:'Bạch Dương',pct:69,mascot:'ngai',
   tags:['Hát karaoke','Trà chanh','Thú cưng','Review phim'],q:'Đừng ngại nhắn mình nếu bạn',a:'Cũng ghiền trà chanh vỉa hè và có một bộ phim muốn rủ người xem cùng.',q2:'Ba từ bạn bè hay tả mình',a2:'Lắm mồm, tốt bụng, mê ngủ.',style:'Hoạt bát, cởi mở'}
 ];
 const byId=id=>PEOPLE.find(p=>p.id===id);
@@ -583,7 +588,10 @@ const TABOF={goiy:'goiy',detail:'goiy',choi:'choi',game:'choi',tin:'tin',hoso:'h
 
 /* ---------- component builders (shared by app + gallery) ---------- */
 const avatar=(p,s=48,blur=false)=>`<div class="av ${p.mascot?'mascot-ph':''} ${blur?'blur':''}" style="width:${s}px;height:${s}px">${p.mascot?`<div style="padding:${s*.06}px">${mit(p.mascot,s*.88)}</div>`:portrait(p.ph)}${blur?`<div class="lockov">${ic('lock',s>40?20:14)}</div>`:''}</div>`;
-const badges=p=>`${p.ver?`<span class="badge bd-safe">${ic('shield',14)}Đã xác minh</span>`:''}${p.home===ME.home?`<span class="badge bd-plum">${ic('pin',14)}Đồng hương</span>`:''}${p.purpose===S.purpose?`<span class="badge bd-pri">${ic('heart',14)}Cùng mục đích</span>`:''}`;
+const UIL={en:'Tiếng Anh',zh:'Tiếng Trung',ja:'Tiếng Nhật',ko:'Tiếng Hàn'};
+const wantL=()=>(ME.learn&&ME.learn!=='Tiếng Việt'?ME.learn:'')||UIL[S.lang]||'';
+const spk=p=>{const w=wantL();return w&&(p.sp||[]).includes(w)?w:''};
+const badges=p=>`${spk(p)?`<span class="badge bd-safe">${ic('globe',14)}Nói ${spk(p).replace('Tiếng','tiếng')}</span>`:''}${p.ver?`<span class="badge bd-safe">${ic('shield',14)}Đã xác minh</span>`:''}${p.home===ME.home?`<span class="badge bd-plum">${ic('pin',14)}Đồng hương</span>`:''}${p.purpose===S.purpose?`<span class="badge bd-pri">${ic('heart',14)}Cùng mục đích</span>`:''}`;
 const chipsH=(arr,on=[])=>`<div class="chips">${arr.map(t=>`<span class="chip ${on.includes(t)?'on':''}">${t}</span>`).join('')}</div>`;
 function pcard(p,live=true){
   return `<article class="card pcard">
@@ -660,9 +668,9 @@ onb(){const o=[['Kết bạn trước','users'],['Tìm người yêu','heart'],[
  <div><p class="sect-t">Muốn gặp người trong khoảng tuổi</p><div class="chips">${[['18–22',18,22],['20–25',20,25],['23–30',23,30],['Tuỳ',0,0]].map(([t,a,b])=>`<button class="chip ${(S.ageR?S.ageR[0]===a:a===0)?'on':''}" data-act="ager" data-v="${a}-${b}">${t}</button>`).join('')}</div></div>
  <div><p class="sect-t">Ảnh đại diện</p><div class="avrow"><div class="av mascot-ph" style="width:56px;height:56px;padding:4px;flex:none">${mit('chao',48)}</div>${ch('av',[['mascot','Dùng Búp'],['photo','Tải ảnh lên']],S.av)}</div><p class="muted" style="font-size:13px;margin-top:6px">Chưa muốn lộ mặt? Dùng Búp trước, thêm ảnh sau.</p></div>
  <button class="btn b-pri full" data-go="goiy" style="margin-top:6px">Xong</button></div>`},
-goiy(){const base=S.picks.filter(id=>!S.blocked.includes(id)).map(byId);const ok=S.ageR?base.filter(p=>p.age>=S.ageR[0]&&p.age<=S.ageR[1]):base;const list=[...ok].sort((a,b)=>(b.purpose===S.purpose)-(a.purpose===S.purpose));
+goiy(){const base=S.picks.filter(id=>!S.blocked.includes(id)).map(byId);const ok=S.ageR?base.filter(p=>p.age>=S.ageR[0]&&p.age<=S.ageR[1]):base;const score=p=>(p.purpose===S.purpose?2:0)+(S.purpose==='Trao đổi ngôn ngữ'&&spk(p)?3:0);const list=[...ok].sort((a,b)=>score(b)-score(a));
  return `<div class="hdr"><div style="flex:1"><p class="muted" style="font-size:13px;font-weight:600">Thứ Tư, 16 tháng 12</p><h3>Gợi ý hôm nay</h3></div><button class="ib" data-go="gopy" aria-label="Góp ý cho Leaf">${ic('edit')}</button><button class="ib" data-go="safety" aria-label="An toàn">${ic('shield')}</button></div>
- <div class="pad" style="padding-top:6px">${list.length?`<div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;margin-bottom:14px;background:var(--plum-soft);box-shadow:none">${mit('chao',44)}<p style="font-size:14px;flex:1">Hôm nay có ${list.length} người hợp với cậu${S.ageR?' ('+S.ageR[0]+'–'+S.ageR[1]+' tuổi)':''}. Cứ từ từ xem nhé.</p>${S.ageR?`<button class="btn b-ghost b-sm" data-act="obstep" data-v="2">Đổi</button>`:''}</div>`+list.map(p=>pcard(p)).join(''):base.length&&S.ageR?`<div class="empty">${mit('ngai',110)}<h4>Chưa có ai trong khoảng tuổi này hôm nay.</h4><button class="btn b-sec" data-act="widen">Nới khoảng tuổi</button></div>`:empty()}</div>`},
+ <div class="pad" style="padding-top:6px">${list.length?`<div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;margin-bottom:14px;background:var(--plum-soft);box-shadow:none">${mit('chao',44)}<p style="font-size:14px;flex:1">Hôm nay có ${list.length} người hợp với cậu${S.ageR?' ('+S.ageR[0]+'–'+S.ageR[1]+' tuổi)':''}. Cứ từ từ xem nhé.${S.ageR&&list.length<=2?`<small class="few">Mai Búp tìm thêm người nhé.</small>`:''}</p>${S.ageR?`<button class="btn b-ghost b-sm" data-act="agesheet">Đổi</button>`:''}</div>`+list.map(p=>pcard(p)).join(''):base.length&&S.ageR?`<div class="empty">${mit('ngai',110)}<h4>Chưa có ai trong khoảng tuổi này hôm nay.</h4><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn b-sec" data-act="widen">Nới thêm 3 tuổi</button><button class="btn b-ghost" data-act="agesheet">Chọn khoảng khác</button></div></div>`:empty()}</div>`},
 detail(){const p=byId(S.pid);const ph=p.ph||PEOPLE[0].ph;
  return `<div class="detail"><div class="hero2 ${p.mascot?'mascot-ph':''}">${p.mascot?`<div style="display:grid;place-items:center;height:100%">${mit(p.mascot,200)}</div>`:portrait(p.ph)}
  <button class="ib" style="left:12px" data-go="goiy" aria-label="Quay lại">${ic('back')}</button><button class="ib" style="right:12px" data-act="report" aria-label="Báo cáo">${ic('flag')}</button></div>
@@ -677,7 +685,7 @@ detail(){const p=byId(S.pid);const ph=p.ph||PEOPLE[0].ph;
 match(){const p=byId(S.mid)||byId('ma'),x=pron(p);return `<div class="match">${[12,30,52,70,86].map((l,i)=>`<span class="float" style="left:${l}%;bottom:-30px;animation-delay:${i*1.1}s">${ic('heart',18+i%3*6)}</span>`).join('')}
  ${mit('vui',110)}<h3 style="margin-top:6px">Hai cậu ghép đôi rồi!</h3><p class="muted">Cậu và ${p.name} đều muốn làm quen.</p>
  <div class="pair">${avatar({mascot:'chao'},84)}${avatar(p,84)}</div>
- <p class="sect-t" style="align-self:flex-start">Câu mở đầu gợi ý theo hồ sơ của ${p.name}</p>
+ <p class="sect-t" style="align-self:flex-start;margin-bottom:0">Câu mở đầu gợi ý theo hồ sơ của ${p.name}</p><p class="muted" style="font-size:13px;align-self:flex-start;margin-bottom:6px">Chạm để đưa vào ô nhắn, sửa rồi mới gửi.</p>
  ${lineSet(OPT,p.id,S.lang).map((t,i)=>`<button class="opener" data-act="opener" data-v="${i}">${t}</button>`).join('')}
  <p class="muted" style="font-size:13px;align-self:flex-start;margin-top:6px">Gợi ý xưng hô: gọi ${p.name.split(' ').pop()} là ${x.you}, xưng ${x.me} (${x.why})</p>
  <button class="btn b-pri full" style="margin-top:14px" data-act="chat" data-id="${p.id}">${ic('chat',18)}Nhắn tin</button><button class="btn b-ghost full" data-go="goiy">Xem tiếp gợi ý</button></div>`},
@@ -696,22 +704,23 @@ tin(){const last=id=>{const m=[...S.chats[id]].reverse().find(x=>x.t||x.s!=null)
  const extra=Object.keys(S.chats).filter(k=>!['ma','th','hu','tu'].includes(k)).map(k=>[k,byId(k).name,last(k)||'Hai cậu vừa ghép đôi, chào trước nhé','Hôm nay',1]);
  const rows=[...extra,['ma','Minh Anh',last('ma')||'Hai cậu vừa ghép đôi, chào trước nhé','10:24',1],['th','Thu Hà','Hai cậu vừa ghép đôi, chào trước nhé','Hôm qua',1],['hu','Quang Huy',last('hu'),'Hôm qua',0],['tu','Tuấn','Tin nhắn bị Búp đánh dấu cần chú ý','T2',0]].filter(r=>!S.blocked.includes(r[0]));
  const nm=S.newm.filter(id=>!S.blocked.includes(id));
- return `<div class="hdr"><h3>Tin nhắn</h3></div><div class="pad" style="padding-top:4px">
+ const dc=S.dateCheck&&!S.dateCheck.st&&Date.now()>=S.dateCheck.due&&byId(S.dateCheck.cid)?S.dateCheck:null;
+ return `<div class="hdr"><h3>Tin nhắn</h3></div><div class="pad" style="padding-top:4px">${dc?`<div class="card dck">${mit('anui',48)}<div style="flex:1;min-width:0"><b>Buổi hẹn với ${byId(dc.cid).name} thế nào?</b><small class="muted" data-raw>${esc(dc.place)}</small><small class="muted">Chỉ Búp biết câu trả lời của cậu.</small><div class="chips" style="margin-top:8px"><button class="chip" data-act="dck" data-v="good">Vui, muốn gặp lại</button><button class="chip" data-act="dck" data-v="ok">Bình thường</button><button class="chip warnc" data-act="dck" data-v="bad">Có chuyện không ổn</button></div></div></div>`:''}
  ${nm.length?`<p class="sect-t" style="margin-top:4px">Mới ghép đôi</p><div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:6px">${nm.map(id=>{const p=byId(id);return `<button data-act="chat" data-id="${id}" style="border:0;background:none;color:inherit;text-align:center;font-size:13px;font-weight:600;padding:0">${avatar(p,60)}<div style="margin-top:4px">${p.name.split(' ').pop()}</div></button>`}).join('')}</div>`:''}
  <p class="sect-t">Trò chuyện</p><div class="mlist">${rows.length?'':'<p class="muted">Chưa có cuộc trò chuyện nào.</p>'}${rows.map(([id,n,m,t,u])=>{const p=id==='tu'?{ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
- return `<button class="mrow" data-act="chat" data-id="${id}">${avatar(p,54,id==='tu')}<span class="tx"><b>${n}</b> ${id==='tu'?`<span class="badge bd-warn">${ic('alert',13)}Cần chú ý</span>`:''}<small>${esc(m)}</small>${(()=>{const L=[...(S.chats[id]||[])].reverse().find(x=>!x.sys&&!x.del);return L&&!L.me&&id!=='tu'?`<span class="turn">Lượt của cậu</span>`:''})()}</span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><small class="muted" style="font-size:12px">${t}</small>${u?'<span class="dotn"></span>':''}</span></button>`}).join('')}</div></div>`},
+ return `<button class="mrow" data-act="chat" data-id="${id}">${avatar(p,54,id==='tu')}<span class="tx"><b>${n}</b> ${id==='tu'?`<span class="badge bd-warn">${ic('alert',13)}Cần chú ý</span>`:''}<small>${esc(m)}</small>${(()=>{const L=[...(S.chats[id]||[])].reverse().find(x=>!x.sys&&!x.del);return L&&!L.me&&id!=='tu'&&(S.cmode[id]||'norm')!=='calm'?`<span class="turn">Lượt của cậu</span>`:''})()}</span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><small class="muted" style="font-size:12px">${t}</small>${u?'<span class="dotn"></span>':''}</span></button>`}).join('')}</div></div>`},
 chat(){const id=S.cid,isTu=id==='tu',p=isTu?{name:'Tuấn',ph:{c1:'#CCC',c2:'#999',sk:'#E0B896',hc:'#222',sh:'#333',hair:'short'}}:byId(id);
  const ms=S.chats[id].map((m,i)=>m.sys?`<div class="sys">${esc(m.sys)}</div>`:m.game?`<div class="gev">${ic('game',22)}<p><b>Minh Anh</b> mời cậu chơi “Chọn một trong hai”</p><button class="btn b-pri b-sm" data-act="game" data-v="ma">Chơi</button></div>`
  :m.warn?warnBanner():m.img?`<button class="imgblur" data-act="unblur" aria-label="Ảnh bị làm mờ">${portrait(p.ph)}<span class="lockov">${ic('eye',20)}Ảnh đã làm mờ. Chạm để xem</span></button><button class="imgrep" data-act="report">${ic('flag',15)}Báo cáo ảnh này</button>`
  :msgView(m,i,p,id)).join('');
- const mode=S.cmode[id]||'norm',lastM=[...S.chats[id]].reverse().find(x=>!x.sys&&!x.del),wait=mode==='slow'&&lastM&&lastM.me,seen=mode==='norm'&&lastM&&lastM.me&&!S.typing&&!isTu;
+ const mode=S.cmode[id]||'norm',lastM=[...S.chats[id]].reverse().find(x=>!x.sys&&!x.del&&(x.t&&!x.voice||x.s!=null)),wait=mode==='slow'&&lastM&&lastM.me,seen=mode==='norm'&&lastM&&lastM.me&&!S.typing&&!isTu;
  const th=S.ctheme[id]||'leaf';
- return `<div class="chat ct-${th}"><div class="chead"><button class="ib" data-go="tin" aria-label="Quay lại">${ic('back')}</button>${avatar(p,42,isTu)}<div class="nm"><b>${p.name}</b><small>${isTu?'Tài khoản mới · bị hạn chế 3 ngày':'Vừa hoạt động'}</small></div>
+ return `<div class="chat ct-${th}"><div class="chead"><button class="ib" data-go="tin" aria-label="Quay lại">${ic('back')}</button>${avatar(p,42,isTu)}<div class="nm"><b>${p.name}</b><small>${isTu?'Tài khoản mới · bị hạn chế 3 ngày':(S.cmode[id]||'norm')==='calm'?'Không áp lực':'Vừa hoạt động'}</small></div>
  <button class="ib" data-act="themes" aria-label="Đổi chủ đề trò chuyện">${ic('spark')}</button>${isTu?'':`<button class="ib" data-act="game" data-v="${id}" aria-label="Mời chơi game">${ic('dice')}</button>`}<button class="ib" data-act="report" aria-label="Báo cáo và chặn" style="color:var(--dan)">${ic('flag')}</button></div>
  ${mode!=='norm'?`<button class="mbar" data-act="cmode">${ic(mode==='slow'?'mail':'moon',15)}<b>${CMODES.find(x=>x[0]===mode)[1]}</b><span>${mode==='slow'?'Mỗi người một lượt':'Ẩn đã xem, đang gõ'}</span><u>Đổi</u></button>`:''}<div class="msgs" id="msgs"><div class="tm"><span>Hôm nay</span>${S.lang!=='vi'?`<span> · </span><button class="trtog" data-act="trtog">${S.showTr?'Ẩn bản dịch':'Xem bản dịch'}</button>`:''}</div>${ms}${S.typing&&mode==='norm'?`<div class="typing">đang gõ…</div>`:''}${seen?`<small class="seen">Đã xem</small>`:''}</div>
  ${isTu||wait?'':sugBar()}
- ${S.sugTr&&S.draft===S.sugTr.vi?`<div class="trnote">${ic('globe',14)}<span>Sẽ gửi bằng tiếng Việt</span><small data-raw>${esc(S.sugTr.tr)}</small></div>`:''}${S.reply&&S.reply.cid===id?`<div class="rbar">${ic('reply',15)}<span data-raw>${esc(S.reply.t)}</span><button class="ib" data-act="unreply" aria-label="Bỏ trả lời">${ic('x',16)}</button></div>`:''}${S.tray&&!isTu?`<div class="tray">${[['voice','mic','Tin thoại'],['plan','cal','Hẹn gặp'],['pair','chat','Câu hỏi đôi'],['cmode','mode','Chế độ chat']].map(([a,c,t])=>`<button data-act="${a}"><span>${ic(c,20)}</span>${t}</button>`).join('')}</div>`:''}<div class="comp">${isTu?'':`<button class="ib" data-act="tray" aria-label="Thêm" style="${S.tray?'background:var(--pri-soft);color:var(--pri)':''}">${ic('plus')}</button>`}<button class="ib" data-act="stkt" aria-label="Sticker" style="${S.stk?'background:var(--pri-soft);color:var(--pri)':''}">${ic('smile')}</button><input id="msg" placeholder="${wait?'Đợi lượt của '+p.name+' nhé':mode==='slow'?'Viết một lá thư…':'Nhắn gì đó dễ thương…'}" ${wait?'disabled':''} autocomplete="off" aria-label="Tin nhắn" value="${esc(S.draft)}"><button class="ib send" data-act="send" aria-label="Gửi">${ic('send',20)}</button></div>
- ${S.stk?stkPicker():''}</div>`},
+ ${S.sugTr&&S.draft&&(S.draft===S.sugTr.vi||S.sugTr.op)?`<div class="trnote">${S.sugTr.tr?`${ic('globe',14)}<span>${S.draft===S.sugTr.vi?'Sẽ gửi bằng tiếng Việt':'Đã sửa câu gợi ý. Bản dịch là của câu gốc'}</span><small data-raw>${esc(S.sugTr.tr)}</small>`:`${ic('edit',14)}<span>Sửa cho đúng giọng cậu rồi gửi</span>`}${S.sugTr.op&&!isTu?`<small class="xh">${pron(p).you==='cậu'?'Cậu, tớ: cách xưng thân thiện giữa bạn ngang tuổi':pron(p).you==='bạn'?'Mình, bạn: cách xưng lịch sự, không theo tuổi':'Anh, chị, em: xưng theo tuổi. Người lớn hơn là anh hoặc chị'}</small>`:''}</div>`:''}${S.reply&&S.reply.cid===id?`<div class="rbar">${ic('reply',15)}<span data-raw>${esc(S.reply.t)}</span><button class="ib" data-act="unreply" aria-label="Bỏ trả lời">${ic('x',16)}</button></div>`:''}${S.rec?`<div class="recbar"><span class="recdot"></span><b>Đang ghi âm</b><small>Tối đa 60 giây. Búp tự chuyển thành chữ.</small><button class="btn b-ghost b-sm" data-act="recx">Huỷ</button><button class="btn b-pri b-sm" data-act="recok">Gửi</button></div>`:''}${S.tray&&!isTu?`<div class="tray">${[['voice','mic','Tin thoại'],['plan','cal','Hẹn gặp'],['pair','chat','Câu hỏi đôi'],['cmode','mode','Chế độ chat']].map(([a,c,t])=>`<button data-act="${a}"><span>${ic(c,20)}</span>${t}</button>`).join('')}</div>`:''}<div class="comp">${isTu?'':`<button class="ib" data-act="tray" aria-label="Thêm" style="${S.tray?'background:var(--pri-soft);color:var(--pri)':''}">${ic('plus')}</button>`}<button class="ib" data-act="stkt" aria-label="Sticker" ${wait?'disabled':''} style="${S.stk?'background:var(--pri-soft);color:var(--pri)':''}">${ic('smile')}</button><textarea id="msg" rows="1" placeholder="${wait?'Đợi lượt của '+p.name+' nhé':mode==='slow'?'Viết một lá thư…':'Nhắn gì đó dễ thương…'}" ${wait?'disabled':''} autocomplete="off" aria-label="Tin nhắn">${esc(S.draft)}</textarea><button class="ib send" data-act="send" aria-label="Gửi">${ic('send',20)}</button></div>
+ ${S.stk&&!wait?stkPicker():''}</div>`},
 hoso(){const st=S.set;return `<div class="hdr"><h3 style="flex:1">Hồ sơ</h3><button class="ib" data-act="editp" aria-label="Chỉnh sửa hồ sơ">${ic('edit')}</button></div><div class="pad" style="padding-top:4px">
  <div class="card" style="padding:16px;display:flex;gap:14px;align-items:center"><div class="av mascot-ph" style="width:76px;height:76px;padding:4px">${mit('chao',68)}</div><div style="flex:1"><b style="font-size:19px">${ME.name}, ${ME.age}</b><p class="muted" style="font-size:14px">${ME.where} · Quê ${ME.home}</p>
  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:8px"><span>Hồ sơ hoàn thiện</span><span>80%</span></div><div class="prog" style="margin-top:4px"><i style="width:80%"></i></div></div></div>
@@ -981,6 +990,45 @@ const TRL=[
 ['Đã thu hồi. Leaf vẫn giữ bản sao 30 ngày nếu có báo cáo.','Unsent. Leaf keeps a copy for 30 days in case of a report.','已撤回。如有举报，Leaf 会保留副本 30 天。','取り消しました。通報に備えLeafは30日間コピーを保管します。','취소했어요. 신고에 대비해 Leaf가 30일 동안 사본을 보관해요.'],
 ['Đã tạo link lịch hẹn. Gửi cho bạn thân qua app cậu muốn.','Plan link created. Send it to a friend with any app.','已生成约会链接，可用任意应用发给好友。','予定のリンクを作りました。好きなアプリで友だちに送ってね。','약속 링크를 만들었어요. 원하는 앱으로 친구에게 보내요.'],
 ['Viết câu trả lời trước đã','Write your answer first','先写下你的回答','先に答えを書いてね','먼저 답을 써 주세요'],
+['Chạm để đưa vào ô nhắn, sửa rồi mới gửi.','Tap to put it in the message box, edit, then send.','点一下放进输入框，改好再发。','タップで入力欄へ。直してから送ってね。','누르면 입력창에 들어가요. 고친 다음 보내요.'],
+['Sửa cho đúng giọng cậu rồi gửi','Make it sound like you, then send','改成你的语气再发','自分らしく直してから送ってね','내 말투로 고친 다음 보내요'],
+['Cậu, tớ: cách xưng thân thiện giữa bạn ngang tuổi','Cậu, tớ: friendly “you/I” between people of the same age','Cậu、tớ：同龄朋友之间亲切的“你/我”','Cậu・tớ：同年代の友だち同士の親しい「きみ/ぼく」','Cậu, tớ: 또래 친구끼리 쓰는 친근한 “너/나”'],
+['Mình, bạn: cách xưng lịch sự, không theo tuổi','Mình, bạn: polite “I/you”, regardless of age','Mình、bạn：礼貌的“我/你”，不分年龄','Mình・bạn：年齢に関係ない丁寧な「私/あなた」','Mình, bạn: 나이와 상관없이 쓰는 정중한 호칭'],
+['Anh, chị, em: xưng theo tuổi. Người lớn hơn là anh hoặc chị','Anh, chị, em: based on age. The older one is anh (m) or chị (f)','Anh、chị、em：按年龄称呼，年长的叫 anh（男）或 chị（女）','Anh・chị・em：年齢で呼び方が変わり、年上はanh（男）かchị（女）','Anh, chị, em: 나이에 따라 불러요. 나이 많은 쪽이 anh(남)/chị(여)'],
+['Mai Búp tìm thêm người nhé.','Búp will find more people tomorrow.','明天 Búp 再帮你找更多人。','明日Búpがもっと探してくるね。','내일 Búp이 더 찾아볼게요.'],
+['Nới thêm 3 tuổi','Widen by 3 years','放宽 3 岁','3歳広げる','3살 넓히기'],
+['Chọn khoảng khác','Pick another range','选其他范围','ほかの範囲を選ぶ','다른 범위 고르기'],
+['Khoảng tuổi','Age range','年龄范围','年齢の範囲','나이 범위'],
+['Chỉ Búp biết câu trả lời của cậu.','Only Búp sees your answer.','只有 Búp 知道你的回答。','答えはBúpだけが見ます。','답은 Búp만 알아요.'],
+['Vui, muốn gặp lại','Fun, want to meet again','很开心，想再见','楽しかった、また会いたい','즐거웠어요, 또 만나고 싶어요'],
+['Bình thường','It was okay','一般','ふつう','그저 그랬어요'],
+['Có chuyện không ổn','Something felt wrong','有不对劲的事','何か問題があった','불편한 일이 있었어요'],
+['Vui quá! Búp sẽ gợi ý thêm người giống vậy.','Great! Búp will suggest more people like that.','太好了！Búp 会推荐更多类似的人。','よかった！似た人をもっと紹介するね。','좋아요! 비슷한 사람을 더 추천할게요.'],
+['Cảm ơn cậu đã kể. Búp ghi nhận rồi.','Thanks for telling Búp. Noted.','谢谢你告诉 Búp，记下了。','教えてくれてありがとう。覚えておくね。','알려줘서 고마워요. 기억해 둘게요.'],
+['Sửa hồ sơ','Edit profile','编辑资料','プロフィール編集','프로필 수정'],
+['Quê','Hometown','家乡','出身地','고향'],
+['Muốn luyện ngôn ngữ','Language to practice','想练习的语言','練習したい言語','연습하고 싶은 언어'],
+['Tiếng Anh','English','英语','英語','영어'],
+['Tiếng Hàn','Korean','韩语','韓国語','한국어'],
+['Tiếng Nhật','Japanese','日语','日本語','일본어'],
+['Tiếng Trung','Chinese','中文','中国語','중국어'],
+['Nói tiếng Anh','Speaks English','会说英语','英語が話せる','영어 가능'],
+['Nói tiếng Hàn','Speaks Korean','会说韩语','韓国語が話せる','한국어 가능'],
+['Nói tiếng Nhật','Speaks Japanese','会说日语','日本語が話せる','일본어 가능'],
+['Nói tiếng Trung','Speaks Chinese','会说中文','中国語が話せる','중국어 가능'],
+['Cách xưng hô gợi ý','Suggested forms of address','建议的称呼方式','おすすめの呼び方','추천 호칭'],
+['Theo tuổi','By age','按年龄','年齢で決める','나이에 따라'],
+['Cậu – tớ khi ngang tuổi, anh – chị – em khi chênh tuổi','Cậu – tớ for the same age, anh – chị – em when ages differ','同龄用 cậu – tớ，年龄不同用 anh – chị – em','同年代はcậu – tớ、年の差があればanh – chị – em','또래면 cậu – tớ, 나이 차가 있으면 anh – chị – em'],
+['Luôn mình – bạn','Always mình – bạn','始终用 mình – bạn','いつもmình – bạn','항상 mình – bạn'],
+['Lịch sự, hợp với người đã đi làm','Polite, good for working people','礼貌，适合上班族','丁寧で、社会人向き','정중해서 직장인에게 잘 맞아요'],
+['Lưu','Save','保存','保存','저장'],
+['Đã lưu hồ sơ','Profile saved','资料已保存','プロフィールを保存しました','프로필을 저장했어요'],
+['cậu chọn xưng mình – bạn','you chose mình – bạn','你选择了 mình – bạn','mình – bạnを選択中','mình – bạn으로 설정했어요'],
+['Đang ghi âm','Recording','正在录音','録音中','녹음 중'],
+['Tối đa 60 giây. Búp tự chuyển thành chữ.','Up to 60 seconds. Búp turns it into text.','最长 60 秒，Búp 会自动转成文字。','最長60秒。Búpが文字にします。','최대 60초. Búp이 글자로 바꿔 줘요.'],
+['Huỷ','Cancel','取消','キャンセル','취소'],
+['Đã sửa câu gợi ý. Bản dịch là của câu gốc','You edited it. The translation is of the original','已修改。翻译为原句','編集済み。翻訳は元の文のものです','수정했어요. 번역은 원래 문장이에요'],
+['Tiếng Việt','Vietnamese','越南语','ベトナム語','베트남어'],
 ];
 const ZD={'Bạch Dương':['Aries','白羊座','牡羊座','양자리'],'Sư Tử':['Leo','狮子座','獅子座','사자자리'],'Song Ngư':['Pisces','双鱼座','魚座','물고기자리'],'Xử Nữ':['Virgo','处女座','乙女座','처녀자리'],'Ma Kết':['Capricorn','摩羯座','山羊座','염소자리'],'Thiên Bình':['Libra','天秤座','天秤座','천칭자리']};
 const LIX={en:0,zh:1,ja:2,ko:3};
@@ -988,6 +1036,8 @@ const TRM={};for(const r of TRL){for(const l in LIX){(TRM[l]=TRM[l]||{})[r[0]]=r
 const tw=(t,l)=>(TRM[l]&&TRM[l][t])||t;
 /* mẫu có biến: [regex, {en,zh,ja,ko}] — $1,$2 là phần giữ nguyên hoặc dịch qua tw */
 const PT=[
+[/^(\d+) người hôm nay$/,{en:'$P1 today',zh:'今天 $1 人',ja:'今日 $1人',ko:'오늘 $1명'}],
+[/^Buổi hẹn với (.+) thế nào\?$/,{en:'How was your date with $1?',zh:'和$1的约会怎么样？',ja:'$1とのデートはどうだった？',ko:'$1 님과의 만남은 어땠어요?'}],
 [/^Đến lúc (\d\d:\d\d)$/,{en:'Arrives at $1',zh:'$1 送达',ja:'$1に届きます',ko:'$1 도착'}],
 [/^Thư đến lúc (\d\d:\d\d)$/,{en:'Letter arrived at $1',zh:'信件 $1 送达',ja:'$1に届いた手紙',ko:'$1에 도착한 편지'}],
 [/^Đợi lượt của (.+) nhé$/,{en:'Wait for $1’s turn',zh:'等$1回复',ja:'$1の番を待ってね',ko:'$1 님 차례를 기다려요'}],
@@ -1031,7 +1081,7 @@ function trStr(t,l){
   for(const p of PT){const m=t.match(p[0]);if(!m)continue;
     if(p[2]==='ZODIAC'){if(!ZD[m[1]]||!ZD[m[2]])continue;return p[1][l].replace('$Z1',ZD[m[1]][LIX[l]]).replace('$Z2',ZD[m[2]][LIX[l]])}
     let o=p[1][l];
-    if(p[2]&&typeof p[2]==='object'){for(const k in p[2]){const sub=p[2][k];if(sub==='AGE'){const g=m[k];let r=AGES[l];const a=g.match(AGEX[l][0]),b=g.match(AGEY[l][0]);if(a)r=g.replace(AGEX[l][0],AGEX[l][1]);else if(b)r=g.replace(AGEY[l][0],AGEY[l][1]);o=o.replace('$'+k,r)}else o=o.replace('$'+k,m[k]?sub[l].replace(/\$(\d)/g,(_,i)=>m[i]):'')}}
+    if(p[2]&&typeof p[2]==='object'){for(const k in p[2]){const sub=p[2][k];if(sub==='AGE'){const g=m[k];let r=(TRM[l]&&TRM[l][g])||AGES[l];const a=g.match(AGEX[l][0]),b=g.match(AGEY[l][0]);if(a)r=g.replace(AGEX[l][0],AGEX[l][1]);else if(b)r=g.replace(AGEY[l][0],AGEY[l][1]);o=o.replace('$'+k,r)}else o=o.replace('$'+k,m[k]?sub[l].replace(/\$(\d)/g,(_,i)=>m[i]):'')}}
     return o.replace(/\$P1/g,()=>m[1]==='1'?'1 person':m[1]+' people').replace(/\$T(\d)/g,(_,i)=>tw(m[i],l)).replace(/\$(\d)/g,(_,i)=>m[i]||'');}
   return t;
 }
@@ -1045,7 +1095,7 @@ function translateDom(root,l){
 const CJKF={zh:'Noto+Sans+SC',ja:'Noto+Sans+JP',ko:'Noto+Sans+KR'};
 function loadFont(l){if(!CJKF[l]||document.getElementById('f-'+l))return;const k=document.createElement('link');k.id='f-'+l;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+CJKF[l]+':wght@400;500;700&display=swap';document.head.appendChild(k)}
 /* câu gợi ý bắt chuyện: tiếng Việt có xưng hô theo tuổi, ngôn ngữ khác dịch sẵn */
-function pron(p){const gap=p.age-ME.age;if(Math.abs(gap)<=2)return{you:'cậu',me:'tớ',why:Math.abs(gap)?'chênh '+Math.abs(gap)+' tuổi':'hai cậu cùng '+ME.age+' tuổi'};
+function pron(p){if(ME.xh==='minh')return{you:'bạn',me:'mình',why:'cậu chọn xưng mình – bạn'};const gap=p.age-ME.age;if(Math.abs(gap)<=2)return{you:'cậu',me:'tớ',why:Math.abs(gap)?'chênh '+Math.abs(gap)+' tuổi':'hai cậu cùng '+ME.age+' tuổi'};
   if(gap>0)return{you:p.g==='m'?'anh':'chị',me:'em',why:p.name.split(' ').pop()+' hơn cậu '+gap+' tuổi'};
   return{you:'em',me:ME.g==='m'?'anh':ME.g==='f'?'chị':'mình',why:'cậu hơn '+p.name.split(' ').pop()+' '+(-gap)+' tuổi'}}
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -1070,7 +1120,7 @@ const VOICE='Chủ nhật này tớ rảnh, cậu muốn đi chụp ở Hồ Tâ
 const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 function msgView(m,i,p,id){
  if(m.del)return `<div class="recall ${m.me?'me':''}">${ic('undo',14)}${m.me?'Cậu đã thu hồi một tin nhắn':'Tin nhắn đã được thu hồi'}</div>`;
- if(m.voice)return `<div class="vbub ${m.me?'me':''}"><div class="vrow"><span class="vplay">${ic('play',16)}</span><span class="wave">${[6,12,18,10,16,22,14,8,18,12,20,9,15,7,13].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>${m.voice}</small></div><button class="vtx" data-act="vtx" data-i="${i}">${m.open?'Ẩn chữ':'Xem chữ'}</button>${m.open?`<p class="vt" data-raw>${esc(m.t)}${trH(m.t)}</p>`:''}</div>`;
+ if(m.voice)return `<div class="vbub ${m.me?'me':''}"><div class="vrow"><span class="vplay">${ic('play',16)}</span><span class="wave">${[6,12,18,10,16,22,14,8,18,12,20,9,15,7,13].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>${m.voice}</small></div><button class="vtx" data-act="vtx" data-i="${i}">${m.open?'Ẩn chữ':'Xem chữ'}</button>${m.open?`<p class="vt" data-raw>${esc(m.t)}${m.mine?'':trH(m.t)}</p>`:''}</div>`;
  if(m.pair){const x=m.pair;return `<div class="card2 pairc"><div class="c2h">${ic('chat',18)}<b>Câu hỏi đôi</b><small>Trả lời xong mới thấy của nhau</small></div><p class="pq">${x.q}</p>
   ${x.mine?`<div class="pans"><div><small>Cậu</small><p data-raw>${esc(x.mine)}</p></div><div><small>${p.name}</small>${x.theirs?`<p data-raw>${esc(x.theirs)}${trH(x.theirs)}</p>`:`<p class="muted">${ic('lock',14)} Đang chờ trả lời</p>`}</div></div>`
   :`<div class="pin"><input id="pairin" placeholder="Câu trả lời của cậu" autocomplete="off"><button class="btn b-pri b-sm" data-act="pairsend" data-i="${i}">Khoá đáp án</button></div>`}</div>`}
@@ -1079,8 +1129,8 @@ function msgView(m,i,p,id){
   ${done?`<div class="pdone">${ic('check',16)}<b>Chốt: ${PLAN.place[x.mp]}, ${PLAN.time[x.mt]}</b></div><div class="psafe"><button class="btn b-soft b-sm" data-act="pshare">${ic('shield',16)}Gửi lịch hẹn cho bạn thân</button><small>Nơi công cộng, tự đi về. Búp sẽ hỏi thăm sau buổi hẹn.</small></div>`:`<small class="muted">Chọn xong, Leaf gợi ý cách hẹn an toàn.</small>`}</div>`}
  if(m.s!=null)return `<div class="bub stk ${m.me?'me':'them'}">${stkMsg(m.s)}</div>`;
  const sel=S.msel===i&&S.cid===id;
- return `<div class="bub ${m.me?'me':'them'} ${m.slow?'letter':''}" data-act="msel" data-i="${i}" role="button" tabindex="0" aria-label="Tuỳ chọn tin nhắn">${m.rep?`<span class="qrep">${esc(m.rep)}</span>`:''}${esc(m.t)}${m.tr&&S.lang!=='vi'&&S.showTr?`<small class="trl" data-raw>${esc(m.tr)}</small>`:trH(m.t)}</div>${m.slow?`<small class="slowt ${m.me?'me':''}">${ic('mail',13)}${m.me?'Đến lúc '+m.slow:'Thư đến lúc '+m.slow}</small>`:''}${m.rx?`<span class="rx ${m.me?'me':''}">${m.rx}</span>`:''}
- ${sel?`<div class="mact ${m.me?'me':''}">${RX.map(e=>`<button data-act="react" data-v="${e}" data-i="${i}" aria-label="Thả cảm xúc ${e}">${e}</button>`).join('')}<button data-act="mreply" data-i="${i}" aria-label="Trả lời">${ic('reply',18)}</button>${m.me&&m.now&&Date.now()-m.now<120000?`<button data-act="recall" data-i="${i}" aria-label="Thu hồi">${ic('undo',18)}</button>`:''}</div>`:''}
+ return `<div class="bub ${m.me?'me':'them'} ${m.slow?'letter':''}" data-act="msel" data-i="${i}" role="button" tabindex="0" aria-label="Tuỳ chọn tin nhắn">${m.rep?`<span class="qrep" data-raw>${esc(m.rep)}</span>`:''}${esc(m.t)}${m.tr&&S.lang!=='vi'&&S.showTr?`<small class="trl" data-raw>${esc(m.tr)}</small>`:trH(m.t)}</div>${m.slow?`<small class="slowt ${m.me?'me':''}">${ic('mail',13)}${m.me?'Đến lúc '+m.slow:'Thư đến lúc '+m.slow}</small>`:''}${m.rx?`<span class="rx ${m.me?'me':''}">${m.rx}</span>`:''}
+ ${sel?`<div class="mact ${m.me?'me':''}">${RX.map(e=>`<button data-act="react" data-v="${e}" data-i="${i}" aria-label="Thả cảm xúc ${e}">${e}</button>`).join('')}<button data-act="mreply" data-i="${i}" aria-label="Trả lời">${ic('reply',18)}</button>${m.me&&m.now&&Date.now()-m.now<120000?`<button data-act="recall" data-i="${i}" aria-label="Thu hồi" class="rcl">${ic('trash',18)}</button>`:''}</div>`:''}
  ${!m.me&&risk(m.t)&&!m.nowarn?`<div class="flagin">${ic('alert',15)}${risk(m.t)==='harass'?'Tin này có lời lẽ khó chịu.':risk(m.t)==='off'?'Người kia rủ sang app khác. Cứ từ từ nhé.':'Tin có nhắc tới tiền. Đừng chuyển khoản cho người mới quen.'}<button data-act="report">Báo cáo</button></div>`:''}`}
 const lineSet=(set,id,lang)=>{const s=set[id]||set.def||set.ma;const arr=s[lang]||s.vi;return lang==='vi'&&byId(id)?arr.map(t=>fillP(t,byId(id))):arr};
 
@@ -1093,6 +1143,12 @@ function render(){
   if(S.sheet==='report')sheet=`<div class="scrim" data-act="close">${reportSheet(S.rep)}</div>`;
   if(S.sheet==='send')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner('send')}</div></div>`;
   if(S.sheet==='harass'||S.sheet==='off')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div>${warnBanner(S.sheet)}</div></div>`;
+  if(S.sheet==='agesheet'){const base=S.picks.filter(id=>!S.blocked.includes(id)).map(byId);sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Khoảng tuổi"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Muốn gặp người trong khoảng tuổi</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><div style="display:grid;gap:8px;margin-top:10px">${[['18–22',18,22],['20–25',20,25],['23–30',23,30],['Tuỳ',0,0]].map(([t,a2,b2])=>{const n=a2?base.filter(p=>p.age>=a2&&p.age<=b2).length:base.length;const on=S.ageR?S.ageR[0]===a2&&S.ageR[1]===b2:a2===0;return `<button class="opt ${on?'on':''}" style="margin:0" data-act="ager2" data-v="${a2}-${b2}"><span class="dot"></span>${t}<small class="muted" style="margin-left:auto;font-weight:600">${n} người hôm nay</small></button>`}).join('')}</div></div></div>`}
+  if(S.sheet==='editp'){sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Sửa hồ sơ"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Sửa hồ sơ</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div>
+  <div class="obf" style="margin-top:10px"><div class="frow"><label for="pn">Tên hiển thị</label><input id="pn" class="agein" style="width:170px" value="${esc(S.pd.name)}" autocomplete="off"></div><div class="frow"><label for="phome">Quê</label><input id="phome" class="agein" style="width:170px" value="${esc(S.pd.home)}" autocomplete="off"></div>
+  <div><p class="sect-t">Muốn luyện ngôn ngữ</p><div class="chips">${(S.lang==='vi'?[]:['Tiếng Việt']).concat(['Tiếng Anh','Tiếng Hàn','Tiếng Nhật','Tiếng Trung']).map(t=>`<button class="chip ${S.pd.learn===t?'on':''}" data-act="learn" data-v="${t}">${t}</button>`).join('')}</div></div>
+  <div><p class="sect-t">Cách xưng hô gợi ý</p><div style="display:grid;gap:8px">${[['auto','Theo tuổi','Cậu – tớ khi ngang tuổi, anh – chị – em khi chênh tuổi'],['minh','Luôn mình – bạn','Lịch sự, hợp với người đã đi làm']].map(([k,t,d])=>`<button class="opt ${S.pd.xh===k?'on':''}" style="margin:0;align-items:flex-start" data-act="xh" data-v="${k}"><span class="dot" style="margin-top:3px"></span><span><b style="display:block">${t}</b><small class="muted" style="font-weight:500;font-size:13px">${d}</small></span></button>`).join('')}</div></div>
+  <button class="btn b-pri full" data-act="savep">Lưu</button></div></div></div>`}
   if(S.sheet==='cmode'){const cur=S.cmode[S.cid]||'norm';sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Chế độ chat"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Chế độ chat</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><p class="muted" style="font-size:14px">Đổi lúc nào cũng được. Cả hai cùng thấy.</p><div style="display:grid;gap:8px;margin-top:10px">${CMODES.map(([k,n,d])=>`<button class="opt ${cur===k?'on':''}" style="margin:0;align-items:flex-start" data-act="setmode" data-v="${k}"><span class="dot" style="margin-top:3px"></span><span><b style="display:block">${n}</b><small class="muted" style="font-weight:500;font-size:13px">${d}</small></span></button>`).join('')}</div></div></div>`}
   if(S.sheet==='themes'){const cur=S.ctheme[S.cid]||'leaf';sheet=`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Chủ đề trò chuyện"><div class="grab"></div><div style="display:flex;align-items:center"><h4 style="flex:1">Chủ đề trò chuyện</h4><button class="ib" data-act="close" aria-label="Đóng">${ic('x',20)}</button></div><p class="muted" style="font-size:14px">Cả hai cùng thấy chủ đề mới.</p><div class="thg">${CTHEMES.map(([k,n,d])=>`<button class="thc ct-${k} ${cur===k?'on':''}" data-act="ctheme" data-v="${k}"><div class="pv"><i></i><i></i></div><b>${n}</b><small>${d}</small></button>`).join('')}</div></div></div>`}
   if(S.sheet==='lang')sheet=`<div class="scrim" data-act="close"><div class="sheet"><div class="grab"></div><h4>Ngôn ngữ</h4><p class="muted" style="font-size:14px;margin-bottom:10px">Bản demo dịch giao diện ứng dụng. Phần giới thiệu và tin nhắn do người dùng tự viết thì giữ nguyên.</p>${langPick(S.lang)}</div></div>`;
@@ -1115,16 +1171,16 @@ let tt;
 function toast(t){S.toast=t;render();clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;render()},2800)}
 function go(s){if(s!==S.scr){S.toast=null;S.tray=false;S.msel=null;if(s!=='chat')S.draft=''}S.scr=s;S.sheet=null;S.stk=false;render()}
 const CTHEMES=[['leaf','Lá non','Mặc định, tươi mát'],['romance','Lãng mạn','Hồng phấn, tim bay nhẹ'],['vintage','Cổ kính','Giấy cũ, chữ có chân'],['mystic','Huyền bí','Đêm tím, trăng sao'],['autumn','Thu Hà Nội','Lá vàng, nắng hanh'],['ocean','Biển xanh','Sóng nhẹ, mát mắt'],['retro','Hoài cổ 8x','Máy chữ, viền đậm']];
-function repTarget(){const id=S.scr==='detail'?S.pid:S.scr==='chat'?S.cid:null;if(!id)return null;return id==='tu'?{id:'tu',name:'Tuấn'}:byId(id)?{id,name:byId(id).name}:null}
+function repTarget(){const id=S.scr==='detail'?S.pid:S.scr==='chat'?S.cid:S.scr==='tin'&&S.dateCheck&&S.dateCheck.st==='bad'?S.dateCheck.cid:null;if(!id)return null;return id==='tu'?{id:'tu',name:'Tuấn'}:byId(id)?{id,name:byId(id).name}:null}
 function doBlock(msg){const t=repTarget();S.sheet=null;if(t){S.blocked.push(t.id);S.picks=S.picks.filter(x=>x!==t.id);S.newm=S.newm.filter(x=>x!==t.id)}
   const back=S.scr==='detail'?'goiy':'tin';S.draft='';go(back);toast(t?msg.replace('{n}',t.name):msg.replace(' {n}',''))}
 function send(text,force){
   const v=text.trim();if(!v)return;
   const rk=force?'':risk(v);
   if(rk){S.pending=v;S.sheet=rk==='money'?'send':rk;render();return}
-  const tr=S.sugTr&&S.sugTr.vi===v?S.sugTr.tr:null;const mode=S.cmode[S.cid]||'norm';const nm={me:1,t:v,now:Date.now()};if(tr)nm.tr=tr;if(S.reply&&S.reply.cid===S.cid){nm.rep=S.reply.t;S.reply=null}if(mode==='slow')nm.slow=hhmm(new Date(Date.now()+18e5));S.chats[S.cid].push(nm);S.sugTr=null;S.tray=false;S.msel=null;S.sheet=null;S.draft='';const mi=document.getElementById('msg');if(mi)mi.value='';render();
+  const tr=S.sugTr&&S.sugTr.vi===v&&S.sugTr.tr?S.sugTr.tr:null;const mode=S.cmode[S.cid]||'norm';const nm={me:1,t:v,now:Date.now()};if(tr)nm.tr=tr;if(S.reply&&S.reply.cid===S.cid){nm.rep=S.reply.t;S.reply=null}if(mode==='slow')nm.slow=hhmm(new Date(Date.now()+18e5));S.chats[S.cid].push(nm);S.sugTr=null;S.tray=false;S.msel=null;S.sheet=null;S.draft='';const mi=document.getElementById('msg');if(mi)mi.value='';render();
   if(S.cid==='ma'){const n=S.chats.ma.filter(x=>x.me&&x.t).length,slow=mode==='slow';S.typing=!slow;setTimeout(()=>{render()},50);
-    setTimeout(()=>{S.typing=false;const r={t:REPLIES[n%REPLIES.length]};if(slow)r.slow=hhmm(new Date(Date.now()+36e5));S.chats.ma.push(r);if(S.scr==='chat')render()},slow?2600:1300)}
+    setTimeout(()=>{S.typing=false;const r={t:REPLIES[n%REPLIES.length]};if(slow)r.slow=hhmm(new Date());S.chats.ma.push(r);if(S.scr==='chat')render()},slow?2600:1300)}
 }
 host.addEventListener('click',e=>{
   const a=e.target.closest('[data-go],[data-act]');
@@ -1137,7 +1193,7 @@ host.addEventListener('click',e=>{
    case 'skip':S.newm=S.newm.filter(x=>x!==id);S.picks=S.picks.filter(x=>x!==id);if(S.scr==='detail')go('goiy');else render();toast('Đã để sau. Người kia không được báo.');break;
    case 'like':S.picks=S.picks.filter(x=>x!==id);if(byId(id).mutual){const x=pron(byId(id));S.mid=id;if(!S.chats[id]||!S.chats[id].some(m=>m.t||m.s!=null))S.chats[id]=[{sys:'Đã ghép đôi. Gợi ý xưng hô: gọi '+byId(id).name.split(' ').pop()+' là '+x.you+', xưng '+x.me}];if(!S.newm.includes(id))S.newm.unshift(id);go('match')}else{if(S.scr==='detail')go('goiy');else render();toast('Đã gửi lời làm quen. Có hồi âm Búp báo nhé.')}break;
    case 'chat':S.cid=id||'ma';go('chat');break;
-   case 'opener':{S.cid=S.mid;const vi=lineSet(OPT,S.mid,'vi')[+v];S.chats[S.mid].push(S.lang==='vi'?{me:1,t:vi}:{me:1,t:vi,tr:lineSet(OPT,S.mid,S.lang)[+v]});go('chat');break}
+   case 'opener':{S.cid=S.mid;if(!S.chats[S.mid])S.chats[S.mid]=[];const vi=lineSet(OPT,S.mid,'vi')[+v];S.draft=vi;S.sugTr={vi,tr:S.lang==='vi'?'':lineSet(OPT,S.mid,S.lang)[+v],op:1};S.scr='chat';S.sheet=null;S.toast=null;render();const i=document.getElementById('msg');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}break}
    case 'flip':S.flip=!S.flip;render();break;
    case 'game':S.pick=null;S.gp=v||(S.scr==='chat'?S.cid:'ma');go('game');break;
    case 'pick':{S.pick=v;const q=GQ[S.gq%GQ.length];if(v===q[5])S.gpts+=5;render();break}
@@ -1153,27 +1209,35 @@ host.addEventListener('click',e=>{
    case 'ctheme':{const n=CTHEMES.find(x=>x[0]===v);if((S.ctheme[S.cid]||'leaf')!==v){S.ctheme[S.cid]=v;S.chats[S.cid].push({sys:'Cậu đã đổi chủ đề thành “'+n[1]+'”'})}S.sheet=null;render();break}
    case 'blockonly':doBlock('Đã chặn {n}.');break;
    case 'quick':{const [k,val]=v.split(':');S.quick[k]=val;render();break}
-   case 'editp':toast('Sửa hồ sơ sẽ có ở bản sau.');break;
+   case 'editp':S.pd={name:ME.name,home:ME.home,learn:ME.learn,xh:ME.xh};S.sheet='editp';render();break;
    case 'fbrate':S.fb.r=+v;render();break;
    case 'fbcat':S.fb.cat=S.fb.cat===v?null:v;render();break;
    case 'fbsend':S.fb.sent=true;render();break;
    case 'fbagain':S.fb={r:null,cat:null,sent:false,shot:true,contact:false};render();break;
    case 'stkt':S.stk=!S.stk;render();break;
    case 'stk':S.chats[S.cid].push({me:1,s:+v});render();break;
-   case 'sug':{const vi=lineSet(SUGT,S.cid,'vi')[+v];S.draft=vi;{const i0=document.getElementById('msg');if(i0)i0.value=vi}S.sugTr=S.lang==='vi'?null:{vi,tr:lineSet(SUGT,S.cid,S.lang)[+v]};render();const i=document.getElementById('msg');if(i)i.focus();break}
+   case 'sug':{const vi=lineSet(SUGT,S.cid,'vi')[+v];S.draft=vi;{const i0=document.getElementById('msg');if(i0)i0.value=vi}S.sugTr=S.lang==='vi'?null:{vi,tr:lineSet(SUGT,S.cid,S.lang)[+v]};render();const i=document.getElementById('msg');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}break}
    case 'trtog':S.showTr=!S.showTr;render();break;
    case 'tray':S.tray=!S.tray;S.stk=false;render();break;
    case 'msel':{const i=+a.dataset.i;S.msel=S.msel===i?null:i;render();break}
    case 'react':{const m=S.chats[S.cid][+a.dataset.i];m.rx=m.rx===v?null:v;S.msel=null;render();break}
-   case 'mreply':{const m=S.chats[S.cid][+a.dataset.i];S.reply={cid:S.cid,t:m.t.length>60?m.t.slice(0,60)+'…':m.t};S.msel=null;render();const i=document.getElementById('msg');if(i)i.focus();break}
+   case 'mreply':{const m=S.chats[S.cid][+a.dataset.i];S.reply={cid:S.cid,t:m.t.length>60?m.t.slice(0,60)+'…':m.t};S.msel=null;render();const i=document.getElementById('msg');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}break}
    case 'unreply':S.reply=null;render();break;
-   case 'recall':{const m=S.chats[S.cid][+a.dataset.i];m.del=true;S.msel=null;toast('Đã thu hồi. Leaf vẫn giữ bản sao 30 ngày nếu có báo cáo.');break}
-   case 'voice':S.tray=false;S.chats[S.cid].push({me:1,voice:'0:06',t:VOICE});render();break;
+   case 'recall':{const m=S.chats[S.cid][+a.dataset.i];const q=m.t.length>60?m.t.slice(0,60)+'…':m.t;S.chats[S.cid].forEach(x=>{if(x.rep===q)x.rep='Tin nhắn đã được thu hồi'});m.del=true;S.msel=null;toast('Đã thu hồi. Leaf vẫn giữ bản sao 30 ngày nếu có báo cáo.');break}
+   case 'voice':S.tray=false;S.rec={t0:Date.now()};render();break;
+   case 'recx':S.rec=null;render();break;
+   case 'recok':{const sec=Math.max(1,Math.min(60,Math.round((Date.now()-S.rec.t0)/1000)));S.rec=null;const t=S.lang==='vi'?VOICE:UTR[VOICE][LIX[S.lang]];S.chats[S.cid].push({me:1,voice:'0:'+String(sec).padStart(2,'0'),t,mine:1});render();break}
    case 'vtx':{const m=S.chats[S.cid][+a.dataset.i];m.open=!m.open;render();break}
    case 'pair':S.tray=false;S.chats[S.cid].push({pair:{q:PAIRQ[0]}});render();break;
    case 'pairsend':{const inp=document.getElementById('pairin');const t=inp&&inp.value.trim();if(!t){toast('Viết câu trả lời trước đã');break}const cid=S.cid,m=S.chats[cid][+a.dataset.i];m.pair.mine=t;render();setTimeout(()=>{m.pair.theirs=PAIRQ[1];if(S.scr==='chat')render()},1500);break}
    case 'plan':S.tray=false;S.chats[S.cid].push({me:1,plan:{}});render();{const cid=S.cid,m=S.chats[cid][S.chats[cid].length-1];setTimeout(()=>{m.plan.tp=0;m.plan.tt=1;if(S.scr==='chat')render()},1200)}break;
-   case 'pvote':{const m=S.chats[S.cid][+a.dataset.i];m.plan[a.dataset.k==='p'?'mp':'mt']=+v;render();break}
+   case 'pvote':{const m=S.chats[S.cid][+a.dataset.i];m.plan[a.dataset.k==='p'?'mp':'mt']=+v;const x=m.plan;if(x.mp!=null&&x.mt!=null&&x.tp===x.mp&&x.tt===x.mt){const d={cid:S.cid,place:PLAN.place[x.mp],st:null,due:Date.now()+6000};S.dateCheck=d;setTimeout(()=>{if(S.dateCheck===d&&S.scr==='tin')render()},6100)}else if(S.dateCheck&&S.dateCheck.cid===S.cid&&!S.dateCheck.st)S.dateCheck=null;render();break}
+   case 'dck':{const d=S.dateCheck;if(!d)break;if(v==='bad'){S.cid=d.cid;d.st='bad';S.rep=null;S.sheet='report';render()}else{d.st=v;toast(v==='good'?'Vui quá! Búp sẽ gợi ý thêm người giống vậy.':'Cảm ơn cậu đã kể. Búp ghi nhận rồi.')}break}
+   case 'agesheet':S.sheet='agesheet';render();break;
+   case 'ager2':{const [a2,b2]=v.split('-').map(Number);S.ageR=a2?[a2,b2]:null;S.sheet=null;render();break}
+   case 'xh':S.pd.xh=v;render();break;
+   case 'learn':S.pd.learn=S.pd.learn===v?'':v;render();break;
+   case 'savep':{const n=document.getElementById('pn'),h=document.getElementById('phome');if(n&&n.value.trim())S.pd.name=n.value.trim();if(h&&h.value.trim())S.pd.home=h.value.trim();Object.assign(ME,S.pd);S.sheet=null;render();toast('Đã lưu hồ sơ');break}
    case 'pshare':toast('Đã tạo link lịch hẹn. Gửi cho bạn thân qua app cậu muốn.');break;
    case 'cmode':S.tray=false;S.stk=false;S.sheet='cmode';render();break;
    case 'setmode':{const cur=S.cmode[S.cid]||'norm';if(cur!==v){S.cmode[S.cid]=v;S.chats[S.cid].push({sys:'Đã bật chế độ “'+CMODES.find(x=>x[0]===v)[1]+'”. Cả hai cùng thấy.'})}S.sheet=null;render();break}
@@ -1194,9 +1258,9 @@ host.addEventListener('click',e=>{
    case 'sw':if(v==='dark'){S.theme=S.theme==='dk'?'lt':'dk'}else if(v==='fbshot'||v==='fbcontact'){const k=v==='fbshot'?'shot':'contact';S.fb[k]=!S.fb[k]}else S.set[v]=!S.set[v];render();break;
   }
 });
-host.addEventListener('input',e=>{if(e.target.id==='msg')S.draft=e.target.value;if(e.target.id==='age'){const n=parseInt(e.target.value,10);const ok=n>=18&&n<=60;e.target.setAttribute('aria-invalid',!ok);if(ok)ME.age=n}if(e.target.id==='nm'&&e.target.value.trim())ME.name=e.target.value.trim()});
+host.addEventListener('input',e=>{if(S.pd&&e.target.id==='pn')S.pd.name=e.target.value;if(S.pd&&e.target.id==='phome')S.pd.home=e.target.value;if(e.target.id==='msg')S.draft=e.target.value;if(e.target.id==='age'){const n=parseInt(e.target.value,10);const ok=n>=18&&n<=60;e.target.setAttribute('aria-invalid',!ok);if(ok)ME.age=n}if(e.target.id==='nm'&&e.target.value.trim())ME.name=e.target.value.trim()});
 host.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&e.target.id==='msg'){e.preventDefault();send(e.target.value)}
+  if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='msg'){e.preventDefault();send(e.target.value)}
   if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}
   if(e.key==='Enter'&&e.target.dataset.act==='open'){e.target.click()}
 });
