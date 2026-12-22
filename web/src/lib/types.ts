@@ -17,7 +17,7 @@ export type Card = {
 export type Profile = Card & {
   birth: string; seek: Gender[]; age_min: number; age_max: number; xh: 'auto' | 'minh'; hide_school: boolean; paused: boolean; hidden: boolean;
 };
-export type Me = { id: string; admin: boolean; banned: boolean; replies: number; profile: Profile | null };
+export type Me = { id: string; admin: boolean; banned: boolean; replies: number; review: number; photo_status: Record<string, 'pending' | 'rejected'>; profile: Profile | null };
 export type Msg = {
   id: number; kind: 'text' | 'sticker' | 'sys'; body: string | null; sticker: number | null; mine: boolean | null; flag: '' | 'money' | 'harass' | 'off';
   reaction: string | null; recalled: boolean; at: string; reply: string | null;
@@ -36,6 +36,10 @@ export type Feedback = {
   id: number; category: (typeof CATEGORIES)[number]; rating: number | null; body: string; status: FeedbackStatus; reply: string; at: string;
 };
 export type AdminFeedback = Feedback & { screen: string; lang: Lang; can_reply: boolean };
+export type AdminPhoto = {
+  path: string; version: string; name: string; at: string; rejected: number;
+  scores: Record<'drawing' | 'hentai' | 'neutral' | 'porn' | 'sexy', number> | null;
+};
 export type AdminReport = {
   id: number; reported: string; name: string; reason: (typeof REASONS)[number]; note: string; status: 'new' | 'dismissed' | 'banned'; at: string; total: number;
   card: Card | null; evidence: { at: string; from: 'reporter' | 'reported'; body: string; recalled: boolean }[];

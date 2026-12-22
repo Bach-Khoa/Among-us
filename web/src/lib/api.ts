@@ -58,6 +58,12 @@ export async function uploadPhoto(uid: string, file: File): Promise<string> {
   return path;
 }
 
+/** Nhờ máy chủ Leaf chấm ảnh. Không chấm được thì ảnh nằm chờ quản trị viên, nên lỗi ở đây không chặn việc lưu ảnh. */
+export async function checkPhoto(path: string): Promise<void> {
+  const { error } = await sb().functions.invoke('photo-check', { body: { path } });
+  if (error) report('storage', error.name, 'photo-check');
+}
+
 export async function removePhotos(paths: string[]) {
   if (!paths.length) return;
   const { error } = await sb().storage.from('photos').remove(paths);
