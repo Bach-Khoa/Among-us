@@ -285,6 +285,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pslot{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--surf2)}
 .pslot .ib{position:absolute;top:4px;right:4px;background:var(--surf)}
+.pstate{position:absolute;left:4px;right:4px;bottom:4px;padding:3px 6px;border-radius:12px;background:var(--surf);color:var(--ink);font-size:12px;font-weight:700;text-align:center}
+.veil{position:absolute;inset:0;width:100%;border:0;padding:8px;background:var(--surf2);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .pslot label{display:grid;place-items:center;align-content:center;gap:4px;height:100%;font-size:13px;font-weight:700;color:var(--pri);cursor:pointer;border:1.5px dashed var(--pri);border-radius:16px;text-align:center}
 .pslot input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .scrim{position:fixed}.sheet{max-width:560px;margin:0 auto}

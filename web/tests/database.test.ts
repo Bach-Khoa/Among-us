@@ -167,6 +167,10 @@ describe('trò chuyện', () => {
   });
 });
 
+const upload = (u: string, f: string) => asUser(db, u, `insert into storage.objects (bucket_id, name) values ('photos', $1)`, [f]);
+const score = async (f: string, ok: boolean) => (await db.query('select public.photo_score($1, $2, $3) r', [f, ok, { porn: ok ? 0 : 0.9 }])).rows[0].r;
+const scan = async (u: string, f: string, ok: boolean) => { expect(await rpc(db, u, 'photo_begin', { path: f })).toBe(true); return score(f, ok); };
+
 describe('ảnh', () => {
   it('chỉ mở cho người có thể gặp hoặc đã ghép đôi', async () => {
     const [x, y] = await pair(); const f = `${x}/a1.jpg`;
@@ -174,10 +178,56 @@ describe('ảnh', () => {
     await asUser(db, x, `insert into storage.objects (bucket_id, name) values ('photos', $1)`, [f]);
     expect(await see(y)).toBe(0);
     await rpc(db, x, 'save_profile', { p: { photos: [f] } });
+    expect(await see(y)).toBe(0); // chưa chấm
+    await scan(x, f, true);
     expect(await see(y)).toBe(1);
     await rpc(db, x, 'block_user', { target: y });
     expect(await see(y)).toBe(0);
     await expect(asUser(db, y, `insert into storage.objects (bucket_id, name) values ('photos', $1)`, [`${x}/b.jpg`])).rejects.toThrow(/row-level security/);
+  });
+  it('ảnh bị nghi chỉ hiện sau khi quản trị viên duyệt', async () => {
+    const [x, y] = await pair(), ad = await addUser(db), f = `${x}/a2.jpg`;
+    await db.query('insert into app.admins values ($1)', [ad]);
+    await upload(x, f);
+    await rpc(db, x, 'save_profile', { p: { photos: [f] } });
+    expect(await scan(x, f, false)).toBe('pending');
+    expect((await rpc(db, y, 'get_card', { target: x })).photos).toEqual([]);
+    expect(await rpc(db, x, 'me')).toMatchObject({ photo_status: { [f]: 'pending' }, review: 0, profile: { photos: [f] } });
+    expect((await rpc(db, ad, 'me')).review).toBeGreaterThan(0);
+    const q = (await rpc(db, ad, 'admin_photos')).find((p: { path: string }) => p.path === f);
+    expect(q).toMatchObject({ rejected: 0, scores: { porn: 0.9 } });
+    await rpc(db, ad, 'admin_photo', { path: f, version: q.version, act: 'ok' });
+    expect((await rpc(db, y, 'get_card', { target: x })).photos).toEqual([f]);
+    await rpc(db, ad, 'admin_photo', { path: f, version: q.version, act: 'ban' });
+    expect((await rpc(db, x, 'me')).banned).toBe(true);
+  });
+  it('không lách được: bỏ qua bước chấm, tự chấm, đổi tệp sau khi duyệt', async () => {
+    const [x, y] = await pair(), f = `${x}/a3.jpg`;
+    const shown = async () => (await rpc(db, y, 'get_card', { target: x })).photos;
+    await upload(x, f);
+    await rpc(db, x, 'save_profile', { p: { photos: [f] } });
+    expect(await shown()).toEqual([]);
+    await expect(rpc(db, x, 'photo_score', { path: f, ok: true, scores: {} })).rejects.toThrow(/permission denied/);
+    await expect(rpc(db, x, 'admin_photo', { path: f, version: '', act: 'ok' })).rejects.toThrow('not_admin');
+    await expect(rpc(db, y, 'photo_begin', { path: f })).rejects.toThrow('not_found');
+    expect(await scan(x, f, true)).toBe('ok');
+    expect(await rpc(db, x, 'photo_begin', { path: f })).toBe(false);
+    expect(await shown()).toEqual([f]);
+    await asUser(db, x, `delete from storage.objects where name = $1`, [f]);
+    await upload(x, f);
+    expect(await shown()).toEqual([]);
+    // Đổi tệp trong lúc đang chấm: kết quả của tệp cũ không dùng cho tệp mới
+    expect(await rpc(db, x, 'photo_begin', { path: f })).toBe(true);
+    await asUser(db, x, `delete from storage.objects where name = $1`, [f]);
+    await upload(x, f);
+    expect(await score(f, true)).toBe('pending');
+    expect(await shown()).toEqual([]);
+  });
+  it('giới hạn 30 lượt chấm mỗi ngày', async () => {
+    const x = await addUser(db), f = `${x}/z.jpg`;
+    await upload(x, f);
+    for (let i = 0; i < 30; i++) await rpc(db, x, 'photo_begin', { path: f });
+    await expect(rpc(db, x, 'photo_begin', { path: f })).rejects.toThrow('limit_photo');
   });
 });
 

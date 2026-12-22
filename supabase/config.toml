@@ -2,3 +2,6 @@ project_id = "leaf"
 
 [functions.bup]
 verify_jwt = true
+
+[functions.photo-check]
+verify_jwt = true

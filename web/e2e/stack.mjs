@@ -6,6 +6,7 @@ import { extname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { answer } from '../../supabase/functions/bup/core.ts';
+import { check } from '../../supabase/functions/photo-check/core.ts';
 
 const root = new URL('../..', import.meta.url).pathname;
 const admin = process.env.TEST_PG ?? 'postgres://postgres@localhost:5544/postgres';
@@ -35,6 +36,8 @@ export async function start({ api = 54999, web = 4300 } = {}) {
       return r;
     } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
   };
+  // Điểm giả lập cho bộ chấm ảnh; test đổi để thử ảnh bị nghi. null là bộ chấm hỏng.
+  const SAFE = { drawing: 0, hentai: 0, neutral: 1, porn: 0, sexy: 0 }, photo = { scores: SAFE };
   const uidOf = (q) => { try { return JSON.parse(Buffer.from((q.headers.authorization ?? '').split('.')[1], 'base64url')).sub ?? null; } catch { return null; } };
 
   const gateway = createServer(async (q, s) => {
@@ -59,6 +62,14 @@ export async function start({ api = 54999, web = 4300 } = {}) {
         // Chạy đúng phần lõi thật, chỉ thay câu trả lời của AI.
         const call = async (fn, a) => { const k = Object.keys(a); return (await as(uid, `select public.${fn}(${k.map((x, i) => `${x} => $${i + 1}`)}) r`, Object.values(a))).rows[0].r; };
         return json(200, await answer(JSON.parse(await body(q)), { rpc: call, ask: async () => JSON.stringify({ advice: 'Hỏi một câu dễ trả lời về sở thích chung nhé.', lines: ['Cậu mới chụp cuộn film nào chưa?', 'Cuối tuần cậu hay đi đâu?'] }) }));
+      }
+      if (p === '/functions/v1/photo-check') {
+        const { path } = JSON.parse(await body(q));
+        return json(200, await check(path, {
+          begin: async (x) => (await as(uid, 'select public.photo_begin($1) r', [x])).rows[0].r,
+          save: async (x, ok, scores) => (await db.query('select public.photo_score($1, $2, $3) r', [x, ok, JSON.stringify(scores)])).rows[0].r,
+          classify: async () => { if (!photo.scores) throw new Error('hỏng'); return photo.scores; },
+        }));
       }
       const o = p.replace('/storage/v1/object/', '');
       if (p.startsWith('/storage/v1/object/sign/photos')) {
@@ -95,5 +106,5 @@ export async function start({ api = 54999, web = 4300 } = {}) {
     if (!existsSync(f)) { s.writeHead(404); return s.end(); }
     s.writeHead(200, { 'content-type': types[extname(f)] ?? 'application/octet-stream' }); s.end(readFileSync(f));
   }).listen(web);
-  return { db, url: `http://localhost:${web}/`, stop: async () => { gateway.closeAllConnections(); site.closeAllConnections(); gateway.close(); site.close(); await db.end(); } };
+  return { db, photo, url: `http://localhost:${web}/`, stop: async () => { gateway.closeAllConnections(); site.closeAllConnections(); gateway.close(); site.close(); await db.end(); } };
 }

@@ -90,17 +90,17 @@ async function backup(out, dir) {
   for (const t of ['auth.users', 'auth.identities', 'app.profiles', 'app.messages']) if (!(t in rows)) fail(`Bản sao thiếu bảng ${t}`);
   if (!rows['auth.users']) fail('Không có người dùng nào trong bản sao');
 
-  const list = JSON.parse(psql(url, `select coalesce(json_agg(json_build_object('name', name, 'type', metadata->>'mimetype') order by name), '[]') from storage.objects where bucket_id = 'photos'`));
+  const list = JSON.parse(psql(url, `select coalesce(json_agg(json_build_object('name', name, 'type', metadata->>'mimetype', 'version', version) order by name), '[]') from storage.objects where bucket_id = 'photos'`));
   mkdirSync(join(dir, 'photos'));
   const photos = [];
-  for (const { name, type } of list) {
+  for (const { name, type, version } of list) {
     const r = await storage(`object/photos/${seg(name)}`).catch((e) => e);
     if (r instanceof Error) { // người dùng vừa xoá ảnh thì bỏ qua, còn lại là lỗi thật
       if (psql(url, `select count(*) from storage.objects where bucket_id = 'photos' and name = '${name.replaceAll("'", "''")}'`) === '0') continue;
       throw r;
     }
     writeFileSync(join(dir, 'photos', String(photos.length)), Buffer.from(await r.arrayBuffer()));
-    photos.push({ name, type: type ?? r.headers.get('content-type') ?? 'image/jpeg' });
+    photos.push({ name, type: type ?? r.headers.get('content-type') ?? 'image/jpeg', version });
   }
   writeFileSync(join(dir, 'info.json'), JSON.stringify({ at: new Date().toISOString(), rows, photos }));
   await lock(dir, out);
@@ -117,7 +117,9 @@ function load(url, dir, info) {
   if (psql(url, 'select (select count(*) from auth.users) + (select count(*) from app.profiles)') !== '0') fail('Nơi khôi phục đã có người dùng. Hãy dùng một Supabase mới để không ghi đè dữ liệu.');
   // Dòng cài đặt có sẵn từ migration sẽ được thay bằng dòng trong bản sao.
   const file = join(dir, 'load.sql');
-  writeFileSync(file, 'delete from app.bup_settings;\n' + readFileSync(join(dir, 'data.sql'), 'utf8'), { mode: 0o600 });
+  // Tạm tắt việc tự thêm dòng chờ duyệt ảnh để không trùng với dòng trong bản sao; bản sao cũ chưa có bảng này thì thêm sau.
+  writeFileSync(file, 'delete from app.bup_settings;\nalter table app.profiles disable trigger track_photos;\n' + readFileSync(join(dir, 'data.sql'), 'utf8')
+    + '\nalter table app.profiles enable trigger track_photos;\ninsert into app.photos (path, owner) select f, p.id from app.profiles p, unnest(p.photos) f on conflict do nothing;\n', { mode: 0o600 });
   const input = openSync(file, 'r');
   pg('psql', ['-Xq', '-v', 'ON_ERROR_STOP=1', '--single-transaction', '-f', '-'], { url, stdin: input, stdout: 'ignore' });
   closeSync(input);
@@ -133,6 +135,9 @@ async function restore(file, dir) {
   load(need('LEAF_DB_URL'), dir, info);
   for (const [i, { name, type }] of info.photos.entries())
     await storage(`object/photos/${seg(name)}`, { method: 'POST', headers: { 'content-type': type, 'x-upsert': 'true' }, body: readFileSync(join(dir, 'photos', String(i))) });
+  // Tải lại thì tệp có phiên bản mới. Chỉ giữ kết quả duyệt của đúng phiên bản đã sao lưu, còn lại chờ duyệt lại.
+  const old = JSON.stringify(info.photos.filter((p) => p.version).map(({ name, version }) => ({ name, version }))).replaceAll("'", "''");
+  psql(need('LEAF_DB_URL'), `update app.photos a set version = app.photo_version(a.path) from json_to_recordset('${old}') x(name text, version text) where a.path = x.name and a.version = x.version and app.photo_version(a.path) is not null`);
   console.log(`Đã khôi phục bản sao lúc ${info.at}: ${info.rows['auth.users']} tài khoản, ${info.rows['app.messages']} tin nhắn, ${info.photos.length} ảnh.`);
 }
 

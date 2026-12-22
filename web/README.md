@@ -21,6 +21,8 @@ npm run e2e        # cần thêm Playwright; hai người dùng giả đi hết 
 
 5. Búp AI (tuỳ chọn, mặc định tắt): đưa `supabase/functions/bup/` lên (`supabase functions deploy bup`), đặt secret `GEMINI_API_KEY` trong Edge Functions > Secrets, rồi bật ở Hồ sơ > Trang quản trị. Khoá không bao giờ nằm trong web hay repo.
 
+6. Lọc ảnh: đưa `supabase/functions/photo-check/` lên (`supabase functions deploy photo-check`). Không cần khoá nào. Phải chạy migration 6 trước khi đưa web lên. Chưa đưa function lên thì mọi ảnh mới nằm chờ duyệt.
+
 Thêm quản trị viên (người đó phải đăng nhập web một lần trước):
 
 ```sql
@@ -34,5 +36,6 @@ insert into app.admins select id from auth.users where email = 'email-cua-ban';
 - `messages/*.json`: 5 ngôn ngữ, phải cùng khoá (có test).
 - `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
 - Búp AI: `supabase/functions/bup/core.ts` (lời dặn AI), `bup_start` trong `supabase/migrations/20261222000004_bup.sql` (dữ liệu nào được gửi đi, 10 lượt/người và 300 lượt/web mỗi ngày). Gửi thêm loại dữ liệu nào thì phải sửa `ai_c`, `pol8` và xin đồng ý lại.
+- Lọc ảnh: `photo-check` chấm ảnh trên máy chủ Supabase bằng mô hình NSFWJS (MIT, tệp `public/photo-model.bin`), không gửi ảnh đi đâu. Người khác chỉ thấy ảnh có trạng thái `ok` trong `app.photos`; bỏ qua bước chấm, lỗi hay thay tệp đều thành chờ duyệt ở Trang quản trị. Ngưỡng ở `core.ts`. Mô hình có thể sót hoặc giữ nhầm, nên vẫn cần nút báo cáo.
 - Đổi nội dung chính sách dữ liệu thì đổi `POLICY_VERSION` trong `src/screens/Start.tsx`.
 - `NEXT_PUBLIC_AUTH_METHODS=google,phone` bật đăng nhập SMS, sau khi cấu hình nhà cung cấp SMS trong Supabase.

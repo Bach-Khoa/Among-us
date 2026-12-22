@@ -48,9 +48,14 @@ try {
   const jpg = await lan.evaluate(() => { const c = document.createElement('canvas'); c.width = 900; c.height = 1200; const x = c.getContext('2d'); x.fillStyle = '#7CC48E'; x.fillRect(0, 0, 900, 1200); return c.toDataURL('image/jpeg').split(',')[1]; });
   await lan.locator('input[type=file]').setInputFiles({ name: 'a.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpg, 'base64') });
   await lan.locator('.pslot img').waitFor();
+  assert.equal(await lan.getByText('Đang chờ duyệt').count(), 0, 'ảnh an toàn thì hiện ngay');
+  // Ảnh thứ hai giả lập bị nghi: chủ ảnh thấy nhãn, người khác không thấy
+  s.photo.scores = { drawing: 0, hentai: 0, neutral: 0.1, porn: 0.8, sexy: 0.1 };
+  await lan.locator('input[type=file]').setInputFiles({ name: 'b.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpg, 'base64') });
+  await lan.getByText('Đang chờ duyệt').waitFor();
   await lan.locator('textarea').first().fill('Zalo mình 0912345678');
   await btn(lan, 'Lưu').click();
-  await lan.getByRole('alert').waitFor();
+  await lan.locator('.err').waitFor();
   await lan.locator('textarea').first().fill('Đạp xe quanh Hồ Tây');
   await snap(lan, '03-edit');
   await btn(lan, 'Lưu').click();
@@ -62,6 +67,7 @@ try {
   await snap(huy, '04-suggest-desktop');
   await huy.locator('.pcard .ph').click();
   await huy.getByText('Chỉ để vui thôi nhé').waitFor();
+  assert.equal(await huy.locator('.thumbs').count(), 0, 'ảnh chờ duyệt không hiện cho người khác');
   await snap(huy, '05-detail-desktop');
   await btn(huy, 'Muốn làm quen').click();
   await huy.getByText('Đã gửi lời làm quen').waitFor();
@@ -159,6 +165,21 @@ try {
   await lan.reload();
   await lan.getByText('Tuần sau có nhé!').waitFor();
   await snap(lan, '15-reply');
+
+  // Quản trị viên xem ảnh bị nghi rồi từ chối
+  await btn(boss, 'Ảnh chờ (1)').click();
+  await boss.getByText('khoả thân 80%').waitFor();
+  assert(await btn(boss, 'Cho hiện').isDisabled(), 'phải xem ảnh rồi mới cho hiện');
+  await snap(boss, '18-admin-photo');
+  await btn(boss, 'Có thể nhạy cảm. Bấm để xem').click();
+  await boss.locator('.pslot img').waitFor();
+  await btn(boss, 'Từ chối ảnh').click();
+  await boss.getByText('Không có ảnh nào chờ duyệt.').waitFor();
+  await lan.goto(s.url + '#/edit');
+  await lan.reload();
+  await lan.getByText('Không được duyệt', { exact: true }).waitFor();
+  await snap(lan, '19-photo-rejected');
+  await lan.goto(s.url + '#/hoso');
 
   // Báo cáo và chặn, khoá tài khoản
   await btn(lan, 'Tin nhắn', false).click();

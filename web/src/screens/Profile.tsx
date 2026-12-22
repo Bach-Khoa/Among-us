@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { deleteAccount, removePhotos, rpc, sb, uploadPhoto } from '@/lib/api';
+import { deleteAccount, checkPhoto, removePhotos, rpc, sb, uploadPhoto } from '@/lib/api';
 import { LANGS, go, useApp, useErrorText, usePrefs, useProfile, useT } from '@/lib/app';
 import { PURPOSES, SCHOOLS, STYLES, TAGS, type Profile } from '@/lib/types';
 import { Bup } from '@/components/Bup';
@@ -15,7 +15,7 @@ export function ProfileScreen() {
   return <><Header title={t('tab_hoso')}><button className="ib" onClick={() => go('edit')} aria-label={t('edit')}><Icon n="edit" /></button></Header>
     <div className="pad"><div className="card" style={{ padding: 16, display: 'flex', gap: 14, alignItems: 'center' }}><Avatar c={me} s={76} /><div style={{ flex: 1 }}><b style={{ fontSize: 19 }}>{me.name}, {me.age}</b><p className="muted" style={{ fontSize: 14 }}>{where(me)}</p>
       <button className="btn b-soft b-sm" style={{ marginTop: 8 }} onClick={() => go('edit')}>{t('edit')}</button></div></div>
-      {acc.admin && <div className="grp"><Row icon="star" title="Trang quản trị" sub="Đọc góp ý và xử lý báo cáo" onClick={() => go('admin')} /></div>}
+      {acc.admin && <div className="grp"><Row icon="star" title="Trang quản trị" sub="Đọc góp ý, xử lý báo cáo, duyệt ảnh" onClick={() => go('admin')} right={acc.review ? <span className="badge bd-warn" style={{ paddingLeft: 10 }}>{acc.review} ảnh chờ</span> : undefined} /></div>}
       <p className="grp-t">{t('fb_about')}</p><div className="grp"><Row icon="edit" color="var(--pri)" title={t('fb')} sub={t('fb_d')} onClick={() => go('feedback')} right={acc.replies ? <span className="badge bd-plum" style={{ paddingLeft: 10 }}>{t('fb_reply')}</span> : undefined} /></div>
       <p className="grp-t">{t('privacy')}</p><div className="grp">
         <Row icon="cap" title={t(me.role === 'work' ? 'v_work' : 'v_school')} sub={t('v_school_d')} right={<Switch on={me.hide_school} set={(v) => save({ hide_school: v })} label={t('v_school')} />} />
@@ -34,6 +34,7 @@ export function ProfileScreen() {
 
 export function EditProfile() {
   const t = useT(), me = useProfile(), { me: acc, refresh, toast, fail } = useApp(), text = useErrorText();
+  const states = acc.photo_status ?? {}, [scan, setScan] = useState(false);
   const [f, setF] = useState<Profile>(me), [agree, setAgree] = useState(me.seek.length < 3), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const set = (p: Partial<Profile>) => setF((o) => ({ ...o, ...p }));
   const toggle = <V,>(a: V[], v: V, max = 99) => (a.includes(v) ? a.filter((x) => x !== v) : a.length < max ? [...a, v] : a);
@@ -46,6 +47,10 @@ export function EditProfile() {
     await removePhotos(gone);
   };
   const photoJob = async (job: () => Promise<void>) => { setBusy(true); try { await job(); } catch (e) { fail(e); } setBusy(false); };
+  const addPhoto = (file: File) => photoJob(async () => {
+    setScan(true);
+    try { const path = await uploadPhoto(acc.id, file); await checkPhoto(path); await photos([...f.photos, path]); } finally { setScan(false); }
+  });
   const prompt = (q: 'q1' | 'q2', a: 'a1' | 'a2') => <div className="stack" style={{ gap: 6 }}><select className="sel" aria-label={t('prompts')} value={f[q]} onChange={(e) => set({ [q]: Number(e.target.value) })}>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <option key={i} value={i}>{t('q' + i)}</option>)}</select>
     <textarea className="rtext" style={{ minHeight: 64 }} maxLength={200} value={f[a]} onChange={(e) => set({ [a]: e.target.value })} placeholder={t('answer_ph')} aria-label={t('q' + f[q])} /></div>;
   const ages = Array.from({ length: 43 }, (_, i) => i + 18);
@@ -54,9 +59,9 @@ export function EditProfile() {
     const { photos: _p, birth: _b, age: _a, zodiac: _z, id: _i, ...rest } = f;
     try { await rpc('save_profile', { p: { ...rest, consent_sensitive: agree } }); await refresh(); toast(t('saved')); go('hoso'); } catch (x) { setErr(text(x)); setBusy(false); }
   }}>
-    <div><p className="lab">{t('photos')}</p><div className="pgrid">{[0, 1, 2].map((i) => <div className="pslot" key={i}>{f.photos[i] ? <><Photo path={f.photos[i]} fallback={null} />
+    <div><p className="lab">{t('photos')}</p><div className="pgrid">{[0, 1, 2].map((i) => <div className="pslot" key={i}>{f.photos[i] ? <><Photo path={f.photos[i]} fallback={null} />{states[f.photos[i]] && <span className="pstate">{t('photo_' + states[f.photos[i]])}</span>}
       <button type="button" className="ib" disabled={busy} aria-label={t('remove')} onClick={() => photoJob(() => photos(f.photos.filter((_, k) => k !== i), [f.photos[i]]))}><Icon n="x" s={18} /></button></>
-      : i === f.photos.length ? <label><Icon n="plus" />{t('add_photo')}<input type="file" accept="image/*" disabled={busy} onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void photoJob(async () => photos([...f.photos, await uploadPhoto(acc.id, file)])); }} /></label> : null}</div>)}</div><p className="hint">{t('photo_note')}</p></div>
+      : i === f.photos.length ? <label><Icon n="plus" />{t(scan ? 'photo_scan' : 'add_photo')}<input type="file" accept="image/*" disabled={busy} onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void addPhoto(file); }} /></label> : null}</div>)}</div><p className="hint" role="status">{Object.keys(states).length > 0 && <>{t('photo_wait')} </>}{t('photo_note')}</p></div>
     <div><label className="lab" htmlFor="en">{t('name')}</label><input id="en" className="input" required maxLength={40} value={f.name} onChange={(e) => set({ name: e.target.value })} /></div>
     <div><p className="lab">{t('gender')}</p><Chips label={t('gender')} list={[['f', t('g_f')], ['m', t('g_m')], ['x', t('g_x')]]} on={(v) => v === f.gender} pick={(gender) => set({ gender })} /></div>
     <div><p className="lab">{t('you_are')}</p><Chips label={t('you_are')} list={[['stu', t('stu')], ['work', t('work')]]} on={(v) => v === f.role} pick={(role) => set({ role })} /></div>
