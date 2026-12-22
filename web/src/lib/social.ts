@@ -56,6 +56,18 @@ const ANY: Lines[] = [
   { vi: 'Dạo này có gì làm {you} vui không?', en: 'What’s been making you happy lately?', zh: '最近有什么开心的事吗？', ja: '最近うれしかったことは？', ko: '요즘 기분 좋은 일 있었어요?' },
 ];
 
+/** Hỏi tiếp từ điều người kia tự viết trong hồ sơ. */
+const BY_WORDS: Lines = {
+  vi: '{You} viết “{a}”, kể thêm cho {me} nghe với!', en: 'You wrote “{a}”. Tell me more!', zh: '你写了“{a}”，多跟我说说吧！', ja: '「{a}」って書いてたね。もっと聞かせて！', ko: '“{a}”라고 쓰셨네요. 더 얘기해 줘요!',
+};
+/** Cắt gọn ở ranh giới từ để câu trích vừa ô nhắn. */
+const quote = (s: string, max = 60) => {
+  const all = s.replace(/\s+/g, ' ').trim(), c = [...all];
+  if (c.length <= max) return all.replace(/[.,;…]+$/, '');
+  const cut = c.slice(0, max).join(''), sp = cut.lastIndexOf(' ');
+  return (sp > max / 2 ? cut.slice(0, sp) : cut).replace(/[\s.,;…]+$/, '') + '…';
+};
+
 const STUCK: Lines[] = [
   ...ANY,
   { vi: 'Mình chơi “Chọn một trong hai” đi, xem {you} với {me} giống nhau mấy câu?', en: 'Let’s play “This or that” and see how many we match on?', zh: '我们玩“二选一”吧，看看有几题一样？', ja: '「どっち派？」で何問一致するかやってみない？', ko: '‘둘 중 하나’ 해볼래요? 몇 개나 같은지 봐요.' },
@@ -75,10 +87,13 @@ export function bupLines(topic: BupTopic, me: Pick<Card, 'age' | 'gender' | 'tag
   return (topic === 'stuck' ? STUCK : MEET).map((l) => (lang === 'vi' ? fill(l.vi, p) : l[lang]));
 }
 
-/** Ba câu mở lời: sở thích chung trước, rồi tính cách, rồi câu chung. */
+/** Câu mở lời: sở thích chung, rồi điều người kia tự viết, rồi sở thích khác, tính cách, câu chung. */
 export function openers(me: Pick<Card, 'age' | 'gender' | 'tags'> & { xh: 'auto' | 'minh' }, other: Card, lang: Lang, n = 3): string[] {
-  const tags = [...other.tags].sort((a, b) => Number(me.tags.includes(b)) - Number(me.tags.includes(a)));
-  const lines = [...tags.slice(0, 2).map((t) => BY_TAG[t]), ...(other.style ? [BY_STYLE[other.style]] : []), ...ANY].slice(0, n);
+  const both = other.tags.filter((t) => me.tags.includes(t)), rest = other.tags.filter((t) => !me.tags.includes(t));
+  const words = quote(other.a1) || quote(other.a2), tag = (t: Card['tags'][number]) => BY_TAG[t];
+  const lines = [...both.slice(0, 1).map(tag), ...(words ? [BY_WORDS] : []), ...[...both.slice(1), ...rest].slice(0, both.length ? 1 : 2).map(tag),
+    ...(other.style ? [BY_STYLE[other.style]] : []), ...ANY].slice(0, n);
   const p = pronouns(me, other);
-  return lines.map((l) => (lang === 'vi' ? fill(l.vi, p) : l[lang]));
+  // Điền lời trích sau cùng, để chữ người dùng viết không bị hiểu là chỗ điền.
+  return lines.map((l) => (lang === 'vi' ? fill(l.vi, p) : l[lang]).replace('{a}', () => words));
 }
