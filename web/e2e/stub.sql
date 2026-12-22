@@ -8,7 +8,9 @@ alter default privileges in schema public grant execute on functions to anon, au
 grant usage on schema public to anon, authenticated;
 create schema auth; grant usage on schema auth to anon, authenticated;
 create table auth.users (id uuid primary key default gen_random_uuid(), email text unique, encrypted_password text);
-create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims', true)::jsonb->>'sub','')::uuid $$;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub', '')::uuid $$;
+create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+create table auth.mfa_factors (id uuid primary key default gen_random_uuid(), user_id uuid, status text not null default 'unverified');
 create schema storage; grant usage on schema storage to anon, authenticated;
 create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text, body bytea, metadata jsonb, unique (bucket_id, name));

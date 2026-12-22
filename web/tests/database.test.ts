@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type pg from 'pg';
-import { addUser, asUser, freshDb, rpc } from './db';
+import { addUser, asUser, freshDb, mfa, rpc } from './db';
 
 let db: pg.Pool;
 beforeAll(async () => { db = await freshDb('leaf_test'); }, 30_000);
@@ -20,7 +20,7 @@ const yearsAgo = (n: number, days = 0) => {
 describe('quyền truy cập', () => {
   it('không đọc hay ghi thẳng được vào bảng', async () => {
     const [x] = await pair();
-    for (const t of ['profiles', 'swipes', 'matches', 'blocks', 'reports', 'feedback', 'admins', 'recalled', 'daily_answers', 'usage', 'client_errors'])
+    for (const t of ['profiles', 'swipes', 'matches', 'blocks', 'reports', 'feedback', 'admins', 'recalled', 'daily_answers', 'usage', 'client_errors', 'admin_log'])
       await expect(asUser(db, x, `select * from app.${t}`)).rejects.toThrow(/permission denied/);
     await expect(asUser(db, x, 'select body from app.messages')).rejects.toThrow(/permission denied/);
     await expect(asUser(db, x, 'insert into app.admins values ($1)', [x])).rejects.toThrow(/permission denied/);
@@ -42,9 +42,39 @@ describe('quyền truy cập', () => {
   });
   it('hàm quản trị chặn người thường', async () => {
     const x = await addUser(db);
-    for (const f of ['admin_overview', 'admin_feedback', 'admin_reports']) await expect(rpc(db, x, f)).rejects.toThrow('not_admin');
+    for (const f of ['admin_overview', 'admin_feedback', 'admin_reports', 'admin_log', 'admin_bup']) await expect(rpc(db, x, f)).rejects.toThrow('not_admin');
     await expect(rpc(db, x, 'admin_resolve', { rid: 1, ban: true })).rejects.toThrow('not_admin');
     await expect(rpc(db, x, 'admin_feedback_update', { fid: 1, status: 'done' })).rejects.toThrow('not_admin');
+  });
+  it('quản trị viên phải qua mã xác thực trong 12 giờ gần nhất', async () => {
+    const [x] = await pair(), ad = await addUser(db, { gender: 'f' }), f = `${x}/q.jpg`;
+    await db.query('insert into app.admins values ($1)', [ad]);
+    await asUser(db, x, `insert into storage.objects (bucket_id, name) values ('photos', $1)`, [f]);
+    const photo = async (c: object) => (await asUser(db, ad, 'select 1 from storage.objects where name = $1', [f], c)).rowCount;
+    const amr = mfa().amr;
+    for (const c of [{}, { aal: 'aal1' }, { aal: 'aal2' }, { aal: 'aal1', amr }, { aal: 'aal2', amr: [amr[1]] }, mfa(12.1)]) {
+      for (const fn of ['admin_overview', 'admin_feedback', 'admin_reports', 'admin_log', 'admin_bup']) await expect(rpc(db, ad, fn, {}, c)).rejects.toThrow('need_mfa');
+      await expect(rpc(db, ad, 'admin_resolve', { rid: 1, ban: true }, c)).rejects.toThrow('need_mfa');
+      expect(await photo(c)).toBe(0);
+    }
+    expect((await rpc(db, ad, 'me')).admin).toBe(true); // vẫn thấy nút để vào nhập mã
+    await rpc(db, ad, 'admin_overview', {}, mfa(11.9));
+    expect(await photo(mfa())).toBe(1);
+    await expect(rpc(db, x, 'admin_overview', {}, mfa())).rejects.toThrow('not_admin');
+  });
+  it('nhật ký ghi mỗi lần vào và mỗi việc quản trị', async () => {
+    const [x, bad] = await pair(), ad = await addUser(db);
+    await db.query('insert into app.admins values ($1)', [ad]);
+    await rpc(db, x, 'report_user', { target: bad, reason: 'scam' });
+    const c = mfa(), rid = (await db.query('select id from app.reports where reported = $1', [bad])).rows[0].id;
+    await rpc(db, ad, 'admin_overview', {}, c); await rpc(db, ad, 'admin_reports', {}, c);
+    await rpc(db, ad, 'admin_resolve', { rid, ban: true }, c);
+    await rpc(db, ad, 'admin_bup', { turn_on: true }, c); await rpc(db, ad, 'admin_bup', { turn_on: false }, c);
+    const mine = (await db.query('select action, target from app.admin_log where admin = $1 order by id', [ad])).rows;
+    expect(mine).toEqual([{ action: 'enter', target: null }, { action: 'ban', target: bad }, { action: 'bup_on', target: null }, { action: 'bup_off', target: null }]);
+    const log = await rpc(db, ad, 'admin_log', {}, mfa(0, 's2'));
+    expect(log[0]).toMatchObject({ action: 'enter', direct: false });
+    expect(log.find((l: { action: string }) => l.action === 'admin_add')).toMatchObject({ direct: true });
   });
 });
 
@@ -188,11 +218,11 @@ describe('góp ý', () => {
     const base = { rating: 4, category: 'idea', screen: 'feedback', lang: 'vi' };
     await rpc(db, x, 'send_feedback', { ...base, body: 'ẩn danh', contact: false });
     await rpc(db, x, 'send_feedback', { ...base, body: 'có tên', contact: true });
-    const all = await rpc(db, ad, 'admin_feedback');
+    const all = await rpc(db, ad, 'admin_feedback', {}, mfa());
     const anon = all.find((f: { body: string }) => f.body === 'ẩn danh'), named = all.find((f: { body: string }) => f.body === 'có tên');
     expect([anon.can_reply, named.can_reply]).toEqual([false, true]);
     expect((await db.query(`select user_id from app.feedback where body = 'ẩn danh'`)).rows[0].user_id).toBeNull();
-    await rpc(db, ad, 'admin_feedback_update', { fid: named.id, status: 'done', reply: 'Đã thêm rồi nhé' });
+    await rpc(db, ad, 'admin_feedback_update', { fid: named.id, status: 'done', reply: 'Đã thêm rồi nhé' }, mfa());
     expect((await rpc(db, x, 'me')).replies).toBe(1);
     const mine = await rpc(db, x, 'my_feedback');
     expect(mine).toHaveLength(1); expect(mine[0]).toMatchObject({ status: 'done', reply: 'Đã thêm rồi nhé' });
@@ -212,9 +242,9 @@ describe('báo cáo và khoá', () => {
     await db.query('insert into app.admins values ($1)', [ad]);
     for (const s of ['VNU', 'FTU', 'NEU']) await rpc(db, await addUser(db, { school: s }), 'report_user', { target: bad, reason: 'fake' });
     expect((await db.query('select held from app.profiles where id = $1', [bad])).rows[0].held).toBe(true);
-    const r = (await rpc(db, ad, 'admin_reports')).find((q: { reported: string }) => q.reported === bad);
+    const r = (await rpc(db, ad, 'admin_reports', {}, mfa())).find((q: { reported: string }) => q.reported === bad);
     expect(r.total).toBe(3);
-    await rpc(db, ad, 'admin_resolve', { rid: r.id, ban: true });
+    await rpc(db, ad, 'admin_resolve', { rid: r.id, ban: true }, mfa());
     await expect(rpc(db, bad, 'suggestions')).rejects.toThrow('banned');
     await expect(rpc(db, bad, 'delete_account')).rejects.toThrow('banned');
     expect((await rpc(db, bad, 'me')).banned).toBe(true);

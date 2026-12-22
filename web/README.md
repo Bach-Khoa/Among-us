@@ -27,6 +27,14 @@ Thêm quản trị viên (người đó phải đăng nhập web một lần tr�
 insert into app.admins select id from auth.users where email = 'email-cua-ban';
 ```
 
+Lần đầu mở Trang quản trị phải cài mã xác thực (TOTP); sau đó mỗi 12 giờ nhập lại một lần. Mất điện thoại thì chạy câu này trong Supabase > SQL Editor rồi cài lại:
+
+```sql
+delete from auth.mfa_factors where user_id in (select user_id from app.admins);
+```
+
+Hàm quản trị mới phải gọi `app.need_admin()` và để `volatile` để lần gọi được ghi nhật ký; chỗ cho quản trị viên xem thêm dữ liệu thì dùng `app.admin_ok()`, không dùng `app.is_admin()`.
+
 ## Chỗ cần biết
 
 - Lỗi trên máy người dùng: `src/lib/errors.ts` ghi vào `app.client_errors`, chỉ có loại lỗi và vị trí, không có câu báo lỗi hay danh tính. Mở file `.map` cùng tên trong `out/_next/static/` của đúng phiên bản (cột `version` là mã commit) để ra dòng mã gốc.

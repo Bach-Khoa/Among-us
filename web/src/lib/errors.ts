@@ -19,6 +19,13 @@ export function browserOf(ua: string): string {
   return /Safari/.test(ua) ? 'safari' : 'other';
 }
 
+/** Tên máy và trình duyệt cho nhật ký quản trị. */
+export function deviceOf(ua: string): string {
+  const os = /iPhone|iPad/.exec(ua)?.[0] ?? (/Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'không rõ máy');
+  const b = browserOf(ua);
+  return b === 'other' ? os : `${os}, ${b === 'inapp' ? 'trong app khác' : b[0].toUpperCase() + b.slice(1)}`;
+}
+
 export function report(kind: Kind, name: string, place: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_KEY;
   const id = `${kind}|${name}|${place}`;
