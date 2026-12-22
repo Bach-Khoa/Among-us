@@ -1,0 +1,27 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Môi trường & bí mật
+.env
+.env.*
+!.env.example
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Test
+playwright-report/
+test-results/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
