@@ -1,0 +1,76 @@
+# Đặt ở .github/workflows/backup.yml trong kho RIÊNG TƯ, không đặt trong kho công khai này.
+name: Sao lưu Leaf
+
+on:
+  schedule:
+    - cron: "17 20 * * 0" # 3:17 sáng thứ Hai, giờ Hà Nội
+  workflow_dispatch:
+    inputs:
+      restore_run:
+        description: "Chỉ điền khi khôi phục: số của lần chạy có bản sao cần lấy"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: backup
+
+env:
+  PG_DOCKER: postgres:17
+  PGSSLMODE: require
+  BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+
+jobs:
+  backup:
+    if: ${{ !inputs.restore_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bach-khoa/among-us
+          persist-credentials: false
+      - run: node backup/leaf.mjs backup leaf.gpg
+        env:
+          LEAF_URL: https://gsrnmoiuuornugvxlukn.supabase.co
+          LEAF_DB_URL: ${{ secrets.LEAF_DB_URL }}
+          LEAF_SECRET_KEY: ${{ secrets.LEAF_SECRET_KEY }}
+      - run: node backup/leaf.mjs check leaf.gpg
+        env:
+          PGSSLMODE: disable
+          CHECK_DB_URL: postgres://postgres@localhost:5432/postgres
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaf
+          path: leaf.gpg
+          retention-days: 28 # khớp với câu trong chính sách dữ liệu
+          compression-level: 0
+          if-no-files-found: error
+
+  restore:
+    if: ${{ inputs.restore_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: bach-khoa/among-us
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: leaf
+          run-id: ${{ inputs.restore_run }}
+          github-token: ${{ github.token }}
+      - run: node backup/leaf.mjs restore leaf.gpg
+        env:
+          LEAF_URL: ${{ secrets.RESTORE_URL }}
+          LEAF_DB_URL: ${{ secrets.RESTORE_DB_URL }}
+          LEAF_SECRET_KEY: ${{ secrets.RESTORE_SECRET_KEY }}
