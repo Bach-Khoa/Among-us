@@ -6,6 +6,7 @@ import zh from '../messages/zh.json';
 import ja from '../messages/ja.json';
 import ko from '../messages/ko.json';
 import { bupLines, openers, pronouns, zodiacFun } from '../src/lib/social';
+import { browserOf, frames } from '../src/lib/errors';
 import { TAGS, type Card } from '../src/lib/types';
 
 const all = { vi, en, zh, ja, ko } as Record<string, Record<string, string>>;
@@ -48,5 +49,18 @@ describe('câu gợi ý', () => {
   });
   it('điểm cung hoàng đạo giống nhau dù xem từ phía nào', () => {
     for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) { expect(zodiacFun(a, b)).toBe(zodiacFun(b, a)); expect(zodiacFun(a, b)).toBeGreaterThan(60); }
+  });
+});
+
+describe('ghi lỗi', () => {
+  it('chỉ giữ vị trí trong mã của Leaf, không giữ câu báo lỗi', () => {
+    const at = (n: string) => `    at x (https://a.io/Among-us/app/_next/static/chunks/${n}.js:1:23)`;
+    expect(frames(['TypeError: tin của Lan', '    at y (chrome-extension://abc/z.js:1:2)', at('k1'), at('k2'), at('k3'), at('k4')].join('\n'))).toBe('k1.js:1:23 > k2.js:1:23 > k3.js:1:23');
+    expect(frames('g@https://a.io/_next/static/chunks/k~1.js:4:5')).toBe('k~1.js:4:5');
+    expect(frames('Error: x\n at chrome-extension://abc/z.js:1:2')).toBe('');
+  });
+  it('nhận ra trình duyệt trong app', () => {
+    expect(browserOf('Mozilla/5.0 Chrome/140 Safari/537 Zalo android')).toBe('inapp');
+    expect(browserOf('Mozilla/5.0 (iPhone) Version/26 Mobile Safari/604')).toBe('safari');
   });
 });

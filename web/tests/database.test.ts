@@ -20,16 +20,16 @@ const yearsAgo = (n: number, days = 0) => {
 describe('quyền truy cập', () => {
   it('không đọc hay ghi thẳng được vào bảng', async () => {
     const [x] = await pair();
-    for (const t of ['profiles', 'swipes', 'matches', 'blocks', 'reports', 'feedback', 'admins', 'recalled', 'daily_answers', 'usage'])
+    for (const t of ['profiles', 'swipes', 'matches', 'blocks', 'reports', 'feedback', 'admins', 'recalled', 'daily_answers', 'usage', 'client_errors'])
       await expect(asUser(db, x, `select * from app.${t}`)).rejects.toThrow(/permission denied/);
     await expect(asUser(db, x, 'select body from app.messages')).rejects.toThrow(/permission denied/);
     await expect(asUser(db, x, 'insert into app.admins values ($1)', [x])).rejects.toThrow(/permission denied/);
     await expect(asUser(db, x, 'select * from public.waitlist')).rejects.toThrow(/permission denied/);
   });
-  it('khách chưa đăng nhập không gọi được hàm nào', async () => {
+  it('khách chưa đăng nhập chỉ gọi được hàm ghi lỗi và kiểm tra sức khoẻ', async () => {
     const r = await db.query(`select p.oid::regprocedure f from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname in ('app','public') and has_function_privilege('anon', p.oid, 'execute')`);
-    expect(r.rows).toEqual([]);
+    expect(r.rows.map((x) => x.f.split('(')[0]).sort()).toEqual(['health', 'report_error']);
   });
   it('hàm nội bộ không gọi được từ trình duyệt', async () => {
     const [x, y] = await pair();
@@ -228,4 +228,30 @@ describe('bộ lọc nội dung', () => {
     ['kb z4lo mình', 'off'], ['0912 345 678', 'off'], ['加我微信', 'off'], ['add me on LINE', 'off'], ['z.a.l.o', 'off'], ['đồ ngu', 'harass'],
     ['Cuối tuần này cậu định làm gì vui không?', ''], ['Tớ học khoa Kinh tế đầu tư', ''], ['nạp tiền điện thoại', ''], ['Hẹn 8 giờ sáng ở Hồ Tây nhé', ''], ['Trà sữa 50k ngon lắm', ''], ['', ''],
   ])('%s → %s', async (s, r) => expect(await risk(s)).toBe(r));
+});
+
+describe('ghi lỗi', () => {
+  const e = { kind: 'js', name: 'TypeError', place: 'a1.js:1:20', screen: 'tin', version: 'aaaaaaa', browser: 'chrome' };
+  const rows = async () => (await db.query('select name, n, status from app.client_errors order by id')).rows;
+  it('gộp lỗi giống nhau; lỗi đã vá gặp lại ở bản khác thì thành mới', async () => {
+    await rpc(db, null, 'report_error', e); await rpc(db, null, 'report_error', e);
+    expect(await rows()).toEqual([{ name: 'TypeError', n: 2, status: 'new' }]);
+    await db.query(`update app.client_errors set status = 'fixed'`);
+    await rpc(db, null, 'report_error', e);
+    expect((await rows())[0].status).toBe('fixed');
+    await rpc(db, null, 'report_error', { ...e, version: 'bbbbbbb' });
+    expect((await rows())[0].status).toBe('new');
+  });
+  it('không nhận chữ tự do', async () => {
+    for (const bad of [{ name: 'gọi 0912345678' }, { place: 'xin chào @ai' }, { screen: 'chat/123' }, { browser: 'x' }, { place: 'a'.repeat(301) }])
+      await expect(rpc(db, null, 'report_error', { ...e, place: 'b.js:1:1', ...bad })).rejects.toThrow(/check constraint/);
+  });
+  it('mỗi ngày thêm tối đa 50 lỗi khác nhau, xoá lỗi cũ quá 30 ngày', async () => {
+    for (let i = 0; i < 55; i++) await rpc(db, null, 'report_error', { ...e, place: `c.js:1:${i}` });
+    expect((await rows()).length).toBe(50);
+    await db.query(`update app.client_errors set last_at = now() - interval '31 days', first_at = now() - interval '31 days'`);
+    await rpc(db, null, 'report_error', e);
+    expect((await rows()).length).toBe(1);
+  });
+  it('kiểm tra sức khoẻ trả lời cho khách', async () => { expect(await rpc(db, null, 'health')).toBe(true); });
 });

@@ -7,6 +7,7 @@ import zh from '../../messages/zh.json';
 import ja from '../../messages/ja.json';
 import ko from '../../messages/ko.json';
 import type { Lang, Me } from './types';
+import { reportJs } from './errors';
 
 const MESSAGES: Record<Lang, Record<string, string>> = { vi, en, zh, ja, ko };
 export const LANGS: [Lang, string][] = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['ko', '한국어']];
@@ -76,7 +77,7 @@ export function useLoad<R>(fn: () => Promise<R>, deps: unknown[]) {
   const [error, setError] = useState<unknown>(null);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const load = useCallback(async () => {
-    try { setData(await fn()); setError(null); } catch (e) { setError(e); }
+    try { setData(await fn()); setError(null); } catch (e) { reportJs(e); setError(e); }
   }, deps);
   useEffect(() => { void load(); }, [load]);
   return { data, setData, error, load };

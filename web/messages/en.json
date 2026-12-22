@@ -290,7 +290,7 @@
   "fb_reply": "Leaf replied",
   "banned": "This account was suspended for breaking Leaf’s safety rules.",
   "pol_t": "Data policy",
-  "pol0": "What we store: your sign-in email, profile details, photos, messages, likes and feedback.",
+  "pol0": "What we store: your sign-in email, profile details, photos, messages, likes and feedback. When the site breaks, Leaf records the error type, where it happened in our code, the screen, site version and browser type, without your identity or content, and deletes it 30 days after it last occurred.",
   "pol1": "Why: to suggest people, let you chat and keep everyone safe. We don’t sell data.",
   "pol2": "Who sees it: people we suggest you to see your name, age, school, photos and intro. Nobody sees your email or birthday.",
   "pol3": "Admins only read the latest 30 messages when someone reports that chat.",

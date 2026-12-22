@@ -29,8 +29,10 @@ insert into app.admins select id from auth.users where email = 'email-cua-ban';
 
 ## Chỗ cần biết
 
+- Lỗi trên máy người dùng: `src/lib/errors.ts` ghi vào `app.client_errors`, chỉ có loại lỗi và vị trí, không có câu báo lỗi hay danh tính. Mở file `.map` cùng tên trong `out/_next/static/` của đúng phiên bản (cột `version` là mã commit) để ra dòng mã gốc.
+- `.github/workflows/health.yml` mở thử web mỗi giờ, hỏng thì mở issue.
 - `messages/*.json`: 5 ngôn ngữ, phải cùng khoá (có test).
 - `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
-- Búp AI: `supabase/functions/bup/core.ts` (lời dặn AI), `bup_start` trong migration 3 (dữ liệu nào được gửi đi, 10 lượt/người và 300 lượt/web mỗi ngày). Gửi thêm loại dữ liệu nào thì phải sửa `ai_c`, `pol8` và xin đồng ý lại.
+- Búp AI: `supabase/functions/bup/core.ts` (lời dặn AI), `bup_start` trong `supabase/migrations/20261222000004_bup.sql` (dữ liệu nào được gửi đi, 10 lượt/người và 300 lượt/web mỗi ngày). Gửi thêm loại dữ liệu nào thì phải sửa `ai_c`, `pol8` và xin đồng ý lại.
 - Đổi nội dung chính sách dữ liệu thì đổi `POLICY_VERSION` trong `src/screens/Start.tsx`.
 - `NEXT_PUBLIC_AUTH_METHODS=google,phone` bật đăng nhập SMS, sau khi cấu hình nhà cung cấp SMS trong Supabase.
