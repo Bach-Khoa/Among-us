@@ -1,0 +1,33 @@
+# Leaf web
+
+Trang tĩnh (Next.js `output: 'export'`) gọi thẳng Supabase. Không có máy chủ riêng, nên **mọi quyền và giới hạn nằm trong cơ sở dữ liệu**: trình duyệt không đọc hay ghi được bảng nào, chỉ gọi các hàm trong `supabase/migrations/`. Khi thêm tính năng, kiểm tra quyền trong hàm SQL, đừng chỉ kiểm tra ở giao diện.
+
+## Chạy
+
+```bash
+npm ci
+npm run dev        # cần NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_KEY trong .env.local
+npm run typecheck
+npm test           # cần Postgres 16+, mặc định postgres://postgres@localhost:5544/postgres, đổi bằng TEST_PG
+npm run e2e        # cần thêm Playwright; hai người dùng giả đi hết luồng chính
+```
+
+## Cấu hình Supabase
+
+1. Chạy các file trong `supabase/migrations/` theo thứ tự.
+2. Authentication > Providers > Google: điền Client ID và Client Secret.
+3. Authentication > URL Configuration: thêm địa chỉ web vào Site URL và Redirect URLs.
+4. Điền Project URL và khoá **publishable** vào `.env.production`. Không bao giờ điền khoá secret hay service_role.
+
+Thêm quản trị viên (người đó phải đăng nhập web một lần trước):
+
+```sql
+insert into app.admins select id from auth.users where email = 'email-cua-ban';
+```
+
+## Chỗ cần biết
+
+- `messages/*.json`: 5 ngôn ngữ, phải cùng khoá (có test).
+- `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
+- Đổi nội dung chính sách dữ liệu thì đổi `POLICY_VERSION` trong `src/screens/Start.tsx`.
+- `NEXT_PUBLIC_AUTH_METHODS=google,phone` bật đăng nhập SMS, sau khi cấu hình nhà cung cấp SMS trong Supabase.

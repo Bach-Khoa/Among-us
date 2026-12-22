@@ -1,0 +1,98 @@
+'use client';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { configured, rpc, sb } from '@/lib/api';
+import { AppCtx, Prefs, go, useErrorText, useRoute, useT } from '@/lib/app';
+import type { MatchRow, Me } from '@/lib/types';
+import { Bup } from '@/components/Bup';
+import { Icon, type IconName } from '@/components/Icon';
+import { Loading } from '@/components/ui';
+import { Onboarding, Policy, Soon, Welcome } from '@/screens/Start';
+import { Detail, Matched, Suggestions } from '@/screens/People';
+import { ChatScreen, Inbox } from '@/screens/Chat';
+import { GameScreen, Play } from '@/screens/Play';
+import { EditProfile, ProfileScreen, Safety } from '@/screens/Profile';
+import { FeedbackScreen } from '@/screens/Feedback';
+import { Admin } from '@/screens/Admin';
+
+export default function Page() {
+  return <Prefs><Root /></Prefs>;
+}
+
+const TABS: [string, IconName][] = [['goiy', 'spark'], ['choi', 'game'], ['tin', 'chat'], ['hoso', 'user']];
+const TAB_OF: Record<string, string> = { '': 'goiy', person: 'goiy', choi: 'choi', game: 'choi', tin: 'tin' };
+
+function Root() {
+  const t = useT(), text = useErrorText(), [route = '', id = ''] = useRoute();
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [me, setMe] = useState<Me | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [unread, setUnread] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const toast = useCallback((s: string) => {
+    setMsg(s);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMsg(null), 3500);
+  }, []);
+  const fail = useCallback((e: unknown) => toast(text(e)), [toast, text]);
+  const refresh = useCallback(async () => {
+    try { setMe(await rpc<Me>('me')); setError(null); } catch (e) { setError(e); }
+  }, []);
+
+  useEffect(() => {
+    if (!configured) return;
+    const { data } = sb().auth.onAuthStateChange((_, s) => {
+      setSignedIn(Boolean(s));
+      if (!s) setMe(null);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  useEffect(() => { if (signedIn) void refresh(); }, [signedIn, refresh]);
+
+  const active = Boolean(me?.profile && !me.banned);
+  useEffect(() => {
+    if (!active) return;
+    let on = true;
+    const load = () => { if (!document.hidden) rpc<MatchRow[]>('my_matches').then((r) => on && setUnread(r.filter((m) => m.unread).length), () => {}); };
+    load();
+    const every = setInterval(load, 30_000);
+    return () => { on = false; clearInterval(every); };
+  }, [active, route]);
+
+  const ctx = useMemo(() => (me ? { me, refresh, toast, fail } : null), [me, refresh, toast, fail]);
+  const box = (el: React.ReactNode) => <div className="app"><main><div className="scr">{el}</div></main></div>;
+
+  if (route === 'policy') return box(<Policy />);
+  if (!configured) return box(<Soon />);
+  if (signedIn === false) return box(<Welcome />);
+  if (!ctx) return box(<Loading error={error} retry={refresh} />);
+  if (me!.banned) return box(<div className="center"><Bup mood="canh" /><p>{t('banned')}</p><button className="btn b-sec" onClick={() => sb().auth.signOut()}>{t('logout')}</button></div>);
+
+  const tab = TAB_OF[route] ?? 'hoso';
+  const screen = () => {
+    switch (route) {
+      case 'person': return <Detail key={id} id={id} />;
+      case 'matched': return <Matched key={id} id={id} />;
+      case 'choi': return <Play />;
+      case 'game': return <GameScreen key={id} id={id} />;
+      case 'tin': return <Inbox />;
+      case 'hoso': return <ProfileScreen />;
+      case 'edit': return <EditProfile />;
+      case 'safety': return <Safety />;
+      case 'feedback': return <FeedbackScreen />;
+      case 'admin': return me!.admin ? <Admin /> : <Suggestions />;
+      default: return <Suggestions />;
+    }
+  };
+  const full = route === 'chat' || route === 'matched';
+  return <AppCtx.Provider value={ctx}>
+    {!me!.profile ? box(<Onboarding />) : <div className={full ? 'app' : 'app nav'}>
+      <main>{route === 'chat' ? <ChatScreen key={id} id={id} /> : <div className="scr" key={route + id}>{screen()}</div>}</main>
+      {!full && <nav className="bnav" aria-label="Leaf"><div className="logo"><Bup size={34} />Leaf</div>{TABS.map(([k, i]) =>
+        <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k === 'goiy' ? '' : k)}>
+          <Icon n={i} />{t('tab_' + k)}{k === 'tin' && unread > 0 && <span className="count">{unread}</span>}{k === 'hoso' && me!.replies > 0 && <span className="count">{me!.replies}</span>}</button>)}</nav>}
+    </div>}
+    {msg && <div className="toast" role="status"><span>{msg}</span></div>}
+  </AppCtx.Provider>;
+}

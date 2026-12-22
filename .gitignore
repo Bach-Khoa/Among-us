@@ -25,3 +25,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Next.js sinh ra
+next-env.d.ts
+*.tsbuildinfo
+!web/.env.production
