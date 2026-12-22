@@ -14,13 +14,13 @@ export function ProfileScreen() {
   const todo = [!me.photos.length && 'photos', !me.tags.length && 'interests', !me.a1 && !me.a2 && 'prompts', !me.style && 'style'].filter(Boolean) as string[];
   const save = (p: Partial<Profile>) => rpc('save_profile', { p }).then(refresh, fail);
   return <><Header title={t('tab_hoso')}><button className="ib" onClick={() => go('edit')} aria-label={t('edit')}><Icon n="edit" /></button></Header>
-    <div className="pad"><div className="card" style={{ padding: 16, display: 'flex', gap: 14, alignItems: 'center' }}><Avatar c={me} s={76} /><div style={{ flex: 1 }}><b style={{ fontSize: 19 }}>{me.name}, {me.age}</b><p className="muted" style={{ fontSize: 14 }}>{where(me)}</p>
+    <div className="pad">{todo.length > 0 && <button className="card filled" onClick={() => go('edit')}><span><b>{t('filled', { n: 100 - todo.length * 20 })}</b><small>{t('fill_next', { what: todo.map((x) => t(x)).join(', ') })}</small></span><span className="prog"><i style={{ width: 100 - todo.length * 20 + '%' }} /></span></button>}
+      <div className="card" style={{ padding: 16, display: 'flex', gap: 14, alignItems: 'center' }}><Avatar c={me} s={76} /><div style={{ flex: 1 }}><b style={{ fontSize: 19 }}>{me.name}, {me.age}</b><p className="muted" style={{ fontSize: 14 }}>{where(me)}</p>
       <button className="btn b-soft b-sm" style={{ marginTop: 8 }} onClick={() => go('edit')}>{t('edit')}</button></div></div>
-      {todo.length > 0 && <button className="card filled" onClick={() => go('edit')}><span><b>{t('filled', { n: 100 - todo.length * 20 })}</b><small>{t('fill_next', { what: todo.map((x) => t(x)).join(', ') })}</small></span><span className="prog"><i style={{ width: 100 - todo.length * 20 + '%' }} /></span></button>}
-      <div className="grp"><Row icon="user" title={t('preview')} onClick={() => go('preview')} /></div>
       {acc.admin && <div className="grp"><Row icon="star" title="Trang quản trị" sub="Đọc góp ý và xử lý báo cáo" onClick={() => go('admin')} /></div>}
-      <div className="grp"><Row icon="mail" color="var(--pri)" title={t('fb')} sub={t('fb_d')} onClick={() => go('feedback')} right={acc.replies ? <span className="badge bd-plum" style={{ paddingLeft: 10 }}>{t('fb_reply')}</span> : undefined} /></div>
+      <p className="grp-t">{t('fb_about')}</p><div className="grp"><Row icon="edit" color="var(--pri)" title={t('fb')} sub={t('fb_d')} onClick={() => go('feedback')} right={acc.replies ? <span className="badge bd-plum" style={{ paddingLeft: 10 }}>{t('fb_reply')}</span> : undefined} /></div>
       <p className="grp-t">{t('privacy')}</p><div className="grp">
+        <Row icon="user" title={t('preview')} onClick={() => go('preview')} />
         <Row icon="cap" title={t(me.role === 'work' ? 'v_work' : 'v_school')} sub={t('v_school_d')} right={<Switch on={me.hide_school} set={(v) => save({ hide_school: v })} label={t('v_school')} />} />
         <Row icon="pause" title={t('v_pause')} sub={t('v_pause_d')} right={<Switch on={me.paused} set={(v) => save({ paused: v })} label={t('v_pause')} />} />
         <Row icon="eye" title={t('v_hide')} sub={t('v_hide_d')} right={<Switch on={me.hidden} set={(v) => save({ hidden: v })} label={t('v_hide')} />} />
