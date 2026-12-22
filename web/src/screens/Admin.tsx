@@ -1,7 +1,7 @@
 'use client';
 // Trang chỉ dành cho người quản trị Leaf nên để tiếng Việt, không đưa vào messages/.
 import { useState } from 'react';
-import { rpc } from '@/lib/api';
+import { askBup, rpc } from '@/lib/api';
 import { useApp, useLoad, useT } from '@/lib/app';
 import type { AdminFeedback, AdminReport, FeedbackStatus } from '@/lib/types';
 import { BigPhoto, Chips, Header, Loading } from '@/components/ui';
@@ -31,9 +31,11 @@ export function Admin() {
 /** Công tắc Búp AI cho cả web. Tắt là ngừng gọi AI ngay. */
 function BupSwitch() {
   const { toast, fail } = useApp(), { data, load } = useLoad(() => rpc<{ on: boolean; today: number }>('admin_bup'), []);
+  const [out, setOut] = useState('');
+  const test = () => { setOut('Đang thử…'); askBup({ test: true }).then((a) => setOut('advice' in a ? `Chạy tốt. Búp trả lời: ${[a.advice, ...a.lines].join(' / ')}` : 'Chưa chạy được.'), () => setOut('Chưa chạy được. Kiểm tra lại khoá GEMINI_API_KEY trong Supabase.')); };
   if (!data) return null;
-  return <article className="fbi"><b>Búp AI: {data.on ? 'đang bật' : 'đang tắt'}</b><p className="muted">Hôm nay {data.today}/300 lượt. Chỉ bật sau khi đã dán khoá AI vào Supabase.</p>
-    <button className="btn b-soft b-sm" onClick={() => rpc('admin_bup', { turn_on: !data.on }).then(() => { toast('Đã lưu'); void load(); }, fail)}>{data.on ? 'Tắt Búp AI' : 'Bật Búp AI'}</button></article>;
+  return <article className="fbi"><b>Búp AI: {data.on ? 'đang bật' : 'đang tắt'}</b><p className="muted">Hôm nay {data.today}/300 lượt. Bấm Thử để chắc khoá AI chạy được rồi hãy bật.</p>{out && <p className="pre" role="status">{out}</p>}
+    <div className="chips"><button className="btn b-soft b-sm" disabled={out === 'Đang thử…'} onClick={test}>Thử một câu</button><button className="btn b-soft b-sm" onClick={() => rpc('admin_bup', { turn_on: !data.on }).then(() => { toast('Đã lưu'); void load(); }, fail)}>{data.on ? 'Tắt Búp AI' : 'Bật Búp AI'}</button></div></article>;
 }
 
 function FeedbackItem({ f, done }: { f: AdminFeedback; done: () => void }) {

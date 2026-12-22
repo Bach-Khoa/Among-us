@@ -47,7 +47,7 @@ end $$;
 create function public.admin_bup(turn_on boolean default null) returns jsonb language plpgsql security definer set search_path = '' as $$
 begin
   perform app.need_admin();
-  if turn_on is not null then update app.bup_settings set enabled = turn_on; end if;
+  if turn_on is not null then update app.bup_settings set enabled = turn_on where one; end if; -- Supabase từ chối update không có where
   return jsonb_build_object('on', (select enabled from app.bup_settings), 'today', coalesce((select n from app.bup_daily where day = app.today()), 0));
 end $$;
 

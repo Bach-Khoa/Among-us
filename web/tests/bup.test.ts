@@ -35,6 +35,12 @@ describe('Búp AI', () => {
     expect(sent).toContain('[tên] trả lời ngắn quá');
     for (const s of ['Lan', 'Huy', 'Nam Định', 'Hồ Tây', 'Đinh', 'NEU', 'HUST', x, y, m, '2005']) expect(sent).not.toContain(s);
   });
+  it('chỉ quản trị viên thử được khoá AI, bằng dữ liệu mẫu', async () => {
+    const ask = vi.fn(async (_s: string, _u: string) => good);
+    expect(await answer({ test: true }, deps(x, ask))).toEqual({ error: 'not_admin' });
+    expect(ask).not.toHaveBeenCalled();
+    expect(await answer({ test: true }, deps(y, ask))).toHaveProperty('advice');
+  });
   it('che tên, email, đường dẫn và dãy số, giữ nguyên chữ khác', () => {
     expect(redact('Quang Huy (Huy) ở a@b.vn, https://x.vn/1, 09 12.345-678, Huyền, 2 người, ngày 24', ['Lan', 'Quang Huy'])).toBe('[tên] ([tên]) ở [email] [link] [số], Huyền, 2 người, ngày 24');
     expect(redact('a.(b', ['a.(b'])).toBe('[tên]');

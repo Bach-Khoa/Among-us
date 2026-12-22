@@ -77,11 +77,13 @@ export function redact(text: string, names: unknown): string {
 
 export async function answer(input: unknown, deps: Deps): Promise<Answer> {
   const b = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
-  if (typeof b.match !== 'string' || !/^[0-9a-f-]{36}$/i.test(b.match)) return { error: 'not_found' };
+  const test = b.test === true; // quản trị viên thử khoá AI bằng dữ liệu mẫu, không cần cặp ghép đôi
+  if (!test && (typeof b.match !== 'string' || !/^[0-9a-f-]{36}$/i.test(b.match))) return { error: 'not_found' };
   const question = typeof b.question === 'string' ? b.question.trim() : '';
   let ctx: Record<string, unknown>;
   try {
-    ctx = (await deps.rpc('bup_start', { m: b.match, question })) as Record<string, unknown>;
+    ctx = (await (test ? deps.rpc('admin_bup', {}) : deps.rpc('bup_start', { m: b.match, question }))) as Record<string, unknown>;
+    if (test) ctx = { my_tags: ['film', 'tea'], their_tags: ['film', 'run'], my_style: 'warm', their_style: 'calm', purpose: 'friend' };
   } catch (e) {
     return { error: e instanceof Error && /^[a-z_]{1,40}$/.test(e.message) ? e.message : 'bup_fail' };
   }

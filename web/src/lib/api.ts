@@ -21,7 +21,7 @@ export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Pr
 }
 
 /** Hỏi Búp AI qua Edge Function; khoá AI chỉ nằm ở máy chủ. */
-export async function askBup(q: { match: string; topic: string; question: string; lang: string; you: string; me: string }): Promise<BupAnswer> {
+export async function askBup(q: { match: string; topic: string; question: string; lang: string; you: string; me: string } | { test: true }): Promise<BupAnswer> {
   const { data, error } = await sb().functions.invoke<BupAnswer | { error: string }>('bup', { body: q });
   if (error || !data) throw new ApiError('bup_fail');
   if ('error' in data) throw new ApiError(data.error);

@@ -57,7 +57,7 @@ export async function start({ api = 54999, web = 4300 } = {}) {
       }
       if (p === '/functions/v1/bup') {
         // Chạy đúng phần lõi thật, chỉ thay câu trả lời của AI.
-        const call = async (fn, a) => (await as(uid, `select public.${fn}(m => $1, question => $2) r`, [a.m, a.question])).rows[0].r;
+        const call = async (fn, a) => { const k = Object.keys(a); return (await as(uid, `select public.${fn}(${k.map((x, i) => `${x} => $${i + 1}`)}) r`, Object.values(a))).rows[0].r; };
         return json(200, await answer(JSON.parse(await body(q)), { rpc: call, ask: async () => JSON.stringify({ advice: 'Hỏi một câu dễ trả lời về sở thích chung nhé.', lines: ['Cậu mới chụp cuộn film nào chưa?', 'Cuối tuần cậu hay đi đâu?'] }) }));
       }
       const o = p.replace('/storage/v1/object/', '');

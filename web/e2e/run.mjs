@@ -147,6 +147,10 @@ try {
   await s.db.query(`insert into app.admins select id from app.profiles where name = 'Chủ'`);
   await boss.reload();
   await boss.getByText('Cho thêm sticker đồ ăn nhé').waitFor();
+  await btn(boss, 'Thử một câu').click();
+  await boss.getByText('Chạy tốt. Búp trả lời').waitFor();
+  await btn(boss, 'Tắt Búp AI').click();
+  await btn(boss, 'Bật Búp AI').waitFor();
   await boss.locator('.fbi').getByText('Đang làm').click();
   await boss.getByLabel('Trả lời').fill('Tuần sau có nhé!');
   await snap(boss, '14-admin');
