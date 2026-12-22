@@ -55,9 +55,21 @@ export function useRoute(): string[] {
   }, []);
   return r;
 }
+/** Màn hình đủ rộng để hiện hai cột. Cùng mốc với globals.css. */
+export function useWide(): boolean {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const m = matchMedia('(min-width:900px)'), f = () => setWide(m.matches);
+    f();
+    m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
+  return wide;
+}
 export const go = (path: string) => { location.hash = '/' + path; };
 
-type App = { me: Me; refresh: () => Promise<void>; toast: (text: string) => void; fail: (e: unknown) => void };
+export type ToastAction = { label: string; run: () => void };
+type App = { me: Me; refresh: () => Promise<void>; toast: (text: string, action?: ToastAction) => void; fail: (e: unknown) => void };
 export const AppCtx = createContext<App | null>(null);
 export const useApp = () => useContext(AppCtx)!;
 export const useProfile = () => useApp().me.profile!;
@@ -71,9 +83,18 @@ export function useErrorText() {
   }, [t]);
 }
 
-/** Tải dữ liệu, có tải lại và báo lỗi. */
-export function useLoad<R>(fn: () => Promise<R>, deps: unknown[]) {
-  const [data, setData] = useState<R | null>(null);
+/** Dữ liệu các tab chính, chỉ nằm trong bộ nhớ của trang: đổi tab thì hiện ngay rồi mới tải lại phía sau. */
+const cache = new Map<string, unknown>();
+export const clearCache = () => cache.clear();
+
+/** Tải dữ liệu, có tải lại và báo lỗi. Có `key` thì nhớ kết quả gần nhất. */
+export function useLoad<R>(fn: () => Promise<R>, deps: unknown[], key?: string) {
+  const [data, setD] = useState<R | null>(() => (key ? (cache.get(key) as R | undefined) : undefined) ?? null);
+  const setData = useCallback((next: R | null | ((d: R | null) => R | null)) => setD((old) => {
+    const v = typeof next === 'function' ? (next as (d: R | null) => R | null)(old) : next;
+    if (key) cache.set(key, v);
+    return v;
+  }), [key]);
   const [error, setError] = useState<unknown>(null);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const load = useCallback(async () => {

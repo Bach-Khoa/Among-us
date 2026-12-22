@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { authMethods, rpc, sb } from '@/lib/api';
-import { go, useApp, useErrorText, useT } from '@/lib/app';
+import { go, useApp, useErrorText, usePrefs, useT } from '@/lib/app';
 import { SCHOOLS, type Gender } from '@/lib/types';
 import { Bup } from '@/components/Bup';
 import { Chips, LangPick } from '@/components/ui';
@@ -18,6 +18,12 @@ export function Soon() {
     <a className="btn b-pri" href={DEMO}>{t('see_demo')}</a><LangPick /></div>;
 }
 
+const GoogleMark = () => <span className="gmark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48">
+  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg></span>;
+
 export function Welcome() {
   const t = useT(), text = useErrorText();
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
@@ -33,10 +39,9 @@ export function Welcome() {
   return <div className="center">
     <div style={{ background: 'var(--pri-soft)', borderRadius: '50%', padding: 18 }}><Bup size={120} /></div>
     <h1 style={{ fontSize: 28, lineHeight: 1.2 }}>{t('hello')}</h1><p className="muted">{t('hello2')}</p>
-    <LangPick />
     <div className="stack" style={{ width: '100%', maxWidth: 360, marginTop: 10 }}>
       {authMethods.includes('google') && <button className="btn b-pri full" disabled={busy}
-        onClick={() => run(() => sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }))}>{t('google')}</button>}
+        onClick={() => run(() => sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }))}><GoogleMark />{t('google')}</button>}
       {authMethods.includes('phone') && <form className="stack" onSubmit={async (e) => {
         e.preventDefault();
         if (!sent) setSent(await run(() => sb().auth.signInWithOtp({ phone: full })));
@@ -49,7 +54,7 @@ export function Welcome() {
       </form>}
       {err && <p className="err" role="alert">{err}</p>}
       <p className="muted" style={{ fontSize: 13 }}>{t('login_note')} {t('adult')}. <a className="linkb" href="privacy/">{t('pol_t')}</a></p>
-    </div></div>;
+    </div><LangPick /></div>;
 }
 
 export function Policy() {
@@ -60,6 +65,23 @@ export function Policy() {
 
 export const everyone: Gender[] = ['f', 'm', 'x'];
 
+/** Ba ô chọn thay cho lịch: không phải lật từng tháng về năm sinh, không nhầm ngày với tháng. */
+function BirthPick({ set }: { set: (iso: string) => void }) {
+  const t = useT(), { lang } = usePrefs(), [v, setV] = useState({ d: 0, m: 0, y: 0 });
+  const now = new Date().getFullYear(), days = v.m ? new Date(v.y || 2000, v.m, 0).getDate() : 31;
+  const range = (a: number, n: number, step = 1) => Array.from({ length: n }, (_, i) => a + i * step);
+  const change = (p: Partial<typeof v>) => {
+    const n = { ...v, ...p }, max = n.m ? new Date(n.y || 2000, n.m, 0).getDate() : 31;
+    if (n.d > max) n.d = 0; // 31/2 không có thật thì chọn lại ngày
+    setV(n);
+    set(n.d && n.m && n.y ? `${n.y}-${String(n.m).padStart(2, '0')}-${String(n.d).padStart(2, '0')}` : '');
+  };
+  const box = (k: 'd' | 'm' | 'y', name: string, list: number[]) => <select key={k} className="sel" aria-label={t(name)} autoComplete={'bday-' + name} value={v[k] || ''} onChange={(e) => change({ [k]: Number(e.target.value) })}>
+    <option value="" disabled>{t(name)}</option>{list.map((n) => <option key={n} value={n}>{n}</option>)}</select>;
+  const all = [box('d', 'day', range(1, days)), box('m', 'month', range(1, 12)), box('y', 'year', range(now, now - 1959, -1))];
+  return <div className="bpick" role="group" aria-label={t('birth')}>{['zh', 'ja', 'ko'].includes(lang) ? all.reverse() : all}</div>;
+}
+
 /** Đăng ký một bước: chỉ hỏi những gì ghép đôi cần, phần còn lại sửa sau trong Hồ sơ. */
 export function Onboarding() {
   const t = useT(), text = useErrorText(), { refresh } = useApp();
@@ -67,7 +89,8 @@ export function Onboarding() {
   const [agree, setAgree] = useState(false), [agreeSeek, setAgreeSeek] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const set = (p: Partial<typeof f>) => { setErr(''); setF((o) => ({ ...o, ...p })); };
   const picky = f.seek.length < 3;
-  const ok = f.name.trim() && f.birth && f.gender && (f.role === 'work' || f.school) && agree && (!picky || agreeSeek);
+  const lacks = [!f.name.trim() && t('name'), !f.birth && t('birth'), !f.gender && t('gender'), f.role === 'stu' && !f.school && t('school'), (!agree || (picky && !agreeSeek)) && t('agree_box')].filter(Boolean);
+  const ok = !lacks.length, begun = f.name || f.birth || f.gender || f.school;
   return <form className="pad stack" style={{ paddingTop: 20, gap: 18 }} onSubmit={async (e) => {
     e.preventDefault();
     if (!ok || busy) return;
@@ -80,7 +103,7 @@ export function Onboarding() {
   }}>
     <div className="obh"><Bup size={60} /><div><h3>{t('about_you')}</h3><p className="muted">{t('about_sub')}</p></div></div>
     <div><label className="lab" htmlFor="nm">{t('name')}</label><input id="nm" className="input" maxLength={40} value={f.name} onChange={(e) => set({ name: e.target.value })} autoComplete="nickname" /></div>
-    <div><label className="lab" htmlFor="bd">{t('birth')}</label><input id="bd" className="input" type="date" min="1960-01-01" max={new Date().toISOString().slice(0, 10)} value={f.birth} onChange={(e) => set({ birth: e.target.value })} autoComplete="bday" /><p className="hint">{t('birth_note')}</p></div>
+    <div><p className="lab">{t('birth')}</p><BirthPick set={(birth) => set({ birth })} /><p className="hint">{t('birth_note')}</p></div>
     <div><p className="lab">{t('gender')}</p><Chips label={t('gender')} list={[['f', t('g_f')], ['m', t('g_m')], ['x', t('g_x')]]} on={(v) => v === f.gender} pick={(gender) => set({ gender })} /></div>
     <div><p className="lab">{t('you_are')}</p><Chips label={t('you_are')} list={[['stu', t('stu')], ['work', t('work')]]} on={(v) => v === f.role} pick={(role) => set({ role })} /></div>
     {f.role === 'stu' ? <div><p className="lab">{t('school')}</p><Chips label={t('school')} list={SCHOOLS.map((s) => [s, s === 'other' ? t('other') : s])} on={(v) => v === f.school} pick={(school) => set({ school })} /></div>
@@ -91,6 +114,7 @@ export function Onboarding() {
     {picky && <label className="agree"><input type="checkbox" checked={agreeSeek} onChange={(e) => setAgreeSeek(e.target.checked)} /><span>{t('agree2')}</span></label>}
     {err && <p className="err" role="alert">{err}</p>}
     <button className="btn b-pri full" disabled={!ok || busy}>{t('create')}</button>
+    {begun && !ok && <p className="hint" style={{ margin: '-8px 0 0', textAlign: 'center' }}>{t('missing', { list: lacks.join(', ') })}</p>}
     <button type="button" className="btn b-ghost full" onClick={() => sb().auth.signOut()}>{t('logout')}</button>
   </form>;
 }

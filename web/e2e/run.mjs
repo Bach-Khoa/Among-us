@@ -25,15 +25,17 @@ async function join(name, { gender, school, home = '', ctx = phone }) {
   if (name === 'Lan') await snap(p, '01-welcome');
   await btn(p, 'Đăng nhập bằng Google').click();
   await p.getByLabel('Tên hoặc biệt danh').fill(name);
-  await p.getByLabel('Ngày sinh').fill('2010-01-01');
+  const born = async (d, m, y) => { for (const [k, v] of [['Ngày', d], ['Tháng', m], ['Năm', y]]) await p.getByLabel(k, { exact: true }).selectOption(String(v)); };
+  await born(1, 1, 2010);
   await p.getByRole('group', { name: 'Giới tính' }).getByText(gender, { exact: true }).click();
   await btn(p, school).click();
   if (home) await p.getByLabel(/^Quê/).fill(home);
   assert(await btn(p, 'Tạo hồ sơ').isDisabled(), 'phải đồng ý trước');
+  await p.getByText('Còn thiếu: ô đồng ý').waitFor();
   await p.getByRole('checkbox').check();
   await btn(p, 'Tạo hồ sơ').click();
   await p.getByRole('alert').getByText('Leaf dành cho người từ 18 tuổi').waitFor();
-  await p.getByLabel('Ngày sinh').fill('2005-04-02');
+  await born(2, 4, 2005);
   if (name === 'Lan') await snap(p, '02-onboarding');
   await btn(p, 'Tạo hồ sơ').click();
   await p.getByText('Gợi ý hôm nay', { exact: true }).waitFor();
@@ -69,16 +71,27 @@ try {
   await btn(lan, 'Gợi ý').click();
   await btn(lan, 'Muốn làm quen').waitFor();
   await snap(lan, '06-suggest');
+  // Để sau rồi hoàn tác: người đó hiện lại, máy chủ chưa ghi gì
+  await btn(lan, 'Để sau').click();
+  await lan.getByText('Hết gợi ý hôm nay rồi').waitFor();
+  await btn(lan, 'Hoàn tác').click();
+  assert.equal((await s.db.query('select 1 from app.swipes where not liked')).rowCount, 0);
   await btn(lan, 'Muốn làm quen').click();
   await lan.getByText('Hai cậu ghép đôi rồi!').waitFor();
   await snap(lan, '07-match');
   await lan.locator('.opener').first().click();
+  // Tin soạn dở còn nguyên khi rời đi rồi quay lại
+  const first = await lan.locator('textarea').inputValue();
+  await btn(lan, 'Quay lại').click();
+  await lan.locator('.mrow').click();
+  assert.equal(await lan.locator('textarea').inputValue(), first);
   await btn(lan, 'Gửi').click();
   await lan.locator('.bub.me').waitFor();
 
   await btn(huy, 'Tin nhắn', false).click();
   await huy.locator('.mrow').click();
   await huy.locator('.bub.them').waitFor();
+  assert.equal(await huy.locator('.mrow').count(), 1, 'máy tính: danh sách nằm cạnh khung chat');
   await huy.getByLabel('Nhắn gì đó dễ thương…').fill('Cậu chuyển khoản giúp tớ 2 triệu nhé');
   await btn(huy, 'Gửi').click();
   await huy.getByRole('dialog').waitFor();

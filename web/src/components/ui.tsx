@@ -13,7 +13,7 @@ export function Header({ title, back, children }: { title: string; back?: string
   const t = useT();
   return <div className="hdr">
     {back !== undefined && <button className="ib" onClick={() => go(back)} aria-label={t('back')}><Icon n="back" /></button>}
-    <h3 style={{ flex: 1, fontSize: back !== undefined ? 19 : undefined }}>{title}</h3>{children}
+    <h1 style={{ fontSize: back !== undefined ? 19 : undefined }}>{title}</h1>{children}
   </div>;
 }
 
@@ -34,6 +34,8 @@ const moodOf = (id: string): Mood => (['chao', 'vui', 'ngai', 'ngu'] as const)[p
 export function Avatar({ c, s = 48 }: { c: Pick<Card, 'id' | 'photos'>; s?: number }) {
   return <div className="av" style={{ width: s, height: s }}><Photo path={c.photos[0]} fallback={<div className="fill"><Bup mood={moodOf(c.id)} size={s * 0.86} /></div>} /></div>;
 }
+/** Màu nền cho hồ sơ chưa có ảnh, để danh sách không toàn một màu. */
+export const tintOf = (c: Card) => (c.photos.length ? '' : ` mascot-ph tint${parseInt(c.id.slice(2, 4), 16) % 4}`);
 export const BigPhoto = ({ c, i = 0, s = 170 }: { c: Card; i?: number; s?: number }) =>
   <Photo path={c.photos[i]} fallback={<div className="fill"><Bup mood={moodOf(c.id)} size={s} /></div>} />;
 
@@ -43,9 +45,10 @@ export function useWhere() {
 }
 
 export function Badges({ c }: { c: Card }) {
-  const t = useT(), me = useProfile();
+  const t = useT(), me = useProfile(), self = c.id === me.id, shared = self ? 0 : c.tags.filter((x) => me.tags.includes(x)).length;
   return <div className="kv">
-    {me.home && c.home.toLowerCase() === me.home.toLowerCase() && <span className="badge bd-plum"><Icon n="pin" s={14} />{t('sameHome')}</span>}
+    {shared > 0 && <span className="badge bd-safe"><Icon n="star" s={14} />{t('shared', { n: shared })}</span>}
+    {!self && me.home && c.home.toLowerCase() === me.home.toLowerCase() && <span className="badge bd-plum"><Icon n="pin" s={14} />{t('sameHome')}</span>}
     <span className={'badge ' + (c.purpose === me.purpose ? 'bd-pri' : 'bd-plum')} title={c.purpose === me.purpose ? t('samePurpose') : undefined}><Icon n="heart" s={14} />{t('p_' + c.purpose)}</span>
   </div>;
 }
