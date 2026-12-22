@@ -6,11 +6,12 @@ import { PURPOSES, SCHOOLS, STYLES, TAGS, type Profile } from '@/lib/types';
 import { Bup } from '@/components/Bup';
 import { Icon } from '@/components/Icon';
 import { Avatar, Chips, Header, LangPick, Photo, Row, Sheet, Switch, useWhere } from '@/components/ui';
+import { PassSheet } from '@/components/Password';
 import { SeekPick } from './Start';
 
 export function ProfileScreen() {
   const t = useT(), me = useProfile(), { me: acc, refresh, fail } = useApp(), { dark, setDark } = usePrefs(), where = useWhere();
-  const [del, setDel] = useState(false), [busy, setBusy] = useState(false);
+  const [del, setDel] = useState(false), [pass, setPass] = useState(false), [busy, setBusy] = useState(false);
   const todo = [!me.photos.length && 'photos', !me.tags.length && 'interests', !me.a1 && !me.a2 && 'prompts', !me.style && 'style'].filter(Boolean) as string[];
   const save = (p: Partial<Profile>) => rpc('save_profile', { p }).then(refresh, fail);
   return <><Header title={t('tab_hoso')}><button className="ib" onClick={() => go('edit')} aria-label={t('edit')}><Icon n="edit" /></button></Header>
@@ -28,8 +29,10 @@ export function ProfileScreen() {
       <p className="grp-t">{t('look')}</p><div className="grp"><Row icon="moon" title={t('dark')} right={<Switch on={dark} set={setDark} label={t('dark')} />} />
         <div className="set" style={{ flexWrap: 'wrap' }}><span className="ico"><Icon n="globe" s={20} /></span><LangPick /></div></div>
       <p className="grp-t">{t('safety')}</p><div className="grp"><Row icon="shield" color="var(--safe)" title={t('safety_t')} sub={t('safety_d')} onClick={() => go('safety')} />
+        <Row icon="lock" title={t('pass')} sub={t('pass_d')} onClick={() => setPass(true)} />
         <Row icon="out" title={t('logout')} onClick={() => { go(''); void sb().auth.signOut(); }} />
         <Row icon="trash" color="var(--dan)" title={t('del')} onClick={() => setDel(true)} /></div></div>
+    {pass && <PassSheet onClose={() => setPass(false)} />}
     {del && <Sheet label={t('del_q')} onClose={() => setDel(false)}><p>{t('del_d')}</p><div className="stack" style={{ marginTop: 14, gap: 8 }}>
       <button className="btn b-soft full" onClick={() => setDel(false)}>{t('del_no')}</button>
       <button className="btn b-dan full" disabled={busy} onClick={async () => { setBusy(true); try { await deleteAccount(acc.id); go(''); } catch (e) { fail(e); setBusy(false); } }}>{t('del_go')}</button></div></Sheet>}</>;

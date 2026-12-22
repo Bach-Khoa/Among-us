@@ -35,4 +35,5 @@ insert into app.admins select id from auth.users where email = 'email-cua-ban';
 - `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
 - Búp AI: `supabase/functions/bup/core.ts` (lời dặn AI), `bup_start` trong `supabase/migrations/20261222000004_bup.sql` (dữ liệu nào được gửi đi, 10 lượt/người và 300 lượt/web mỗi ngày). Gửi thêm loại dữ liệu nào thì phải sửa `ai_c`, `pol8` và xin đồng ý lại.
 - Đổi nội dung chính sách dữ liệu thì đổi `POLICY_VERSION` trong `src/screens/Start.tsx`.
-- `NEXT_PUBLIC_AUTH_METHODS=google,phone` bật đăng nhập SMS, sau khi cấu hình nhà cung cấp SMS trong Supabase.
+- Mật khẩu (`src/lib/password.ts`): tài khoản luôn tạo qua Google (email đã xác minh), rồi bắt buộc đặt mật khẩu ở bước tạo hồ sơ. Supabase Auth giữ bản băm, không bảng nào của Leaf có mật khẩu. Quên thì vào bằng Google rồi đặt lại ở Hồ sơ. Muốn cho đăng ký thẳng bằng email thì phải cài SMTP riêng trước: dịch vụ email mặc định của Supabase chỉ gửi cho thành viên dự án. Đừng tắt xác nhận email để thay thế, vì ai cũng chiếm được email của người khác.
+- `NEXT_PUBLIC_AUTH_METHODS=google,password,phone` bật đăng nhập SMS, sau khi cấu hình nhà cung cấp SMS trong Supabase.

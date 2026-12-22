@@ -271,6 +271,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .stack{display:grid;gap:14px}
 .center{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px 20px}
 .input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-size:16px;background:var(--surf);color:var(--ink)}
+.passw{position:relative}
+.passw .input{padding-right:52px}
+.passw .ib{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+.passw .ib[aria-pressed=true]{color:var(--pri)}
 .input:focus{outline:2px solid var(--pri);border-color:transparent}
 .lab{display:block;font-weight:700;font-size:15px;margin-bottom:6px}.lab small{font-weight:500;color:var(--mut)}
 .hint{font-size:13px;color:var(--mut);margin-top:6px}

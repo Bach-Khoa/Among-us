@@ -6,7 +6,7 @@ export { ApiError };
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? '';
 export const configured = Boolean(url && key);
-export const authMethods = (process.env.NEXT_PUBLIC_AUTH_METHODS || 'google').split(',');
+export const authMethods = (process.env.NEXT_PUBLIC_AUTH_METHODS || 'google,password').split(',');
 
 let client: SupabaseClient | null = null;
 export function sb(): SupabaseClient {
