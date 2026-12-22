@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { BupAnswer } from './types';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? '';
@@ -18,6 +19,14 @@ export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Pr
   const { data, error } = await sb().rpc(fn, args);
   if (error) throw new ApiError(error.message);
   return data as T;
+}
+
+/** Hỏi Búp AI qua Edge Function; khoá AI chỉ nằm ở máy chủ. */
+export async function askBup(q: { match: string; topic: string; question: string; lang: string; you: string; me: string }): Promise<BupAnswer> {
+  const { data, error } = await sb().functions.invoke<BupAnswer | { error: string }>('bup', { body: q });
+  if (error || !data) throw new ApiError('bup_fail');
+  if ('error' in data) throw new ApiError(data.error);
+  return data;
 }
 
 const signed = new Map<string, { url: string; exp: number }>();

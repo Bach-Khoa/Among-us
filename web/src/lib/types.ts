@@ -28,6 +28,8 @@ export type MatchRow = {
 };
 export type Chat = { id: string; other: Card; theme: (typeof THEMES)[number]; ended: boolean; seen: number; messages: Msg[] };
 export type Game = { mine: string | null; theirs: string | null; waiting: boolean };
+export type BupState = { on: boolean; consent: boolean; left: number };
+export type BupAnswer = { advice: string; lines: string[] } | { safety: 'money' | 'off' };
 export type Daily = { q: number; mine: string | null; count: number; others: { name: string; body: string }[] };
 export type FeedbackStatus = 'new' | 'doing' | 'done' | 'closed';
 export type Feedback = {

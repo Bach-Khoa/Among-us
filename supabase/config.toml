@@ -1,0 +1,4 @@
+project_id = "leaf"
+
+[functions.bup]
+verify_jwt = true

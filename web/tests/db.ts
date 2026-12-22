@@ -14,7 +14,11 @@ export async function freshDb(name: string) {
   const url = new URL(admin);
   url.pathname = '/' + name;
   const pool = new pg.Pool({ connectionString: url.href, max: 8 });
-  await pool.query(readFileSync(root + 'web/e2e/stub.sql', 'utf8'));
+  // Vai trò (role) dùng chung cả cụm Postgres nên các file test chạy song song phải tạo lần lượt.
+  const lock = new pg.Client(admin);
+  await lock.connect();
+  await lock.query('select pg_advisory_lock(54321)');
+  await pool.query(readFileSync(root + 'web/e2e/stub.sql', 'utf8')).finally(() => lock.end());
   const dir = root + 'supabase/migrations/';
   for (const f of readdirSync(dir).sort()) await pool.query(readFileSync(dir + f, 'utf8'));
   return pool;
