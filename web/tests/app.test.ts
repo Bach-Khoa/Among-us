@@ -11,7 +11,7 @@ import { authCode, normPass, passIssue } from '../src/lib/password';
 import { TAGS, type Card } from '../src/lib/types';
 
 const all = { vi, en, zh, ja, ko } as Record<string, Record<string, string>>;
-const other = { id: '1', name: 'Quang Huy', age: 25, gender: 'm', tags: ['run', 'film'], style: 'deep' } as unknown as Card;
+const other = { id: '1', name: 'Quang Huy', age: 25, gender: 'm', tags: ['run', 'film'], style: 'deep', a1: '', a2: '' } as unknown as Card;
 const me = { age: 20, gender: 'f' as const, tags: ['film' as const], xh: 'auto' as const };
 
 describe('bản dịch', () => {
@@ -38,6 +38,14 @@ describe('câu gợi ý', () => {
   it('ưu tiên sở thích chung và xưng hô đúng tuổi', () => {
     const [first] = openers(me, other, 'vi');
     expect(first).toBe('Anh hay chụp film ở góc nào của Hà Nội nhất?');
+  });
+  it('hỏi tiếp từ điều người kia tự viết, giữ nguyên chữ và cắt gọn', () => {
+    const at = (a1: string, a2 = '') => openers(me, { ...other, a1, a2 }, 'vi')[1];
+    expect(at('Đạp xe quanh Hồ Tây.')).toBe('Anh viết “Đạp xe quanh Hồ Tây”, kể thêm cho em nghe với!');
+    expect(at(' ', 'trà {me} $& chanh')).toContain('“trà {me} $& chanh”');
+    expect(at('đi bộ '.repeat(30))).toMatch(/^Anh viết “(đi bộ )+đi bộ…”/);
+    expect(openers({ ...me, tags: [] }, { ...other, a1: 'Đọc sách' }, 'vi')[0]).toContain('“Đọc sách”');
+    expect(openers(me, { ...other, a1: '', a2: '' }, 'vi').join()).not.toContain('viết “');
   });
   it('không sót chỗ điền ở ngôn ngữ nào', () => {
     for (const l of ['vi', 'en', 'zh', 'ja', 'ko'] as const) for (const tag of TAGS) for (const topic of ['open', 'stuck', 'meet'] as const)

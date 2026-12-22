@@ -98,6 +98,11 @@ try {
   await huy.locator('.mrow').click();
   await huy.locator('.bub.them').waitFor();
   assert.equal(await huy.locator('.mrow').count(), 1, 'máy tính: danh sách nằm cạnh khung chat');
+  await btn(huy, 'Hỏi Búp').click();
+  await btn(huy, 'Bắt chuyện').click();
+  await huy.locator('.opener', { hasText: 'viết “Đạp xe quanh Hồ Tây”' }).waitFor();
+  await snap(huy, '07a-openers-desktop');
+  await btn(huy, 'Đóng').click();
   await huy.getByLabel('Nhắn gì đó dễ thương…').fill('Cậu chuyển khoản giúp tớ 2 triệu nhé');
   await btn(huy, 'Gửi').click();
   await huy.getByRole('dialog').waitFor();

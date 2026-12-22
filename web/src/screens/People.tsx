@@ -74,8 +74,8 @@ function Person({ c, corner, acts }: { c: Card; corner?: ReactNode; acts: ReactN
     {n > 1 && <><button className="hnext" onClick={() => setI((i + 1) % n)} aria-label={t('next_photo')} /><div className="hbars" aria-hidden="true">{c.photos.map((p, k) => <i key={p} className={k === i ? 'on' : ''} />)}</div></>}
     <button className="ib" style={{ left: 12 }} onClick={() => history.back()} aria-label={t('back')}><Icon n="back" /></button>{corner}</div>
     <div className="pad"><h1 style={{ fontSize: 28 }}>{c.name}, {c.age}</h1><p className="muted" style={{ marginBottom: 10 }}>{where(c)}</p><Badges c={c} />
-      {n > 1 && <><p className="sect-t">{t('photos')}</p><div className="thumbs">{c.photos.map((p, k) => <button key={p} className="thumb" style={{ border: k === i ? '3px solid var(--pri)' : 0, padding: 0 }} onClick={() => setI(k)} aria-label={`${t('photos')} ${k + 1}`}><BigPhoto c={c} i={k} /></button>)}</div></>}
       <div className="stack" style={{ marginTop: 12, gap: 8 }}><Prompt q={c.q1} a={c.a1} /><Prompt q={c.q2} a={c.a2} /></div>
+      {n > 1 && <><p className="sect-t">{t('photos')}</p><div className="thumbs">{c.photos.map((p, k) => <button key={p} className="thumb" style={{ border: k === i ? '3px solid var(--pri)' : 0, padding: 0 }} onClick={() => setI(k)} aria-label={`${t('photos')} ${k + 1}`}><BigPhoto c={c} i={k} /></button>)}</div></>}
       {c.tags.length > 0 && <><p className="sect-t">{t('interests')}</p><Tags c={c} /></>}
       {c.style && <><p className="sect-t">{t('style')}</p><p>{t('s_' + c.style)}</p></>}
       {c.id !== me.id && <><p className="sect-t">{t('compat')}</p><Compat c={c} /></>}</div>
