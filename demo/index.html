@@ -381,13 +381,21 @@ footer p{font-size:14px;opacity:.85}
 .thc .pv i{display:block;height:14px;border-radius:8px}
 .thc .pv i:first-child{width:62%;background:var(--cthem)}.thc .pv i:last-child{width:52%;align-self:flex-end;background:var(--cme)}
 .thc b{display:block;font-size:14px;padding:8px 10px 0}.thc small{display:block;font-size:12px;color:var(--mut);padding:0 10px 8px}
+.navcta{background:var(--pri);color:var(--on-pri)!important}.navcta:hover{background:var(--pri)!important;opacity:.9}
+.wl{background:var(--bg2)}.wl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,56px);align-items:start}.wl h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800}
+.wlp{margin:18px 0 0 18px;display:grid;gap:6px;color:var(--mut)}
+.wlf{padding:20px;display:grid;gap:8px}.wlf label{font-weight:700;font-size:15px}.wlf input[type=email],.wlf select{height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}.wlf input[aria-invalid=true]{border-color:var(--dan)}
+.wlf .wlc{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:6px 0}.wlc input{width:22px;height:22px;flex:none;margin-top:1px}
+.wlmsg{font-size:14px;min-height:1.4em}.wlmsg.ok{color:var(--pri);font-weight:700}.wlmsg.err{color:var(--dan)}.wlmsg.wait{color:var(--mut)}
+@media(max-width:820px){.wl .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.top nav a{padding:10px 10px;font-size:14px}.top nav a[href="#gioi-thieu"]{display:none}.art .bup{width:30%;left:2%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" id="logo"></a>
-  <nav aria-label="Mục chính"><a href="#gioi-thieu">Giới thiệu</a><a href="#ung-dung">Bản demo</a><a href="#thanh-phan">Thành phần</a></nav>
+  <nav aria-label="Mục chính"><a href="#gioi-thieu">Giới thiệu</a><a href="#ung-dung">Bản demo</a><a href="#dang-ky" class="navcta">Đăng ký chờ</a></nav>
 </div></header>
 
 <main id="top">
@@ -396,7 +404,7 @@ footer p{font-size:14px;opacity:.85}
     <span class="badge bd-plum" style="margin-bottom:18px">Dành cho sinh viên và người đi làm trẻ ở Hà Nội</span>
     <h1>Làm quen chậm rãi, gặp đúng người hợp mình</h1>
     <p class="lead">Không quẹt, không đếm ngược, không ép phải đăng ảnh thật. Bạn nhận vài gợi ý mỗi ngày, cả hai cùng muốn mới nhắn tin, rồi chơi vài trò nhỏ để hiểu nhau hơn.</p>
-    <div class="cta"><a class="btn b-pri" href="#ung-dung">Bấm thử bản demo</a><a class="btn b-sec" href="#thanh-phan">Xem bộ thành phần</a></div>
+    <div class="cta"><a class="btn b-pri" href="#ung-dung">Bấm thử bản demo</a><a class="btn b-sec" href="#dang-ky">Đăng ký nhận lời mời</a></div>
   </div>
   <div class="art" id="heroArt" aria-hidden="true"></div>
 </div></section>
@@ -422,8 +430,20 @@ footer p{font-size:14px;opacity:.85}
   </div>
 </div></section>
 
+<section class="band wl" id="dang-ky"><div class="wrap">
+  <div><h2>Đăng ký nhận lời mời dùng thử</h2><p class="muted" style="margin-top:10px;max-width:34em">Leaf sẽ mở cho từng trường một, bắt đầu từ HUST, NEU, FTU và VNU. Để lại email, Leaf báo cho bạn khi tới lượt trường hoặc nơi làm của bạn.</p>
+  <ul class="wlp"><li>Chỉ dùng email để gửi lời mời, không gửi quảng cáo.</li><li>Muốn xoá thông tin, trả lời email bất kỳ của Leaf.</li></ul></div>
+  <form class="card wlf" id="wlForm" novalidate>
+   <label for="wlEmail">Email</label><input id="wlEmail" type="email" autocomplete="email" required placeholder="ban@email.com">
+   <label for="wlOrg">Trường hoặc nơi làm</label><select id="wlOrg"><option value="">Chọn một mục</option><option>HUST</option><option>NEU</option><option>FTU</option><option>VNU</option><option>Trường khác</option><option>Đã đi làm</option></select>
+   <label class="wlc"><input type="checkbox" id="wlOk"> Tôi đủ 18 tuổi và đồng ý để Leaf gửi email mời dùng thử.</label>
+   <button class="btn b-pri full" type="submit" id="wlBtn">Đăng ký</button>
+   <p class="wlmsg" id="wlMsg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
 <section class="sec band" id="thanh-phan"><div class="wrap">
-  <h2>Bộ thành phần, sáng và tối cạnh nhau</h2>
+  <h2>Dành cho người thiết kế: bộ thành phần sáng và tối</h2>
   <p class="muted" style="margin-top:10px;max-width:44em">Tương đương trang /dev/ui trong Prompt 2. Mỗi hàng là một thành phần, bên trái chế độ sáng, bên phải chế độ tối. Màu chữ trên nền đều đạt tương phản WCAG AA.</p>
   <div class="gal" id="gal"></div>
 </div></section>
@@ -1335,13 +1355,13 @@ document.getElementById('logo').innerHTML=logo;document.getElementById('logo2').
 document.getElementById('heroArt').innerHTML=`
  <div class="blob" style="width:78%;aspect-ratio:1;left:11%;top:6%;background:var(--pri-soft)"></div>
  <div class="blob" style="width:34%;aspect-ratio:1;right:0;top:0;background:var(--plum-soft)"></div>
- <div style="position:absolute;left:4%;top:8%;width:44%" class="card"><div class="fsv" style="height:150px;border-radius:24px 24px 0 0;overflow:hidden">${portrait(ma.ph)}</div><div style="padding:10px 12px"><b style="font-size:15px">Minh Anh, 21</b><div style="margin-top:4px"><span class="badge bd-safe">${ic('shield',13)}Đã xác minh</span></div></div></div>
- <div style="position:absolute;right:2%;top:30%;width:50%;display:grid;gap:8px">
+ <div style="position:absolute;left:4%;top:8%;width:44%;z-index:2" class="card"><div class="fsv" style="height:150px;border-radius:24px 24px 0 0;overflow:hidden">${portrait(ma.ph)}</div><div style="padding:10px 12px"><b style="font-size:15px">Minh Anh, 21</b><div style="margin-top:4px"><span class="badge bd-safe">${ic('shield',13)}Đã xác minh</span></div></div></div>
+ <div style="position:absolute;right:2%;top:30%;width:50%;display:grid;gap:8px;z-index:2">
   <div class="bub them" style="max-width:100%;font-size:14px;animation:none">Cậu cũng chụp film à? Máy gì thế?</div>
   <div class="bub me" style="max-width:90%;font-size:14px;animation:none;justify-self:end">Pentax cũ của bố, hihi</div>
   <div class="compat" style="padding:12px"><div class="top2"><b style="font-size:13px">Bạch Dương và Sư Tử</b><span class="pct" style="font-size:26px">86%</span></div><div class="fun" style="font-size:12px;margin-top:4px">Chỉ để vui thôi nhé</div></div>
  </div>
- <div style="position:absolute;left:14%;bottom:0;width:40%;z-index:0">${mit('chao',260).replace('width="260" height="260"','width="100%" height="100%"')}</div>`;}
+ <div class="bup" style="position:absolute;left:14%;bottom:0;width:40%;z-index:1">${mit('chao',260).replace('width="260" height="260"','width="100%" height="100%"')}</div>`;}
 document.getElementById('feats').innerHTML=[
  ['heart','Không quẹt, không vội','Mỗi ngày 8 đến 10 gợi ý để đọc kỹ. Không đếm ngược, không số đỏ nhấp nháy.'],
  ['game','Game phá băng','Ngại mở lời thì chơi trước. Chọn giống nhau thì mở dần ảnh của nhau.'],
@@ -1386,6 +1406,24 @@ gal.addEventListener('click',e=>{const q=e.target.closest('.qc');if(q)q.classLis
 
 render();
 }
+
+/* ---------- waitlist: lưu vào Supabase khi đã cấu hình; chưa cấu hình thì nói rõ là chưa lưu ---------- */
+const WAITLIST={url:'',key:''}; // điền Project URL và anon public key của Supabase
+document.getElementById('wlForm').addEventListener('submit',async e=>{
+  e.preventDefault();const em=document.getElementById('wlEmail'),org=document.getElementById('wlOrg'),ok=document.getElementById('wlOk'),msg=document.getElementById('wlMsg'),btn=document.getElementById('wlBtn');
+  const say=(t,c)=>{msg.textContent=t;msg.className='wlmsg '+c};
+  const valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());em.setAttribute('aria-invalid',!valid);
+  if(!valid)return say('Email chưa đúng, bạn kiểm tra lại nhé.','err');
+  if(!ok.checked)return say('Bạn cần xác nhận đủ 18 tuổi và đồng ý nhận email.','err');
+  if(!WAITLIST.url||!WAITLIST.key)return say('Đăng ký chưa mở. Leaf chưa lưu email của bạn, mời bạn quay lại sau.','wait');
+  btn.disabled=true;say('Đang gửi…','wait');
+  try{const r=await fetch(WAITLIST.url.replace(/\/$/,'')+'/rest/v1/waitlist',{method:'POST',headers:{'Content-Type':'application/json',apikey:WAITLIST.key,Authorization:'Bearer '+WAITLIST.key,Prefer:'return=minimal'},body:JSON.stringify({email:em.value.trim().toLowerCase(),org:org.value||null})});
+    if(r.status===201){say('Đã đăng ký. Leaf sẽ email cho bạn khi tới lượt.','ok');e.target.reset()}
+    else if(r.status===409)say('Email này đã đăng ký rồi.','ok');
+    else say('Chưa gửi được, bạn thử lại sau nhé.','err')}
+  catch(_){say('Chưa gửi được, bạn kiểm tra mạng rồi thử lại.','err')}
+  btn.disabled=false;
+});
 </script>
 </body>
 </html>
