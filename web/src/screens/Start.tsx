@@ -5,9 +5,11 @@ import { go, useApp, useErrorText, usePrefs, useT } from '@/lib/app';
 import { SCHOOLS, type Gender } from '@/lib/types';
 import { Bup } from '@/components/Bup';
 import { Chips, LangPick } from '@/components/ui';
+import { NewPass, PassInput } from '@/components/Password';
+import { passIssue, setPassword, signInPassword } from '@/lib/password';
 
 /** Đổi khi nội dung chính sách dữ liệu thay đổi, để biết mỗi người đã đồng ý với bản nào. */
-const POLICY_VERSION = '2026-12-22e';
+const POLICY_VERSION = '2026-12-22f';
 /** Thứ tự các đoạn trong chính sách (khoá pol0..pol8); trang /privacy/ dùng cùng thứ tự. */
 const POLICY = [0, 7, 1, 8, 2, 3, 4, 5, 6];
 const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || '../';
@@ -28,6 +30,7 @@ export function Welcome() {
   const t = useT(), text = useErrorText();
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const [phone, setPhone] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(false);
+  const [email, setEmail] = useState(''), [pass, setPass] = useState('');
   const run = async (f: () => Promise<{ error: unknown }>, bad = 'generic') => {
     setBusy(true); setErr('');
     const { error } = await f();
@@ -42,6 +45,18 @@ export function Welcome() {
     <div className="stack" style={{ width: '100%', maxWidth: 360, marginTop: 10 }}>
       {authMethods.includes('google') && <button className="btn b-pri full" disabled={busy}
         onClick={() => run(() => sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }))}><GoogleMark />{t('google')}</button>}
+      {authMethods.includes('password') && <form className="stack" onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true); setErr('');
+        try { await signInPassword(email, pass); } catch (x) { setErr(text(x)); }
+        setBusy(false);
+      }}>
+        <p className="muted">{t('or')}</p>
+        <input className="input" type="email" autoComplete="username" aria-label="Email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <PassInput id="lp" value={pass} set={setPass} />
+        <button className="btn b-soft full" disabled={busy || !email.trim() || !pass}>{t('login_pass')}</button>
+        <p className="hint" style={{ margin: 0 }}>{t('pass_help')}</p>
+      </form>}
       {authMethods.includes('phone') && <form className="stack" onSubmit={async (e) => {
         e.preventDefault();
         if (!sent) setSent(await run(() => sb().auth.signInWithOtp({ phone: full })));
@@ -86,22 +101,24 @@ function BirthPick({ set }: { set: (iso: string) => void }) {
 export function Onboarding() {
   const t = useT(), text = useErrorText(), { refresh } = useApp();
   const [f, setF] = useState({ name: '', birth: '', gender: '' as Gender | '', role: 'stu' as 'stu' | 'work', school: '', work: '', home: '', seek: everyone });
-  const [agree, setAgree] = useState(false), [agreeSeek, setAgreeSeek] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  const [pass, setPass] = useState(''), [agree, setAgree] = useState(false), [agreeSeek, setAgreeSeek] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const set = (p: Partial<typeof f>) => { setErr(''); setF((o) => ({ ...o, ...p })); };
   const picky = f.seek.length < 3;
-  const lacks = [!f.name.trim() && t('name'), !f.birth && t('birth'), !f.gender && t('gender'), f.role === 'stu' && !f.school && t('school'), (!agree || (picky && !agreeSeek)) && t('agree_box')].filter(Boolean);
-  const ok = !lacks.length, begun = f.name || f.birth || f.gender || f.school;
+  const lacks = [passIssue(pass) && t('pass'), !f.name.trim() && t('name'), !f.birth && t('birth'), !f.gender && t('gender'), f.role === 'stu' && !f.school && t('school'), (!agree || (picky && !agreeSeek)) && t('agree_box')].filter(Boolean);
+  const ok = !lacks.length, begun = pass || f.name || f.birth || f.gender || f.school;
   return <form className="pad stack" style={{ paddingTop: 20, gap: 18 }} onSubmit={async (e) => {
     e.preventDefault();
     if (!ok || busy) return;
     setBusy(true); setErr('');
     try {
+      await setPassword(pass);
       await rpc('save_profile', { p: { ...f, school: f.role === 'stu' ? f.school : '', work: f.role === 'work' ? f.work : '', consent_version: POLICY_VERSION, consent_sensitive: agreeSeek } });
       go(''); await refresh();
     } catch (x) { setErr(text(x)); }
     setBusy(false);
   }}>
     <div className="obh"><Bup size={60} /><div><h3>{t('about_you')}</h3><p className="muted">{t('about_sub')}</p></div></div>
+    <NewPass id="ps" value={pass} set={(v) => { setErr(''); setPass(v); }} />
     <div><label className="lab" htmlFor="nm">{t('name')}</label><input id="nm" className="input" maxLength={40} value={f.name} onChange={(e) => set({ name: e.target.value })} autoComplete="nickname" /></div>
     <div><p className="lab">{t('birth')}</p><BirthPick set={(birth) => set({ birth })} /><p className="hint">{t('birth_note')}</p></div>
     <div><p className="lab">{t('gender')}</p><Chips label={t('gender')} list={[['f', t('g_f')], ['m', t('g_m')], ['x', t('g_x')]]} on={(v) => v === f.gender} pick={(gender) => set({ gender })} /></div>

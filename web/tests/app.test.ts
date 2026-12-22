@@ -7,6 +7,7 @@ import ja from '../messages/ja.json';
 import ko from '../messages/ko.json';
 import { bupLines, openers, pronouns, zodiacFun } from '../src/lib/social';
 import { browserOf, frames } from '../src/lib/errors';
+import { authCode, normPass, passIssue } from '../src/lib/password';
 import { TAGS, type Card } from '../src/lib/types';
 
 const all = { vi, en, zh, ja, ko } as Record<string, Record<string, string>>;
@@ -29,7 +30,7 @@ describe('bản dịch', () => {
     expect(used.filter((k) => !(k in vi))).toEqual([]);
   });
   it('mọi mã lỗi của cơ sở dữ liệu mà người dùng gặp được đều có câu giải thích', () => {
-    for (const k of ['too_young', 'bad_birth', 'profile_text', 'limit_like', 'limit_message', 'limit_feedback', 'limit_report', 'too_late', 'not_found', 'too_long', 'ended', 'limit_bup', 'bup_busy', 'bup_off', 'bup_fail']) expect(vi).toHaveProperty('e_' + k);
+    for (const k of ['too_young', 'bad_birth', 'profile_text', 'limit_like', 'limit_message', 'limit_feedback', 'limit_report', 'too_late', 'not_found', 'too_long', 'ended', 'limit_bup', 'bup_busy', 'bup_off', 'bup_fail', 'login', 'login_wait', 'pass_short', 'pass_long', 'pass_weak', 'pass_reauth']) expect(vi).toHaveProperty('e_' + k);
   });
 });
 
@@ -63,4 +64,15 @@ describe('ghi lỗi', () => {
     expect(browserOf('Mozilla/5.0 Chrome/140 Safari/537 Zalo android')).toBe('inapp');
     expect(browserOf('Mozilla/5.0 (iPhone) Version/26 Mobile Safari/604')).toBe('safari');
   });
+});
+
+describe('mật khẩu', () => {
+  it('ít nhất 8 ký tự, tối đa 72 byte', () => {
+    expect(passIssue('1234567')).toBe('pass_short');
+    expect(passIssue('🌿🌿🌿🌿')).toBe('pass_short');
+    expect(passIssue('a'.repeat(72))).toBeNull();
+    expect(passIssue('ậ'.repeat(25))).toBe('pass_long');
+  });
+  it('chữ có dấu gõ kiểu nào cũng ra một mật khẩu', () => expect(normPass('mật khẩu'.normalize('NFD'))).toBe('mật khẩu'.normalize('NFC')));
+  it('mã lỗi lạ thành câu chung', () => { expect(authCode('invalid_credentials')).toBe('login'); expect(authCode('constructor_x')).toBe('generic'); });
 });

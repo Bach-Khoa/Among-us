@@ -1,15 +1,17 @@
 // Máy chủ giả thay cho Supabase khi kiểm thử giao diện: chạy đúng migration thật trên Postgres,
-// gọi RPC bằng đúng quyền của người dùng. Mỗi lần "đăng nhập Google" tạo một người mới.
+// gọi RPC bằng đúng quyền của người dùng. Mỗi lần "đăng nhập Google" tạo một người mới;
+// đặt mật khẩu và đăng nhập bằng mật khẩu trả lời theo đúng mã lỗi của Supabase Auth.
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { extname } from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import pg from 'pg';
 import { answer } from '../../supabase/functions/bup/core.ts';
 
 const root = new URL('../..', import.meta.url).pathname;
 const admin = process.env.TEST_PG ?? 'postgres://postgres@localhost:5544/postgres';
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const sha = (s) => createHash('sha256').update(s).digest('hex');
 const body = async (q) => { const c = []; for await (const x of q) c.push(x); return Buffer.concat(c); };
 
 export async function start({ api = 54999, web = 4300 } = {}) {
@@ -45,10 +47,23 @@ export async function start({ api = 54999, web = 4300 } = {}) {
     try {
       if (p === '/auth/v1/authorize') { s.writeHead(302, { location: u.searchParams.get('redirect_to') + '?code=' + randomUUID() }); return s.end(); }
       if (p === '/auth/v1/token') {
-        const id = (await db.query('insert into auth.users default values returning id')).rows[0].id, exp = Math.floor(Date.now() / 1e3) + 3600;
-        return json(200, { access_token: `${b64({ alg: 'none' })}.${b64({ sub: id, exp, role: 'authenticated' })}.x`, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: exp, user: { id, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' } });
+        let user;
+        if (u.searchParams.get('grant_type') === 'password') {
+          const { email, password } = JSON.parse(await body(q));
+          user = (await db.query('select id, email from auth.users where email = $1 and encrypted_password = $2', [email, sha(password)])).rows[0];
+          if (!user) return json(400, { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
+        } else user = (await db.query(`insert into auth.users (email) values ('u' || floor(random() * 1e12) || '@example.invalid') returning id, email`)).rows[0];
+        const { id, email } = user, exp = Math.floor(Date.now() / 1e3) + 3600;
+        return json(200, { access_token: `${b64({ alg: 'none' })}.${b64({ sub: id, exp, role: 'authenticated' })}.x`, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: exp, user: { id, email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' } });
       }
       if (p === '/auth/v1/logout') return json(200, {});
+      if (p === '/auth/v1/user' && q.method === 'PUT') {
+        const id = uidOf(q), hash = sha(JSON.parse(await body(q)).password);
+        const { rows: [old] } = await db.query('select email, encrypted_password from auth.users where id = $1', [id]);
+        if (old.encrypted_password === hash) return json(422, { code: 422, error_code: 'same_password', msg: 'same' });
+        await db.query('update auth.users set encrypted_password = $2 where id = $1', [id, hash]);
+        return json(200, { id, email: old.email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' });
+      }
       const uid = uidOf(q), rpc = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
       if (rpc) {
         const args = JSON.parse((await body(q)).toString() || '{}'), k = Object.keys(args);

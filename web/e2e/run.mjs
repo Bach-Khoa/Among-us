@@ -11,7 +11,7 @@ const web = new URL('..', import.meta.url).pathname, shots = process.env.SHOTS;
 if (!process.env.SKIP_BUILD) execSync('npx next build', { cwd: web, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54999', NEXT_PUBLIC_SUPABASE_KEY: 'test' } });
 if (shots) mkdirSync(shots, { recursive: true });
 const s = await start(), b = await chromium.launch(), errors = [];
-const TIMEOUT = 8000;
+const TIMEOUT = 8000, PASS = 'la xanh 2026';
 const phone = { viewport: { width: 390, height: 844 }, locale: 'vi-VN', colorScheme: 'light', deviceScaleFactor: 1 };
 const snap = (p, n) => shots && p.screenshot({ path: `${shots}/${n}.png` });
 const btn = (p, name, exact = true) => p.getByRole('button', { name, exact });
@@ -25,12 +25,18 @@ async function join(name, { gender, school, home = '', ctx = phone }) {
   if (name === 'Lan') await snap(p, '01-welcome');
   await btn(p, 'Đăng nhập bằng Google').click();
   await p.getByLabel('Tên hoặc biệt danh').fill(name);
+  await p.getByLabel('Mật khẩu', { exact: true }).fill('ngan');
   const born = async (d, m, y) => { for (const [k, v] of [['Ngày', d], ['Tháng', m], ['Năm', y]]) await p.getByLabel(k, { exact: true }).selectOption(String(v)); };
   await born(1, 1, 2010);
   await p.getByRole('group', { name: 'Giới tính' }).getByText(gender, { exact: true }).click();
   await btn(p, school).click();
   if (home) await p.getByLabel(/^Quê/).fill(home);
   assert(await btn(p, 'Tạo hồ sơ').isDisabled(), 'phải đồng ý trước');
+  await p.getByRole('checkbox').check();
+  await p.getByText(/Còn thiếu: Mật khẩu$/).waitFor();
+  assert(await btn(p, 'Tạo hồ sơ').isDisabled(), 'phải có mật khẩu đủ dài');
+  await p.getByLabel('Mật khẩu', { exact: true }).fill(PASS);
+  await p.getByRole('checkbox').uncheck();
   await p.getByText('Còn thiếu: ô đồng ý').waitFor();
   await p.getByRole('checkbox').check();
   await btn(p, 'Tạo hồ sơ').click();
@@ -188,6 +194,24 @@ try {
   await boss.getByText('Đã khoá tài khoản.').waitFor();
   await huy.reload();
   await huy.getByText('Tài khoản này đã bị khoá').waitFor();
+
+  // Đổi mật khẩu, đăng xuất, sai rồi đúng mật khẩu: vào lại đúng hồ sơ cũ
+  await btn(lan, 'Hồ sơ').click();
+  await lan.getByRole('button', { name: /Đặt mới hoặc đổi/ }).click();
+  const box = lan.getByRole('dialog'), mail = (await s.db.query(`select email from auth.users u join app.profiles p using (id) where p.name = 'Lan'`)).rows[0].email;
+  await box.getByText(mail).waitFor();
+  await box.getByLabel('Mật khẩu', { exact: true }).fill('mật khẩu mới');
+  await snap(lan, '16a-password');
+  await btn(box, 'Lưu').click();
+  await lan.getByText('Đã lưu mật khẩu').waitFor();
+  await btn(lan, 'Đăng xuất').click();
+  await lan.getByLabel('Email').fill(mail);
+  await lan.getByLabel('Mật khẩu', { exact: true }).fill(PASS);
+  await btn(lan, 'Đăng nhập').click();
+  await lan.getByRole('alert').getByText('Email hoặc mật khẩu chưa đúng').waitFor();
+  await snap(lan, '16b-login');
+  await lan.getByLabel('Mật khẩu', { exact: true }).fill('mật khẩu mới'.normalize('NFD'));
+  await btn(lan, 'Đăng nhập').click();
 
   // Ngôn ngữ, giao diện tối, xoá tài khoản
   await btn(lan, 'Hồ sơ').click();
