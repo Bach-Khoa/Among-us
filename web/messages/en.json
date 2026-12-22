@@ -300,7 +300,7 @@
   "pol3": "Admins only read the latest 30 messages when someone reports that chat. Profile photos are checked automatically on Leaf’s own server to block sensitive images and are not sent to any other service. Flagged photos are viewed by an admin before they are shown.",
   "pol4": "Where: Supabase servers located outside Vietnam.",
   "pol5": "Your rights: view, edit or hide your profile, or delete your account anytime under Profile.",
-  "pol6": "Deleting your account removes your data right away. Safety reports are kept to protect others.",
+  "pol6": "Deleting your account removes your data from the live site right away. Weekly backups, password-encrypted and kept in a private GitHub repository outside Vietnam, are deleted automatically within 28 days. Safety reports are kept to protect others.",
   "pol7": "Data from Google: when you sign in with Google, Leaf receives your Google account email, name and profile picture. We use them only for sign-in, store them on Supabase servers, never show them to other users, never sell them or share them for advertising, and delete them when you delete your account.",
   "pol8": "Búp AI: runs only after you agree and tap ask. Leaf sends your question, both people’s interests and styles, your shared goal and how you address each other to Google’s free Gemini service, whose servers may be outside Vietnam. Google may use this content to improve its products and its reviewers may read it; Leaf cannot delete what has been sent. Leaf does not send messages, photos or profiles, and hides names, phone numbers and emails it recognises in your question. You can stop any time under Ask Búp.",
   "loading": "Loading…",

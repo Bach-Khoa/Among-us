@@ -300,7 +300,7 @@
   "pol3": "Quản trị viên chỉ đọc 30 tin gần nhất khi có người báo cáo cuộc trò chuyện đó. Ảnh hồ sơ được chấm tự động trên máy chủ của Leaf để chặn ảnh nhạy cảm, không gửi cho dịch vụ khác. Ảnh bị nghi thì quản trị viên xem trước khi hiện.",
   "pol4": "Lưu ở đâu: máy chủ Supabase đặt ngoài Việt Nam.",
   "pol5": "Quyền của cậu: xem, sửa, ẩn hồ sơ hoặc xoá tài khoản bất cứ lúc nào trong mục Hồ sơ.",
-  "pol6": "Khi xoá tài khoản, dữ liệu bị xoá ngay. Báo cáo an toàn được giữ lại để bảo vệ người khác.",
+  "pol6": "Khi xoá tài khoản, dữ liệu trên web bị xoá ngay. Bản sao lưu hằng tuần, đã khoá bằng mật khẩu và để ở kho GitHub riêng tư ngoài Việt Nam, tự xoá sau tối đa 28 ngày. Báo cáo an toàn được giữ lại để bảo vệ người khác.",
   "pol7": "Dữ liệu từ Google: khi cậu đăng nhập bằng Google, Leaf nhận email, tên và ảnh đại diện của tài khoản Google. Leaf chỉ dùng để đăng nhập, lưu trên máy chủ Supabase, không hiện cho người dùng khác, không bán hay chia sẻ cho quảng cáo, và xoá khi cậu xoá tài khoản.",
   "pol8": "Búp AI: chỉ chạy khi cậu đồng ý và bấm hỏi. Leaf gửi câu hỏi của cậu, sở thích, tính cách, mục đích chung và cách xưng hô của hai người cho dịch vụ Gemini miễn phí của Google, máy chủ có thể ở ngoài Việt Nam. Google có thể dùng nội dung này để cải thiện sản phẩm và người của họ có thể đọc; Leaf không xoá được nội dung đã gửi. Leaf không gửi tin nhắn, ảnh hay hồ sơ, và che tên, số điện thoại, email trong câu hỏi khi nhận ra. Cậu ngừng dùng được bất cứ lúc nào trong mục Hỏi Búp.",
   "loading": "Đang tải…",
