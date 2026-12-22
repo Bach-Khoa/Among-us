@@ -27,6 +27,10 @@ Leaf là web hẹn hò dành cho sinh viên Hà Nội (HUST, NEU, FTU, VNU) và 
 
 ## Chạy bản demo
 
+Bản online: https://bach-khoa.github.io/Among-us/ (tự cập nhật mỗi khi `demo/` trên nhánh `main` thay đổi).
+
+Chạy ở máy:
+
 Không cần cài đặt. Mở `demo/index.html` bằng trình duyệt, hoặc chạy một server tĩnh:
 
 ```bash
