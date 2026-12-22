@@ -346,3 +346,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .thc.chat-pv{--cbg:var(--bg);--cme:var(--pri);--cthem:var(--surf);--cdeco:none}
+.note{background:var(--pri-soft);border-radius:16px;padding:12px 14px}.note small{color:var(--mut);font-size:13px;font-weight:600;overflow-wrap:anywhere}.note p{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.noteh{display:flex;align-items:flex-start;gap:8px}.noteh small{flex:1}.noteh .ib{flex:none;margin:-8px -8px -4px 0;background:none;box-shadow:none;color:var(--mut)}
+.noteb{display:flex;gap:10px;align-items:center}.notepic{display:block;height:180px;border-radius:16px;overflow:hidden}.notepic.s{flex:none;width:52px;height:52px;border-radius:12px}
+.preply{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0 -8px -2px;padding:0 2px;border:0;background:none;color:var(--pri);font-weight:700;font-size:14px}
+.herob{position:absolute;right:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--surf);color:var(--pri);font-weight:700;font-size:14px;box-shadow:0 2px 10px rgba(12,25,16,.18)}

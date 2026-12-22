@@ -14,6 +14,10 @@ export type Card = {
   purpose: (typeof PURPOSES)[number]; q1: number; a1: string; q2: number; a2: string; tags: (typeof TAGS)[number][]; style: '' | (typeof STYLES)[number];
   langs: Lang[]; photos: string[];
 };
+/** Phần hồ sơ mà lời nhắn làm quen nói tới: lời giới thiệu, ảnh, hoặc cả hồ sơ. */
+export type About = '' | 'a1' | 'a2' | `p${number}`;
+export type Like = { note: string; quote: string; photo: string; at: string };
+export type Liker = Card & { like: Like };
 export type Profile = Card & {
   birth: string; seek: Gender[]; age_min: number; age_max: number; xh: 'auto' | 'minh'; hide_school: boolean; paused: boolean; hidden: boolean;
 };

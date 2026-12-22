@@ -9,7 +9,7 @@ import { NewPass, PassInput } from '@/components/Password';
 import { passIssue, setPassword, signInPassword } from '@/lib/password';
 
 /** Đổi khi nội dung chính sách dữ liệu thay đổi, để biết mỗi người đã đồng ý với bản nào. */
-const POLICY_VERSION = '2026-12-22f';
+const POLICY_VERSION = '2026-12-22g';
 /** Thứ tự các đoạn trong chính sách (khoá pol0..pol8); trang /privacy/ dùng cùng thứ tự. */
 const POLICY = [0, 7, 1, 8, 2, 3, 4, 5, 6];
 const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || '../';

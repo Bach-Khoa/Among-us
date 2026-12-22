@@ -68,21 +68,40 @@ try {
   await huy.getByText('Đồng hương').waitFor();
   await huy.locator('.pcard img').waitFor();
   await snap(huy, '04-suggest-desktop');
+  await btn(huy, 'Trả lời').waitFor();
   await huy.locator('.pcard .ph').click();
   await huy.getByText('Chỉ để vui thôi nhé').waitFor();
   await snap(huy, '05-detail-desktop');
-  await btn(huy, 'Muốn làm quen').click();
+  await btn(huy, 'Nhắn về ảnh này').click();
+  await huy.locator('.sheet .notepic img').waitFor();
+  await btn(huy, 'Đóng').click();
+  await btn(huy, 'Trả lời').click();
+  await huy.locator('.sheet .opener').click();
+  await huy.getByLabel('Viết một câu ngắn').fill('Kết bạn zalo 0912345678 nhé');
+  await btn(huy, 'Gửi lời làm quen').click();
+  await huy.locator('.sheet .err').waitFor();
+  await snap(huy, '05a-note-desktop');
+  await huy.getByLabel('Viết một câu ngắn').fill('Cậu đạp buổi sáng hay tối?');
+  await btn(huy, 'Gửi lời làm quen').click();
   await huy.getByText('Đã gửi lời làm quen').waitFor();
 
-  await btn(lan, 'Gợi ý').click();
-  await btn(lan, 'Muốn làm quen').waitFor();
+  await btn(lan, 'Chơi').click();
+  await lan.locator('.bnav .count').getByText('1').waitFor();
+
+  await btn(lan, 'Gợi ý', false).click();
+  await lan.getByText('Muốn làm quen với cậu (1)').waitFor();
+  await lan.getByText('Cậu đạp buổi sáng hay tối?').waitFor();
   await snap(lan, '06-suggest');
+  await lan.locator('.pcard .ph').click();
+  await btn(lan, 'Đồng ý làm quen').waitFor();
+  await snap(lan, '06a-detail');
+  await btn(lan, 'Quay lại').click();
   // Để sau rồi hoàn tác: người đó hiện lại, máy chủ chưa ghi gì
   await btn(lan, 'Để sau').click();
   await lan.getByText('Hết gợi ý hôm nay rồi').waitFor();
   await btn(lan, 'Hoàn tác').click();
   assert.equal((await s.db.query('select 1 from app.swipes where not liked')).rowCount, 0);
-  await btn(lan, 'Muốn làm quen').click();
+  await btn(lan, 'Đồng ý làm quen').click();
   await lan.getByText('Hai cậu ghép đôi rồi!').waitFor();
   await snap(lan, '07-match');
   await lan.locator('.opener').first().click();
@@ -107,7 +126,7 @@ try {
   await btn(huy, 'Gửi').click();
   await huy.getByRole('dialog').waitFor();
   await snap(huy, '08-warn-desktop');
-  assert.equal(await huy.locator('.bub.me').count(), 0, 'chưa gửi khi chưa xác nhận');
+  assert.equal(await huy.locator('.bub.me').count(), 1, 'chỉ có lời nhắn làm quen, chưa gửi khi chưa xác nhận');
   await btn(huy, 'Vẫn gửi').click();
   await lan.getByText('Tin có nhắc tới tiền').waitFor({ timeout: 10_000 });
   await lan.locator('.seen').waitFor({ state: 'detached' });
