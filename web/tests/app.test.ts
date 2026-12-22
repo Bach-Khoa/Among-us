@@ -1,0 +1,52 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import vi from '../messages/vi.json';
+import en from '../messages/en.json';
+import zh from '../messages/zh.json';
+import ja from '../messages/ja.json';
+import ko from '../messages/ko.json';
+import { bupLines, openers, pronouns, zodiacFun } from '../src/lib/social';
+import { TAGS, type Card } from '../src/lib/types';
+
+const all = { vi, en, zh, ja, ko } as Record<string, Record<string, string>>;
+const other = { id: '1', name: 'Quang Huy', age: 25, gender: 'm', tags: ['run', 'film'], style: 'deep' } as unknown as Card;
+const me = { age: 20, gender: 'f' as const, tags: ['film' as const], xh: 'auto' as const };
+
+describe('bản dịch', () => {
+  it('5 ngôn ngữ có cùng khoá và cùng chỗ điền', () => {
+    const slots = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
+    for (const [l, m] of Object.entries(all)) {
+      expect(Object.keys(m), l).toEqual(Object.keys(vi));
+      for (const k of Object.keys(vi)) expect(slots(m[k]), `${l}.${k}`).toBe(slots(all.vi[k]));
+    }
+  });
+  it('mọi khoá viết thẳng trong giao diện đều có bản dịch', () => {
+    const dir = new URL('../src/', import.meta.url).pathname;
+    const src = (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith('.tsx')).map((f) => readFileSync(dir + f, 'utf8')).join('\n');
+    const used = [...src.matchAll(/\bt\('(\w+)'(?=[,)])/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(100);
+    expect(used.filter((k) => !(k in vi))).toEqual([]);
+  });
+  it('mọi mã lỗi của cơ sở dữ liệu mà người dùng gặp được đều có câu giải thích', () => {
+    for (const k of ['too_young', 'bad_birth', 'profile_text', 'limit_like', 'limit_message', 'limit_feedback', 'limit_report', 'too_late', 'not_found', 'too_long', 'ended']) expect(vi).toHaveProperty('e_' + k);
+  });
+});
+
+describe('câu gợi ý', () => {
+  it('ưu tiên sở thích chung và xưng hô đúng tuổi', () => {
+    const [first] = openers(me, other, 'vi');
+    expect(first).toBe('Anh hay chụp film ở góc nào của Hà Nội nhất?');
+  });
+  it('không sót chỗ điền ở ngôn ngữ nào', () => {
+    for (const l of ['vi', 'en', 'zh', 'ja', 'ko'] as const) for (const tag of TAGS) for (const topic of ['open', 'stuck', 'meet'] as const)
+      for (const s of bupLines(topic, me, { ...other, tags: [tag] }, l)) expect(s).not.toMatch(/[{}]/);
+  });
+  it('xưng hô theo tuổi, giới và lựa chọn', () => {
+    expect(pronouns(me, { ...other, age: 21 })).toEqual({ you: 'cậu', me: 'tớ' });
+    expect(pronouns({ ...me, age: 28 }, other)).toEqual({ you: 'em', me: 'chị' });
+    expect(pronouns({ ...me, xh: 'minh' }, other)).toEqual({ you: 'bạn', me: 'mình' });
+  });
+  it('điểm cung hoàng đạo giống nhau dù xem từ phía nào', () => {
+    for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) { expect(zodiacFun(a, b)).toBe(zodiacFun(b, a)); expect(zodiacFun(a, b)).toBeGreaterThan(60); }
+  });
+});

@@ -404,7 +404,7 @@ footer p{font-size:14px;opacity:.85}
     <span class="badge bd-plum" style="margin-bottom:18px">Dành cho sinh viên và người đi làm trẻ ở Hà Nội</span>
     <h1>Làm quen chậm rãi, gặp đúng người hợp mình</h1>
     <p class="lead">Không quẹt, không đếm ngược, không ép phải đăng ảnh thật. Bạn nhận vài gợi ý mỗi ngày, cả hai cùng muốn mới nhắn tin, rồi chơi vài trò nhỏ để hiểu nhau hơn.</p>
-    <div class="cta"><a class="btn b-pri" href="#ung-dung">Bấm thử bản demo</a><a class="btn b-sec" href="#dang-ky">Đăng ký nhận lời mời</a></div>
+    <div class="cta"><a class="btn b-pri" href="https://bach-khoa.github.io/Among-us/app/">Vào Leaf</a><a class="btn b-sec" href="#ung-dung">Bấm thử bản demo</a></div>
   </div>
   <div class="art" id="heroArt" aria-hidden="true"></div>
 </div></section>
@@ -1408,7 +1408,7 @@ render();
 }
 
 /* ---------- waitlist: lưu vào Supabase khi đã cấu hình; chưa cấu hình thì nói rõ là chưa lưu ---------- */
-const WAITLIST={url:'',key:''}; // điền Project URL và anon public key của Supabase
+const WAITLIST={url:'https://gsrnmoiuuornugvxlukn.supabase.co',key:'sb_publishable_iyyLqc9d16uKgp7P9pLv2A_vQ9tsHqD'}; // khoá công khai, chỉ thêm được email, không đọc được
 document.getElementById('wlForm').addEventListener('submit',async e=>{
   e.preventDefault();const em=document.getElementById('wlEmail'),org=document.getElementById('wlOrg'),ok=document.getElementById('wlOk'),msg=document.getElementById('wlMsg'),btn=document.getElementById('wlBtn');
   const say=(t,c)=>{msg.textContent=t;msg.className='wlmsg '+c};
@@ -1417,7 +1417,7 @@ document.getElementById('wlForm').addEventListener('submit',async e=>{
   if(!ok.checked)return say('Bạn cần xác nhận đủ 18 tuổi và đồng ý nhận email.','err');
   if(!WAITLIST.url||!WAITLIST.key)return say('Đăng ký chưa mở. Leaf chưa lưu email của bạn, mời bạn quay lại sau.','wait');
   btn.disabled=true;say('Đang gửi…','wait');
-  try{const r=await fetch(WAITLIST.url.replace(/\/$/,'')+'/rest/v1/waitlist',{method:'POST',headers:{'Content-Type':'application/json',apikey:WAITLIST.key,Authorization:'Bearer '+WAITLIST.key,Prefer:'return=minimal'},body:JSON.stringify({email:em.value.trim().toLowerCase(),org:org.value||null})});
+  try{const r=await fetch(WAITLIST.url.replace(/\/$/,'')+'/rest/v1/waitlist',{method:'POST',headers:{'Content-Type':'application/json',apikey:WAITLIST.key,Prefer:'return=minimal'},body:JSON.stringify({email:em.value.trim().toLowerCase(),org:org.value||null})});
     if(r.status===201){say('Đã đăng ký. Leaf sẽ email cho bạn khi tới lượt.','ok');e.target.reset()}
     else if(r.status===409)say('Email này đã đăng ký rồi.','ok');
     else say('Chưa gửi được, bạn thử lại sau nhé.','err')}

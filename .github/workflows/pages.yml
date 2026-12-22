@@ -1,9 +1,9 @@
-name: Đưa demo Leaf lên GitHub Pages
+name: Đưa Leaf lên GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["demo/**", ".github/workflows/pages.yml"]
+    paths: ["demo/**", "web/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /Among-us/app
+      # Demo ở gốc, web thật ở /app/
+      - run: cp -r demo _site && cp -r web/out _site/app
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: demo
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

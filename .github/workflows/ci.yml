@@ -1,0 +1,38 @@
+name: Kiểm thử web
+
+on:
+  pull_request:
+    paths: ["web/**", "supabase/**", ".github/workflows/ci.yml"]
+  push:
+    branches: [main]
+    paths: ["web/**", "supabase/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5544:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx next typegen && npm run typecheck
+      - run: npm test
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run e2e
