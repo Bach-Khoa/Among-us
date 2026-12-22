@@ -64,6 +64,7 @@ beforeAll(async () => {
   await db.query(`insert into auth.identities (user_id, provider, provider_id) values ($1, 'google', 'g-1')`, [a]);
   await rpc(db, a, 'swipe', { target: b, liked: true });
   const m = await rpc(db, b, 'swipe', { target: a, liked: true });
+  await db.query('insert into app.admins values ($1)', [a]); // khôi phục cũng chạy trigger nhật ký quản trị
   const first = (await db.query(`insert into app.messages (match_id, sender, kind, body) values ($1, $2, 'text', $3) returning id`, [m, a, secret])).rows[0].id;
   await db.query(`insert into app.messages (match_id, sender, kind, body, reply_to) values ($1, $2, 'text', 'ừ', $3)`, [m, b, first]);
   await db.query('update app.bup_settings set enabled = true');

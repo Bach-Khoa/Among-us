@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type pg from 'pg';
 import { answer, prompt, redact, type Deps } from '../../supabase/functions/bup/core';
-import { addUser, asUser, freshDb, rpc } from './db';
+import { addUser, asUser, freshDb, mfa, rpc } from './db';
 
 let db: pg.Pool, x: string, y: string, m: string;
 beforeAll(async () => {
@@ -14,7 +14,7 @@ beforeAll(async () => {
 afterAll(() => db.end());
 
 const good = JSON.stringify({ advice: 'Hỏi nhẹ nhàng nhé.', lines: ['A?', 'A?', 'B?', 'C?', 'D?', 'x'.repeat(301)] });
-const deps = (uid: string | null, ask: Deps['ask'] = async () => good): Deps => ({ rpc: (fn, a) => rpc(db, uid, fn, a), ask });
+const deps = (uid: string | null, ask: Deps['ask'] = async () => good): Deps => ({ rpc: (fn, a) => rpc(db, uid, fn, a, mfa()), ask });
 const q = (o = {}) => ({ match: m, topic: 'open', lang: 'vi', you: 'cậu', me: 'tớ', question: 'Nên hỏi gì?', ...o });
 
 describe('Búp AI', () => {
@@ -22,7 +22,7 @@ describe('Búp AI', () => {
     expect(await answer(q(), deps(x))).toEqual({ error: 'bup_off' });
     await expect(rpc(db, x, 'admin_bup', { turn_on: true })).rejects.toThrow('not_admin');
     await db.query('insert into app.admins values ($1)', [y]);
-    expect(await rpc(db, y, 'admin_bup', { turn_on: true })).toEqual({ on: true, today: 0 });
+    expect(await rpc(db, y, 'admin_bup', { turn_on: true }, mfa())).toEqual({ on: true, today: 0 });
     expect(await answer(q(), deps(x))).toEqual({ error: 'bup_consent' });
     await rpc(db, x, 'bup_consent', { agree: true });
     expect(await rpc(db, x, 'bup_state')).toEqual({ on: true, consent: true, left: 10 });

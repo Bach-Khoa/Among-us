@@ -26,18 +26,25 @@ export async function start({ api = 54999, web = 4300 } = {}) {
   const dir = root + 'supabase/migrations/';
   for (const f of readdirSync(dir).sort()) await db.query(readFileSync(dir + f, 'utf8'));
 
-  const as = async (uid, sql, params) => {
+  const as = async (uid, sql, params, claims = {}) => {
     const c = await db.connect();
     try {
       await c.query('begin');
-      await c.query(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify(uid ? { sub: uid } : {})]);
+      await c.query(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify(uid ? { ...claims, sub: uid } : {})]);
       await c.query(`set local role ${uid ? 'authenticated' : 'anon'}`);
       const r = await c.query(sql, params);
       await c.query('commit');
       return r;
     } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
   };
-  const uidOf = (q) => { try { return JSON.parse(Buffer.from((q.headers.authorization ?? '').split('.')[1], 'base64url')).sub ?? null; } catch { return null; } };
+  const claimsOf = (q) => { try { return JSON.parse(Buffer.from((q.headers.authorization ?? '').split('.')[1], 'base64url')); } catch { return {}; } };
+  const uidOf = (q) => claimsOf(q).sub ?? null;
+  const now = () => Math.floor(Date.now() / 1e3);
+  const factors = async (id) => (await db.query(`select id, status, 'totp' factor_type from auth.mfa_factors where user_id = $1`, [id])).rows;
+  const session = async (id, email, claims = {}) => {
+    const exp = now() + 3600, user = { id, email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '', factors: await factors(id) };
+    return { access_token: `${b64({ alg: 'none' })}.${b64({ sub: id, exp, role: 'authenticated', aal: 'aal1', session_id: randomUUID(), ...claims })}.x`, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: exp, user };
+  };
 
   const gateway = createServer(async (q, s) => {
     const u = new URL(q.url, 'http://x'), p = decodeURIComponent(u.pathname);
@@ -53,8 +60,7 @@ export async function start({ api = 54999, web = 4300 } = {}) {
           user = (await db.query('select id, email from auth.users where email = $1 and encrypted_password = $2', [email, sha(password)])).rows[0];
           if (!user) return json(400, { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
         } else user = (await db.query(`insert into auth.users (email) values ('u' || floor(random() * 1e12) || '@example.invalid') returning id, email`)).rows[0];
-        const { id, email } = user, exp = Math.floor(Date.now() / 1e3) + 3600;
-        return json(200, { access_token: `${b64({ alg: 'none' })}.${b64({ sub: id, exp, role: 'authenticated' })}.x`, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: exp, user: { id, email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' } });
+        return json(200, await session(user.id, user.email));
       }
       if (p === '/auth/v1/logout') return json(200, {});
       if (p === '/auth/v1/user' && q.method === 'PUT') {
@@ -64,21 +70,36 @@ export async function start({ api = 54999, web = 4300 } = {}) {
         await db.query('update auth.users set encrypted_password = $2 where id = $1', [id, hash]);
         return json(200, { id, email: old.email, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' });
       }
+      if (p === '/auth/v1/user') { const id = uidOf(q); return json(200, { id, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '', factors: await factors(id) }); }
+      // Mã xác thực: chỉ 123456 là đúng.
+      const f = p.match(/^\/auth\/v1\/factors(?:\/([\w-]+)(?:\/(challenge|verify))?)?$/);
+      if (f) {
+        const id = uidOf(q);
+        if (q.method === 'DELETE') { await db.query('delete from auth.mfa_factors where id = $1 and user_id = $2', [f[1], id]); return json(200, { id: f[1] }); }
+        if (f[2] === 'challenge') return json(200, { id: randomUUID(), type: 'totp', expires_at: now() + 300 });
+        if (f[2] === 'verify') {
+          if (JSON.parse(await body(q)).code !== '123456') return json(422, { code: 422, error_code: 'mfa_verification_failed', msg: 'Invalid TOTP code entered' });
+          await db.query(`update auth.mfa_factors set status = 'verified' where id = $1 and user_id = $2`, [f[1], id]);
+          return json(200, await session(id, '', { aal: 'aal2', amr: [{ method: 'totp', timestamp: now() }] }));
+        }
+        const r = await db.query('insert into auth.mfa_factors (user_id) values ($1) returning id', [id]);
+        return json(200, { id: r.rows[0].id, type: 'totp', friendly_name: '', totp: { qr_code: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path d="M1 1h3v3H1zM5 1h3v3H5zM1 5h3v3H1zM6 6h1v1H6z"/></svg>', secret: 'JBSWY3DPEHPK3PXP', uri: 'otpauth://totp/Leaf?secret=JBSWY3DPEHPK3PXP' } });
+      }
       const uid = uidOf(q), rpc = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
       if (rpc) {
         const args = JSON.parse((await body(q)).toString() || '{}'), k = Object.keys(args);
-        const r = await as(uid, `select public.${rpc[1]}(${k.map((x, i) => `${x.replace(/[^a-z_]/g, '')} => $${i + 1}`)}) r`, k.map((x) => (args[x] && typeof args[x] === 'object' ? JSON.stringify(args[x]) : args[x])));
+        const r = await as(uid, `select public.${rpc[1]}(${k.map((x, i) => `${x.replace(/[^a-z_]/g, '')} => $${i + 1}`)}) r`, k.map((x) => (args[x] && typeof args[x] === 'object' ? JSON.stringify(args[x]) : args[x])), claimsOf(q));
         return json(200, r.rows[0].r);
       }
       if (p === '/functions/v1/bup') {
         // Chạy đúng phần lõi thật, chỉ thay câu trả lời của AI.
-        const call = async (fn, a) => { const k = Object.keys(a); return (await as(uid, `select public.${fn}(${k.map((x, i) => `${x} => $${i + 1}`)}) r`, Object.values(a))).rows[0].r; };
+        const call = async (fn, a) => { const k = Object.keys(a); return (await as(uid, `select public.${fn}(${k.map((x, i) => `${x} => $${i + 1}`)}) r`, Object.values(a), claimsOf(q))).rows[0].r; };
         return json(200, await answer(JSON.parse(await body(q)), { rpc: call, ask: async () => JSON.stringify({ advice: 'Hỏi một câu dễ trả lời về sở thích chung nhé.', lines: ['Cậu mới chụp cuộn film nào chưa?', 'Cuối tuần cậu hay đi đâu?'] }) }));
       }
       const o = p.replace('/storage/v1/object/', '');
       if (p.startsWith('/storage/v1/object/sign/photos')) {
         const name = o.replace('sign/photos/', '');
-        const r = await as(uid, `select id from storage.objects where bucket_id = 'photos' and name = $1`, [name]);
+        const r = await as(uid, `select id from storage.objects where bucket_id = 'photos' and name = $1`, [name], claimsOf(q));
         return r.rowCount ? json(200, { signedURL: '/object/raw/' + r.rows[0].id }) : json(400, { message: 'not found' });
       }
       if (p.startsWith('/storage/v1/object/raw/')) {

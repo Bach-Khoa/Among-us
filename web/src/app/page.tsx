@@ -5,6 +5,7 @@ import { reportJs, watchErrors } from '@/lib/errors';
 import { AppCtx, Prefs, clearCache, go, useErrorText, useRoute, useT, useWide, type ToastAction } from '@/lib/app';
 import type { MatchRow, Me } from '@/lib/types';
 import { Bup } from '@/components/Bup';
+import { AdminGate } from '@/components/AdminGate';
 import { Icon, type IconName } from '@/components/Icon';
 import { clearDrafts } from '@/lib/draft';
 import { Loading } from '@/components/ui';
@@ -91,7 +92,7 @@ function Root() {
       case 'edit': return <EditProfile />;
       case 'safety': return <Safety />;
       case 'feedback': return <FeedbackScreen />;
-      case 'admin': return me!.admin ? <Admin /> : <Suggestions />;
+      case 'admin': return me!.admin ? <AdminGate><Admin /></AdminGate> : <Suggestions />;
       default: return <Suggestions />;
     }
   };

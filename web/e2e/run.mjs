@@ -58,7 +58,7 @@ try {
   await lan.locator('.pslot img').waitFor();
   await lan.locator('textarea').first().fill('Zalo mình 0912345678');
   await btn(lan, 'Lưu').click();
-  await lan.getByRole('alert').waitFor();
+  await lan.locator('.err[role=alert]').waitFor(); // Next cũng có một vùng role=alert ẩn
   await lan.locator('textarea').first().fill('Đạp xe quanh Hồ Tây');
   await snap(lan, '03-edit');
   await btn(lan, 'Lưu').click();
@@ -165,6 +165,15 @@ try {
   await boss.getByText('Gợi ý hôm nay', { exact: true }).waitFor(); // người thường không vào được
   await s.db.query(`insert into app.admins select id from app.profiles where name = 'Chủ'`);
   await boss.reload();
+  await btn(boss, 'Cài mã xác thực').click(); // quản trị viên chưa có mã cũng chưa thấy gì
+  assert.equal(await boss.getByText('Cho thêm sticker đồ ăn nhé').count(), 0);
+  await boss.getByAltText(/Mã QR/).waitFor();
+  await snap(boss, '14-admin-setup');
+  await boss.getByLabel('Mã 6 số').fill('000000');
+  await btn(boss, 'Xác nhận').click();
+  await boss.getByText('Mã chưa đúng').waitFor();
+  await boss.getByLabel('Mã 6 số').fill('123456');
+  await btn(boss, 'Xác nhận').click();
   await boss.getByText('Cho thêm sticker đồ ăn nhé').waitFor();
   await btn(boss, 'Thử một câu').click();
   await boss.getByText('Chạy tốt. Búp trả lời').waitFor();
@@ -192,6 +201,11 @@ try {
   await btn(boss, 'Khoá tài khoản').click();
   await btn(boss, 'Bấm lần nữa để khoá').click();
   await boss.getByText('Đã khoá tài khoản.').waitFor();
+  await boss.reload();
+  await boss.getByText(/Nhật ký quản trị/).click();
+  await boss.getByText('Khoá tài khoản: Huy').waitFor();
+  await boss.locator('details', { hasText: 'Nhật ký quản trị' }).scrollIntoViewIfNeeded();
+  await snap(boss, '14-admin-log');
   await huy.reload();
   await huy.getByText('Tài khoản này đã bị khoá').waitFor();
 

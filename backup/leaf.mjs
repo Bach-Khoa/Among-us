@@ -82,9 +82,9 @@ async function backup(out, dir) {
   const url = need('LEAF_DB_URL');
   password();
   await storage('bucket/photos'); // sai khoá thì dừng ngay, kể cả khi chưa có ảnh nào
-  // Không chép phiên đăng nhập (ai cũng đăng nhập lại được) và nhật ký lỗi (tự xoá sau 30 ngày).
+  // Không chép phiên đăng nhập (ai cũng đăng nhập lại được) và hai nhật ký: lỗi kỹ thuật, quản trị (khi khôi phục, việc nạp lại cũng tự ghi vào nhật ký quản trị).
   const fd = openSync(join(dir, 'data.sql'), 'w', 0o600);
-  pg('pg_dump', ['--data-only', '--no-owner', '--no-privileges', '-t', 'app.*', '-t', 'auth.users', '-t', 'auth.identities', '-t', 'public.waitlist', '--exclude-table-data', 'app.client_errors'], { url, stdout: fd });
+  pg('pg_dump', ['--data-only', '--no-owner', '--no-privileges', '-t', 'app.*', '-t', 'auth.users', '-t', 'auth.identities', '-t', 'public.waitlist', '--exclude-table-data', 'app.client_errors', '--exclude-table-data', 'app.admin_log'], { url, stdout: fd });
   closeSync(fd);
   const rows = countRows(readFileSync(join(dir, 'data.sql'), 'utf8'));
   for (const t of ['auth.users', 'auth.identities', 'app.profiles', 'app.messages']) if (!(t in rows)) fail(`Bản sao thiếu bảng ${t}`);
