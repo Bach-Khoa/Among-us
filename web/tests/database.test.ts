@@ -147,6 +147,58 @@ describe('gợi ý và ghép đôi', () => {
   });
 });
 
+describe('làm quen kèm lời nhắn', () => {
+  const two = async () => [await addUser(db, { a1: 'Đạp xe quanh Hồ Tây' }), await addUser(db, { name: 'Huy', gender: 'm', school: 'HUST' })] as const;
+  const likes = (u: string) => rpc(db, u, 'likes_me');
+  it('người nhận thấy ai và lời nhắn, không lặp trong gợi ý, ghép đôi thì thành tin đầu tiên', async () => {
+    const [x, y] = await two();
+    await rpc(db, y, 'swipe', { target: x, liked: true, note: ' Đi buổi sáng hay tối? ', about: 'a1' });
+    expect((await likes(x)).map((c: { id: string; like: object }) => [c.id, c.like])).toMatchObject([[y, { note: 'Đi buổi sáng hay tối?', quote: 'Đạp xe quanh Hồ Tây', photo: '' }]]);
+    expect(await rpc(db, x, 'likes_count')).toBe(1);
+    expect((await rpc(db, x, 'get_card', { target: y })).like.note).toBe('Đi buổi sáng hay tối?');
+    expect((await rpc(db, x, 'suggestions')).map((c: { id: string }) => c.id)).not.toContain(y);
+    expect(await likes(y)).toEqual([]);
+    expect((await rpc(db, y, 'get_card', { target: x })).like).toBeNull();
+    const m = await rpc(db, x, 'swipe', { target: y, liked: true, note: 'Tối nhé' });
+    expect((await rpc(db, x, 'get_chat', { m })).messages.map((z: Record<string, unknown>) => [z.body, z.mine, z.reply])).toEqual([['matched', null, null], ['Đi buổi sáng hay tối?', false, 'Đạp xe quanh Hồ Tây'], ['Tối nhé', true, null]]);
+    expect(await likes(x)).toEqual([]);
+  });
+  it('chặn liên lạc, link, tiền và lời xấu, không tính là đã thích', async () => {
+    const [x, y] = await two();
+    for (const note of ['zalo mình 0912 345 678', 'xem bit.ly/abc nha', 'vào shopxinh.vn đi', 'https://a.b', 'chuyển khoản giúp tớ', 'con điên'])
+      await expect(rpc(db, y, 'swipe', { target: x, liked: true, note }), note).rejects.toThrow('note_text');
+    await expect(rpc(db, y, 'swipe', { target: x, liked: true, note: 'a'.repeat(201) })).rejects.toThrow('too_long');
+    expect(await likes(x)).toEqual([]);
+    await rpc(db, y, 'swipe', { target: x, liked: true, note: 'Tớ cũng thích đạp xe.có dịp đi chung nhé' });
+    expect(await likes(x)).toHaveLength(1);
+  });
+  it('tối đa 10 lời nhắn mỗi ngày nhưng vẫn thích được', async () => {
+    const [x, y] = await two();
+    await db.query(`insert into app.usage values ($1, 'note', app.today(), 10)`, [y]);
+    await expect(rpc(db, y, 'swipe', { target: x, liked: true, note: 'chào cậu' })).rejects.toThrow('limit_note');
+    await rpc(db, y, 'swipe', { target: x, liked: true });
+    expect((await likes(x))[0].like.note).toBe('');
+  });
+  it('để sau, tạm ẩn và khoá thì không còn trong danh sách', async () => {
+    const [x, y] = await two();
+    await rpc(db, y, 'swipe', { target: x, liked: true, note: 'chào cậu' });
+    await rpc(db, x, 'swipe', { target: y, liked: false });
+    expect(await likes(x)).toEqual([]);
+    await db.query(`update app.swipes set created_at = now() - interval '15 days' where src = $1`, [x]);
+    expect(await likes(x)).toHaveLength(1);
+    await db.query('update app.profiles set banned = true where id = $1', [y]);
+    expect(await likes(x)).toEqual([]);
+  });
+  it('báo cáo khi chưa ghép đôi giữ lời nhắn làm bằng chứng, lời nhắn đã gửi không thay được', async () => {
+    const [x, y] = await two();
+    await rpc(db, y, 'swipe', { target: x, liked: true, note: 'câu gốc' });
+    await rpc(db, y, 'swipe', { target: x, liked: true, note: 'câu khác' });
+    await rpc(db, x, 'report_user', { target: y, reason: 'harass' });
+    expect((await db.query('select evidence from app.reports where reported = $1', [y])).rows[0].evidence).toMatchObject([{ from: 'reported', body: 'câu gốc' }]);
+    expect(await likes(x)).toEqual([]);
+  });
+});
+
 describe('trò chuyện', () => {
   it('người ngoài không đọc, gửi, thả cảm xúc hay thu hồi được', async () => {
     const [x, , m] = await pair(); const z = await addUser(db);

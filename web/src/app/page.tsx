@@ -35,7 +35,7 @@ function Root() {
   const [error, setError] = useState<unknown>(null);
   const [msg, setMsg] = useState<{ text: string; action?: ToastAction } | null>(null);
   const wide = useWide();
-  const [unread, setUnread] = useState(0);
+  const [unread, setUnread] = useState(0), [likes, setLikes] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const toast = useCallback((s: string, action?: ToastAction) => {
@@ -52,7 +52,7 @@ function Root() {
     if (!configured) return;
     const { data } = sb().auth.onAuthStateChange((_, s) => {
       setSignedIn(Boolean(s));
-      if (!s) { setMe(null); setUnread(0); clearCache(); clearDrafts(); clearPassed(); }
+      if (!s) { setMe(null); setUnread(0); setLikes(0); clearCache(); clearDrafts(); clearPassed(); }
     });
     return () => data.subscription.unsubscribe();
   }, []);
@@ -62,7 +62,7 @@ function Root() {
   useEffect(() => {
     if (!active) return;
     let on = true;
-    const load = () => { if (!document.hidden) rpc<MatchRow[]>('my_matches').then((r) => on && setUnread(r.filter((m) => m.unread && !(route === 'chat' && m.id === id)).length), () => {}); };
+    const load = () => { if (document.hidden) return; rpc<MatchRow[]>('my_matches').then((r) => on && setUnread(r.filter((m) => m.unread && !(route === 'chat' && m.id === id)).length), () => {}); rpc<number>('likes_count').then((n) => on && setLikes(n), () => {}); };
     load();
     const every = setInterval(load, 30_000);
     return () => { on = false; clearInterval(every); };
@@ -103,7 +103,7 @@ function Root() {
       <main>{duo ? <div className="duo"><div className="scr"><Inbox open={id} /></div><div className="duo-chat">{chat}</div></div> : route === 'chat' ? chat : <div className="scr" key={route + id}>{screen()}</div>}</main>
       <nav className="bnav" aria-label="Leaf"><div className="logo"><Bup size={34} />Leaf</div>{TABS.map(([k, i]) =>
         <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k === 'goiy' ? '' : k)}>
-          <Icon n={i} />{t('tab_' + k)}{k === 'tin' && unread > 0 && <span className="count">{unread}</span>}{k === 'hoso' && me!.replies > 0 && <span className="count">{me!.replies}</span>}</button>)}</nav>
+          <Icon n={i} />{t('tab_' + k)}{k === 'goiy' && tab !== k && likes > 0 && <span className="count">{likes}</span>}{k === 'tin' && unread > 0 && <span className="count">{unread}</span>}{k === 'hoso' && me!.replies > 0 && <span className="count">{me!.replies}</span>}</button>)}</nav>
     </div>}
     {msg && <div className={'toast' + (full || route === 'edit' ? ' top' : '')} role="status"><span>{msg.text}</span>{msg.action && <button onClick={() => { setMsg(null); msg.action!.run(); }}>{msg.action.label}</button>}</div>}
   </AppCtx.Provider>;
