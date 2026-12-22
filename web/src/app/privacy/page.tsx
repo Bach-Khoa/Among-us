@@ -21,7 +21,7 @@ export default function Privacy() {
     <p className="muted">{LANGS.map(([code, name], i) => <span key={code}>{i > 0 && ' · '}<a href={'#' + code}>{name}</a></span>)}</p>
     {LANGS.map(([code, , m]) => <section key={code} id={code} lang={code} className="stack">
       <h1 style={{ fontSize: 24 }}>{m.pol_t}</h1>
-      {[0, 7, 1, 2, 3, 4, 5, 6].map((i) => <p key={i}>{m['pol' + i]}</p>)}
+      {[0, 7, 1, 8, 2, 3, 4, 5, 6].map((i) => <p key={i}>{m['pol' + i]}</p>)}
     </section>)}
   </div></div></main></div>;
 }

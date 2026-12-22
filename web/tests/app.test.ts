@@ -29,7 +29,7 @@ describe('bản dịch', () => {
     expect(used.filter((k) => !(k in vi))).toEqual([]);
   });
   it('mọi mã lỗi của cơ sở dữ liệu mà người dùng gặp được đều có câu giải thích', () => {
-    for (const k of ['too_young', 'bad_birth', 'profile_text', 'limit_like', 'limit_message', 'limit_feedback', 'limit_report', 'too_late', 'not_found', 'too_long', 'ended']) expect(vi).toHaveProperty('e_' + k);
+    for (const k of ['too_young', 'bad_birth', 'profile_text', 'limit_like', 'limit_message', 'limit_feedback', 'limit_report', 'too_late', 'not_found', 'too_long', 'ended', 'limit_bup', 'bup_busy', 'bup_off', 'bup_fail']) expect(vi).toHaveProperty('e_' + k);
   });
 });
 

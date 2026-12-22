@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { extname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
+import { answer } from '../../supabase/functions/bup/core.ts';
 
 const root = new URL('../..', import.meta.url).pathname;
 const admin = process.env.TEST_PG ?? 'postgres://postgres@localhost:5544/postgres';
@@ -53,6 +54,11 @@ export async function start({ api = 54999, web = 4300 } = {}) {
         const args = JSON.parse((await body(q)).toString() || '{}'), k = Object.keys(args);
         const r = await as(uid, `select public.${rpc[1]}(${k.map((x, i) => `${x.replace(/[^a-z_]/g, '')} => $${i + 1}`)}) r`, k.map((x) => (args[x] && typeof args[x] === 'object' ? JSON.stringify(args[x]) : args[x])));
         return json(200, r.rows[0].r);
+      }
+      if (p === '/functions/v1/bup') {
+        // Chạy đúng phần lõi thật, chỉ thay câu trả lời của AI.
+        const call = async (fn, a) => { const k = Object.keys(a); return (await as(uid, `select public.${fn}(${k.map((x, i) => `${x} => $${i + 1}`)}) r`, Object.values(a))).rows[0].r; };
+        return json(200, await answer(JSON.parse(await body(q)), { rpc: call, ask: async () => JSON.stringify({ advice: 'Hỏi một câu dễ trả lời về sở thích chung nhé.', lines: ['Cậu mới chụp cuộn film nào chưa?', 'Cuối tuần cậu hay đi đâu?'] }) }));
       }
       const o = p.replace('/storage/v1/object/', '');
       if (p.startsWith('/storage/v1/object/sign/photos')) {

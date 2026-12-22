@@ -1,7 +1,7 @@
 'use client';
 // Trang chỉ dành cho người quản trị Leaf nên để tiếng Việt, không đưa vào messages/.
 import { useState } from 'react';
-import { rpc } from '@/lib/api';
+import { askBup, rpc } from '@/lib/api';
 import { useApp, useLoad, useT } from '@/lib/app';
 import type { AdminFeedback, AdminReport, FeedbackStatus } from '@/lib/types';
 import { BigPhoto, Chips, Header, Loading } from '@/components/ui';
@@ -21,10 +21,21 @@ export function Admin() {
   const { o, f, r } = data;
   return <><Header title="Quản trị" back="hoso" /><div className="pad stack">
     <div className="stats"><div><b>{o.users}</b>người dùng</div><div><b>{o.matches}</b>cặp ghép đôi</div><div><b>{o.messages}</b>tin nhắn</div><div><b>{o.feedback}</b>góp ý mới</div><div><b>{o.reports}</b>báo cáo chờ</div><div><b>{o.rating ?? '–'}</b>điểm / 5</div></div>
+    <BupSwitch />
     <Chips label="Mục" list={[['fb', `Góp ý (${f.length})`], ['rp', `Báo cáo (${r.length})`]]} on={(v) => v === tab} pick={setTab} />
     {tab === 'fb' ? <><Chips label="Lọc" list={[['all', 'Tất cả'], ...STATUS]} on={(v) => v === filter} pick={setFilter} />
       {f.filter((x) => filter === 'all' || x.status === filter).map((x) => <FeedbackItem key={x.id} f={x} done={load} />)}{!f.length && <p className="muted">Chưa có góp ý nào.</p>}</>
       : <>{r.map((x) => <ReportItem key={x.id} r={x} done={load} />)}{!r.length && <p className="muted">Chưa có báo cáo nào.</p>}</>}</div></>;
+}
+
+/** Công tắc Búp AI cho cả web. Tắt là ngừng gọi AI ngay. */
+function BupSwitch() {
+  const { toast, fail } = useApp(), { data, load } = useLoad(() => rpc<{ on: boolean; today: number }>('admin_bup'), []);
+  const [out, setOut] = useState('');
+  const test = () => { setOut('Đang thử…'); askBup({ test: true }).then((a) => setOut('advice' in a ? `Chạy tốt. Búp trả lời: ${[a.advice, ...a.lines].join(' / ')}` : 'Chưa chạy được.'), () => setOut('Chưa chạy được. Kiểm tra lại khoá GEMINI_API_KEY trong Supabase.')); };
+  if (!data) return null;
+  return <article className="fbi"><b>Búp AI: {data.on ? 'đang bật' : 'đang tắt'}</b><p className="muted">Hôm nay {data.today}/300 lượt. Bấm Thử để chắc khoá AI chạy được rồi hãy bật.</p>{out && <p className="pre" role="status">{out}</p>}
+    <div className="chips"><button className="btn b-soft b-sm" disabled={out === 'Đang thử…'} onClick={test}>Thử một câu</button><button className="btn b-soft b-sm" onClick={() => rpc('admin_bup', { turn_on: !data.on }).then(() => { toast('Đã lưu'); void load(); }, fail)}>{data.on ? 'Tắt Búp AI' : 'Bật Búp AI'}</button></div></article>;
 }
 
 function FeedbackItem({ f, done }: { f: AdminFeedback; done: () => void }) {

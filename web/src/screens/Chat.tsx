@@ -1,8 +1,8 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { rpc, sb } from '@/lib/api';
+import { askBup, rpc, sb } from '@/lib/api';
 import { go, useApp, useErrorText, useLoad, usePrefs, useProfile, useT } from '@/lib/app';
-import { REACTIONS, THEMES, type Chat, type MatchRow, type Msg } from '@/lib/types';
+import { REACTIONS, THEMES, type BupAnswer, type BupState, type Chat, type MatchRow, type Msg } from '@/lib/types';
 import { bupLines, openers, pronouns, type BupTopic } from '@/lib/social';
 import { Bup } from '@/components/Bup';
 import { Icon } from '@/components/Icon';
@@ -153,6 +153,30 @@ function BupSheet({ chat, onClose, pick }: { chat: Chat; onClose: () => void; pi
   return <Sheet label={t('bup')} onClose={onClose}><p className="muted" style={{ fontSize: 14, marginBottom: 10 }}>{t('bup_d')}</p>
     <Chips label={t('bup')} list={[['open', t('bup_open')], ['stuck', t('bup_stuck')], ['meet', t('bup_meet')]]} on={(v) => v === topic} pick={setTopic} />
     {bupLines(topic, me, o, lang).map((s) => <button key={s} className="opener" onClick={() => pick(s)}>{s}</button>)}
+    <BupAI chat={chat} topic={topic} pick={pick} />
     <p className="hint">{t('opener_d')} {t('bup_addr', { name: o.name, ...pronouns(me, o) })}</p>
     {topic === 'meet' && <p className="hint">{t('tip0')}. {t('tip0d')}</p>}</Sheet>;
+}
+
+/** Phần dùng AI: chỉ hiện khi chủ web đã bật, chỉ gửi đi khi người dùng đồng ý và bấm hỏi. */
+function BupAI({ chat, topic, pick }: { chat: Chat; topic: BupTopic; pick: (s: string) => void }) {
+  const t = useT(), me = useProfile(), { lang } = usePrefs(), text = useErrorText();
+  const [st, setSt] = useState<BupState | null>(null), [q, setQ] = useState(''), [busy, setBusy] = useState(false), [ans, setAns] = useState<BupAnswer | null>(null), [err, setErr] = useState('');
+  const load = useCallback(() => rpc<BupState>('bup_state').then(setSt, () => {}), []);
+  useEffect(() => { void load(); }, [load]);
+  if (!st?.on) return null;
+  const run = async (f: () => Promise<unknown>) => {
+    if (busy) return;
+    setBusy(true); setErr('');
+    try { await f(); } catch (e) { setErr(text(e)); }
+    await load(); setBusy(false);
+  };
+  return <section className="bupai" aria-label={t('ai_t')}><b><Icon n="spark" s={16} />{t('ai_t')}</b>
+    {!st.consent ? <><p className="hint">{t('ai_c')} <button className="linkb" onClick={() => window.open('#/policy', '_blank')}>{t('policy')}</button></p>
+      <button className="btn b-soft full" disabled={busy} onClick={() => run(() => rpc('bup_consent', { agree: true }))}>{t('ai_yes')}</button></>
+      : <><textarea className="rtext" maxLength={300} value={q} placeholder={t('ai_ph')} aria-label={t('ai_ph')} onChange={(e) => setQ(e.target.value)} />
+        <button className="btn b-pri full" disabled={busy || !st.left} onClick={() => run(async () => { setAns(null); setAns(await askBup({ match: chat.id, topic, question: q.trim(), lang, ...pronouns(me, chat.other) })); })}>{t(busy ? 'ai_busy' : 'ai_go')}</button>
+        <div role="status">{ans && ('safety' in ans ? <p>{t(`w_${ans.safety}_d`)}</p> : <><p>{ans.advice}</p>{ans.lines.map((s) => <button key={s} className="opener" onClick={() => pick(s)}>{s}</button>)}</>)}</div>
+        <p className="hint">{t('ai_left', { n: st.left })} {t('ai_hint')} <button className="linkb" disabled={busy} onClick={() => run(async () => { await rpc('bup_consent', { agree: false }); setAns(null); })}>{t('ai_no')}</button></p></>}
+    {err && <p className="err" role="alert">{err}</p>}</section>;
 }
