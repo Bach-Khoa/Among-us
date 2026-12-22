@@ -8,10 +8,23 @@ const cors = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-api-version, traceparent, tracestate, baggage',
 };
 
-const MODEL = 'gemini-3.5-flash-lite';
+// Gói miễn phí hay báo quá tải (503) trong chốc lát: thử lại một lần, rồi chuyển sang bản dự phòng.
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
 async function ask(system: string, user: string): Promise<string> {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+  for (const [i, model] of MODELS.entries()) {
+    const r = await call(model, system, user);
+    if (r.ok) return read(await r.json());
+    await r.body?.cancel();
+    if (r.status === 429 && i === MODELS.length - 1) throw new Error('quota');
+    if (![429, 500, 503].includes(r.status) || i === MODELS.length - 1) throw new Error(`http_${r.status}`);
+    await new Promise((ok) => setTimeout(ok, 600));
+  }
+  throw new Error('quota');
+}
+
+function call(model: string, system: string, user: string): Promise<Response> {
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': Deno.env.get('GEMINI_API_KEY') ?? '' },
     body: JSON.stringify({
@@ -19,11 +32,13 @@ async function ask(system: string, user: string): Promise<string> {
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: { maxOutputTokens: 2000, responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema: SCHEMA } } },
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(12_000),
   });
-  if (r.status === 429) throw new Error('quota');
-  if (!r.ok) throw new Error(`http_${r.status}`);
-  const c = (await r.json()).candidates?.[0];
+}
+
+// deno-lint-ignore no-explicit-any
+function read(data: any): string {
+  const c = data.candidates?.[0];
   if (c?.finishReason !== 'STOP') throw new Error(`stop_${c?.finishReason ?? 'BLOCKED'}`);
   return (c.content?.parts ?? []).map((p: { text?: string; thought?: boolean }) => (p.thought ? '' : p.text ?? '')).join('');
 }
