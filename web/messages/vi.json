@@ -288,6 +288,7 @@
   "pol4": "Lưu ở đâu: máy chủ Supabase đặt ngoài Việt Nam.",
   "pol5": "Quyền của cậu: xem, sửa, ẩn hồ sơ hoặc xoá tài khoản bất cứ lúc nào trong mục Hồ sơ.",
   "pol6": "Khi xoá tài khoản, dữ liệu bị xoá ngay. Báo cáo an toàn được giữ lại để bảo vệ người khác.",
+  "pol7": "Dữ liệu từ Google: khi cậu đăng nhập bằng Google, Leaf nhận email, tên và ảnh đại diện của tài khoản Google. Leaf chỉ dùng để đăng nhập, lưu trên máy chủ Supabase, không hiện cho người dùng khác, không bán hay chia sẻ cho quảng cáo, và xoá khi cậu xoá tài khoản.",
   "loading": "Đang tải…",
   "retry": "Thử lại",
   "e_generic": "Có lỗi rồi, cậu thử lại nhé.",

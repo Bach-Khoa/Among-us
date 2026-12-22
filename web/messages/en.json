@@ -288,6 +288,7 @@
   "pol4": "Where: Supabase servers located outside Vietnam.",
   "pol5": "Your rights: view, edit or hide your profile, or delete your account anytime under Profile.",
   "pol6": "Deleting your account removes your data right away. Safety reports are kept to protect others.",
+  "pol7": "Data from Google: when you sign in with Google, Leaf receives your Google account email, name and profile picture. We use them only for sign-in, store them on Supabase servers, never show them to other users, never sell them or share them for advertising, and delete them when you delete your account.",
   "loading": "Loading…",
   "retry": "Try again",
   "e_generic": "Something went wrong. Please try again.",

@@ -7,7 +7,9 @@ import { Bup } from '@/components/Bup';
 import { Chips, LangPick } from '@/components/ui';
 
 /** Đổi khi nội dung chính sách dữ liệu thay đổi, để biết mỗi người đã đồng ý với bản nào. */
-const POLICY_VERSION = '2026-12-22';
+const POLICY_VERSION = '2026-12-22b';
+/** Thứ tự các đoạn trong chính sách (khoá pol0..pol7); trang /privacy/ dùng cùng thứ tự. */
+const POLICY = [0, 7, 1, 2, 3, 4, 5, 6];
 const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || '../';
 
 export function Soon() {
@@ -46,14 +48,14 @@ export function Welcome() {
         <button className="btn b-soft full" disabled={busy || phone.replace(/\D/g, '').length < 9}>{t(sent ? 'next' : 'get_code')}</button>
       </form>}
       {err && <p className="err" role="alert">{err}</p>}
-      <p className="muted" style={{ fontSize: 13 }}>{t('login_note')} {t('adult')}. <button className="linkb" onClick={() => go('policy')}>{t('pol_t')}</button></p>
+      <p className="muted" style={{ fontSize: 13 }}>{t('login_note')} {t('adult')}. <a className="linkb" href="privacy/">{t('pol_t')}</a></p>
     </div></div>;
 }
 
 export function Policy() {
   const t = useT();
   return <><div className="hdr"><button className="btn b-soft b-sm" onClick={() => history.length > 1 ? history.back() : go('')}>{t('back')}</button></div>
-    <div className="pad stack"><h1 style={{ fontSize: 24 }}>{t('pol_t')}</h1>{[0, 1, 2, 3, 4, 5, 6].map((i) => <p key={i}>{t('pol' + i)}</p>)}</div></>;
+    <div className="pad stack"><h1 style={{ fontSize: 24 }}>{t('pol_t')}</h1>{POLICY.map((i) => <p key={i}>{t('pol' + i)}</p>)}</div></>;
 }
 
 export const everyone: Gender[] = ['f', 'm', 'x'];
