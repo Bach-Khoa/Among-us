@@ -2,10 +2,10 @@ name: Kiểm thử web
 
 on:
   pull_request:
-    paths: ["web/**", "supabase/**", ".github/workflows/ci.yml"]
+    paths: ["web/**", "supabase/**", "backup/**", ".github/workflows/ci.yml"]
   push:
     branches: [main]
-    paths: ["web/**", "supabase/**"]
+    paths: ["web/**", "supabase/**", "backup/**"]
 
 permissions:
   contents: read
