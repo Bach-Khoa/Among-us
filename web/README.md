@@ -35,9 +35,13 @@ delete from auth.mfa_factors where user_id in (select user_id from app.admins);
 
 Hàm quản trị mới phải gọi `app.need_admin()` và để `volatile` để lần gọi được ghi nhật ký; chỗ cho quản trị viên xem thêm dữ liệu thì dùng `app.admin_ok()`, không dùng `app.is_admin()`.
 
+## Chạy trên Cloudflare Pages
+
+Nối repo (riêng tư được), đặt Root directory `web`, Build command `npm run build`, Build output `out`. Không cần biến môi trường nào. `public/_headers` chặn trang khác nhúng Leaf vào khung (Cloudflare đọc file này, GitHub Pages thì không).
+
 ## Chỗ cần biết
 
-- Lỗi trên máy người dùng: `src/lib/errors.ts` ghi vào `app.client_errors`, chỉ có loại lỗi và vị trí, không có câu báo lỗi hay danh tính. Mở file `.map` cùng tên trong `out/_next/static/` của đúng phiên bản (cột `version` là mã commit) để ra dòng mã gốc.
+- Lỗi trên máy người dùng: `src/lib/errors.ts` ghi vào `app.client_errors`, chỉ có loại lỗi và vị trí, không có câu báo lỗi hay danh tính. Để ra dòng mã gốc: checkout đúng commit (cột `version`), chạy `npx next build` (không phải `npm run build`, lệnh đó xoá file `.map`) với cùng `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_VERSION` (mã commit đầy đủ), rồi mở file `.map` cùng tên trong `out/_next/static/`. File `.map` không có trên web.
 - `.github/workflows/health.yml` mở thử web mỗi giờ, hỏng thì mở issue.
 - `messages/*.json`: 5 ngôn ngữ, phải cùng khoá (có test).
 - `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
