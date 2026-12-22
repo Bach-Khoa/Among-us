@@ -12,7 +12,7 @@ export function Play() {
   const { data, setData, error, load } = useLoad(async () => {
     const [d, m] = await Promise.all([rpc<Daily>('daily_state'), rpc<MatchRow[]>('my_matches')]);
     return { d, m: m.filter((x) => !x.ended) };
-  }, []);
+  }, [], 'play');
   if (!data) return <Loading error={error} retry={load} />;
   const { d, m } = data;
   return <><Header title={t('play')} /><div className="pad stack">
