@@ -27,6 +27,8 @@ insert into app.admins select id from auth.users where email = 'email-cua-ban';
 
 ## Chỗ cần biết
 
+- Lỗi trên máy người dùng: `src/lib/errors.ts` ghi vào `app.client_errors`, chỉ có loại lỗi và vị trí, không có câu báo lỗi hay danh tính. Mở file `.map` cùng tên trong `out/_next/static/` của đúng phiên bản (cột `version` là mã commit) để ra dòng mã gốc.
+- `.github/workflows/health.yml` mở thử web mỗi giờ, hỏng thì mở issue.
 - `messages/*.json`: 5 ngôn ngữ, phải cùng khoá (có test).
 - `src/lib/social.ts`: xưng hô, câu gợi ý của Búp (soạn sẵn, không dùng AI, không đọc tin nhắn).
 - Đổi nội dung chính sách dữ liệu thì đổi `POLICY_VERSION` trong `src/screens/Start.tsx`.

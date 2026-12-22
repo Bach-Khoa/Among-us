@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { configured, rpc, sb } from '@/lib/api';
+import { reportJs, watchErrors } from '@/lib/errors';
 import { AppCtx, Prefs, go, useErrorText, useRoute, useT } from '@/lib/app';
 import type { MatchRow, Me } from '@/lib/types';
 import { Bup } from '@/components/Bup';
@@ -13,6 +14,9 @@ import { GameScreen, Play } from '@/screens/Play';
 import { EditProfile, ProfileScreen, Safety } from '@/screens/Profile';
 import { FeedbackScreen } from '@/screens/Feedback';
 import { Admin } from '@/screens/Admin';
+
+// Chạy ngay khi tải mã, trước khi thư viện đăng nhập xoá tham số lỗi khỏi địa chỉ.
+if (typeof window !== 'undefined') watchErrors();
 
 export default function Page() {
   return <Prefs><Root /></Prefs>;
@@ -35,9 +39,9 @@ function Root() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setMsg(null), 3500);
   }, []);
-  const fail = useCallback((e: unknown) => toast(text(e)), [toast, text]);
+  const fail = useCallback((e: unknown) => { reportJs(e); toast(text(e)); }, [toast, text]);
   const refresh = useCallback(async () => {
-    try { setMe(await rpc<Me>('me')); setError(null); } catch (e) { setError(e); }
+    try { setMe(await rpc<Me>('me')); setError(null); } catch (e) { reportJs(e); setError(e); }
   }, []);
 
   useEffect(() => {

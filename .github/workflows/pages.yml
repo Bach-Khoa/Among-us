@@ -34,6 +34,7 @@ jobs:
         working-directory: web
         env:
           NEXT_PUBLIC_BASE_PATH: /Among-us/app
+          NEXT_PUBLIC_VERSION: ${{ github.sha }}
       # Demo ở gốc, web thật ở /app/
       - run: cp -r demo _site && cp -r web/out _site/app
       - uses: actions/configure-pages@v5

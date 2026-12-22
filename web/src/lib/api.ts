@@ -1,4 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { ApiError, report, reportRpc } from './errors';
+export { ApiError };
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.NEXT_PUBLIC_SUPABASE_KEY ?? '';
@@ -11,12 +13,9 @@ export function sb(): SupabaseClient {
   return client;
 }
 
-/** Lỗi mang mã ngắn do cơ sở dữ liệu trả về, ví dụ "too_young"; giao diện dịch bằng khoá e_<mã>. */
-export class ApiError extends Error {}
-
 export async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T> {
   const { data, error } = await sb().rpc(fn, args);
-  if (error) throw new ApiError(error.message);
+  if (error) { reportRpc(fn, error.code); throw new ApiError(error.message); }
   return data as T;
 }
 
@@ -45,6 +44,7 @@ export async function uploadPhoto(uid: string, file: File): Promise<string> {
   if (!blob) throw new ApiError('photo');
   const path = `${uid}/${crypto.randomUUID()}.jpg`;
   const { error } = await sb().storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
+  if (error && 'statusCode' in error && error.statusCode) report('storage', 'http' + error.statusCode, 'upload');
   if (error) throw new ApiError('photo');
   return path;
 }
